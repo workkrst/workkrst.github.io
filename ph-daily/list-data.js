@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-11-29",
+    "url": "2026-11-29/",
+    "top_product": "overads.io",
+    "count": 5,
+    "upvotes_total": 1051,
+    "comments_total": 49
+  },
+  {
     "date": "2026-11-28",
     "url": "2026-11-28/",
     "top_product": "Wizstar",
