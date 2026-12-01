@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아이템 2 심층 확장 리포트 — 인스타 셀럽 큐레이션 + 자동 DM 퍼널 변형 8선</title>
+<style>
+  :root {
+    --bg-primary: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-sub: #273549;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-high: #10b981;
+    --accent-high-bg: rgba(16, 185, 129, 0.16);
+    --accent-mid: #f59e0b;
+    --accent-mid-bg: rgba(245, 158, 11, 0.16);
+    --accent-warn: #ef4444;
+    --accent-warn-bg: rgba(239, 68, 68, 0.15);
+    --accent-blue: #38bdf8;
+    --accent-blue-bg: rgba(56, 189, 248, 0.14);
+    --border-color: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    padding: 24px 16px 60px;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  a { color: var(--accent-blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    text-align: center;
+    padding: 28px 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 28px;
+  }
+  header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 12px;
+    color: #ffffff;
+    word-break: keep-all;
+  }
+  header p.subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .badge-tag {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    padding: 5px 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .kpi-value { font-size: 20px; font-weight: 800; color: #fff; }
+  .kpi-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+  section.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 26px;
+  }
+  section.panel h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 720px;
+  }
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+  th {
+    background: #162032;
+    color: var(--text-secondary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(51, 65, 85, 0.35); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-high { background: var(--accent-high-bg); color: var(--accent-high); border: 1px solid rgba(16,185,129,0.35); }
+  .pill-mid { background: var(--accent-mid-bg); color: var(--accent-mid); border: 1px solid rgba(245,158,11,0.35); }
+  .pill-blue { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid rgba(56,189,248,0.35); }
+  .pill-warn { background: var(--accent-warn-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+  .variant-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .variant-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .variant-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 16px;
+  }
+  .variant-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .variant-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .concept-box {
+    background: var(--bg-card-sub);
+    border-left: 3px solid var(--accent-blue);
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #f1f5f9;
+    margin-bottom: 16px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .detail-item {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .detail-item strong.label {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .detail-item p, .detail-item ul {
+    color: var(--text-secondary);
+  }
+  .detail-item ul { padding-left: 16px; }
+  .detail-item li { margin-bottom: 3px; }
+
+  .risk-box {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 26px;
+  }
+  .risk-box h2 {
+    font-size: 17px;
+    color: #fca5a5;
+    margin-bottom: 12px;
+  }
+  .risk-list {
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .risk-list li { margin-bottom: 8px; }
+
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .priority-card {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .priority-rank {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-high);
+    margin-bottom: 6px;
+  }
+  .priority-card h3 { font-size: 15px; color: #fff; margin-bottom: 6px; }
+  .priority-card p { font-size: 13px; color: var(--text-secondary); }
+
+  .footnotes {
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    padding-top: 18px;
+    margin-top: 10px;
+  }
+  .footnotes ol { padding-left: 18px; }
+  .footnotes li { margin-bottom: 6px; }
+  sup { color: var(--accent-blue); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>아이템 2 심층 확장 리포트: 인스타 셀럽 큐레이션 + 자동 DM 퍼널 하위 변형 8선</h1>
+    <p class="subtitle">기반: research/ig-biz/items.md #2 (IG 셀럽 키워드 퍼널 · 쿠팡 파트너스 API) | 세로 카테고리 · 퍼널 구조 · 콘텐츠 소스 3축 확장</p>
+    <div class="meta-badges">
+      <span class="badge-tag">조사 기준일: 2026-12-01</span>
+      <span class="badge-tag">확장 변형: 8개</span>
+      <span class="badge-tag">재사용도 상: 5개 / 중: 3개</span>
+      <span class="badge-tag">미확인 수치: (추정) + 각주 분리</span>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">추천 1순위 (고단가·최고 시너지)</div>
+      <div class="kpi-value">2-3 셀럽 주방·리빙</div>
+      <div class="kpi-sub">객단가 10~80만 원대 · 기존 자원 100% 교차</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">추천 2순위 (고수수료·리드 자산화)</div>
+      <div class="kpi-value">2-2 올리브영 뷰티</div>
+      <div class="kpi-sub">직접구매 7% 수수료 (쿠파스 대비 2.3배)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">추천 3순위 (볼륨·트래픽 확산)</div>
+      <div class="kpi-value">2-1 드라마 대체템</div>
+      <div class="kpi-sub">난이도 2/5 · 방영 직후 48시간 검색 폭증</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">핵심 리스크 보정</div>
+      <div class="kpi-value">퍼블리시티권 회피</div>
+      <div class="kpi-sub">원본 캡처 최소화 · 제품 비교 카드 + 공정위 표기</div>
+    </div>
+  </div>
+
+  <!-- 제휴 플랫폼 비교표 -->
+  <section class="panel">
+    <h2>1. 국내 주요 제휴(어필리에이트) 플랫폼 조건 비교 (실측 기준)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>플랫폼</th>
+            <th>공식 수수료율</th>
+            <th>실적 인정(쿠키)</th>
+            <th>주력 카테고리</th>
+            <th>공식 링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>쿠팡 파트너스</strong></td>
+            <td>기본 <strong>3%</strong> (프로모션·카테고리별 변동 가능)</td>
+            <td>클릭 후 24시간</td>
+            <td>종합 (생필품·가전·육아·펫·패션)</td>
+            <td><a href="https://partners.coupang.com" target="_blank" rel="noopener">partners.coupang.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>올리브영 쇼핑 큐레이터</strong></td>
+            <td>추천 상품 직접 구매 <strong>7%</strong> / 타상품 <strong>3%</strong></td>
+            <td>클릭 후 24시간</td>
+            <td>뷰티·헬스케어</td>
+            <td><a href="https://www.oliveyoung.co.kr" target="_blank" rel="noopener">oliveyoung.co.kr</a></td>
+          </tr>
+          <tr>
+            <td><strong>무신사 큐레이터</strong></td>
+            <td><strong>최대 10% 이상</strong> (브랜드·월별 정책 상이)</td>
+            <td>월 단위 정산 기준</td>
+            <td>패션·스포츠·라이프스타일</td>
+            <td><a href="https://www.musinsa.com/app/curator/intro" target="_blank" rel="noopener">musinsa.com/app/curator/intro</a></td>
+          </tr>
+          <tr>
+            <td><strong>오늘의집 큐레이터</strong></td>
+            <td>등급·이벤트별 차등 수수료<sup>[1]</sup></td>
+            <td>클릭 후 24시간</td>
+            <td>인테리어·가구·주방·가전</td>
+            <td><a href="https://ohou.se" target="_blank" rel="noopener">ohou.se</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8개 변형 비교 매트릭스 -->
+  <section class="panel">
+    <h2>2. 하위 변형 8종 한눈에 비교 매트릭스</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>코드</th>
+            <th>변형명</th>
+            <th>확장 축</th>
+            <th>주력 수익원</th>
+            <th>건당 예상 수익 (추정)<sup>[3]</sup></th>
+            <th>난이도</th>
+            <th>주당 시간</th>
+            <th>자원 재사용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2-1</strong></td>
+            <td>드라마·예능 착장 복각 + 쿠팡 가성비 대체템(듀프) DM</td>
+            <td>소스 + 2차 핫딜</td>
+            <td>쿠파스 3% + 핫딜 알림방</td>
+            <td>600~1,800원 (추정)</td>
+            <td>★★☆☆☆ (2)</td>
+            <td>6~10h</td>
+            <td><span class="pill pill-high">상</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-2</strong></td>
+            <td>셀럽 파우치·올리브영 뷰티 + 피부타입별 리드마그넷</td>
+            <td>뷰티 + 리드마그넷</td>
+            <td>올리브영 7%/3% + 쿠파스 3%</td>
+            <td>1,400~3,500원 (추정)</td>
+            <td>★★☆☆☆ (2)</td>
+            <td>6~10h</td>
+            <td><span class="pill pill-high">상</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-3</strong></td>
+            <td>셀럽 집들이·주방가전(나혼산·유튜브) 고단가 리빙 DM</td>
+            <td>홈·리빙 + 고단가</td>
+            <td>쿠파스 3% + 오늘의집 큐레이터</td>
+            <td>3,000~24,000원 (추정)</td>
+            <td>★★☆☆☆ (2)</td>
+            <td>5~8h</td>
+            <td><span class="pill pill-high">상</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-4</strong></td>
+            <td>셀럽 키즈·출산 육아템 + 맘카페·카톡 핫딜 알림</td>
+            <td>키즈 + 2차 핫딜</td>
+            <td>쿠파스 3% + 공구/협찬</td>
+            <td>1,500~9,000원 (추정)</td>
+            <td>★★★☆☆ (3)</td>
+            <td>7~11h</td>
+            <td><span class="pill pill-high">상</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-5</strong></td>
+            <td>셀럽 펫(반려동물) 용품·간식 + 로켓펫배송 반복구매</td>
+            <td>펫 + 반복구매</td>
+            <td>쿠파스 3% + 정기배송 전환</td>
+            <td>900~2,400원 (추정)</td>
+            <td>★★☆☆☆ (2)</td>
+            <td>5~8h</td>
+            <td><span class="pill pill-high">상</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-6</strong></td>
+            <td>남성 셀럽·스포츠 스타 러닝/골프·출근룩 + 무신사/쿠팡</td>
+            <td>남성·스포츠 + PDF</td>
+            <td>무신사 최대 10%+ + 쿠파스 3%</td>
+            <td>5,000~15,000원 (추정)</td>
+            <td>★★★☆☆ (3)</td>
+            <td>7~10h</td>
+            <td><span class="pill pill-mid">중</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-7</strong></td>
+            <td>셀럽 명품 착장 → 중고 명품 리세일 시세·매물 매칭</td>
+            <td>퍼널(리세일)</td>
+            <td>중고 플랫폼 제휴/위탁 리드<sup>[2]</sup></td>
+            <td>15,000~80,000원 (추정)</td>
+            <td>★★★★☆ (4)</td>
+            <td>10~14h</td>
+            <td><span class="pill pill-mid">중</span></td>
+          </tr>
+          <tr>
+            <td><strong>2-8</strong></td>
+            <td>아이돌 공항패션·주얼리 초고속 트렌드 + 유료 VIP 구독</td>
+            <td>주얼리 + 유료 VIP</td>
+            <td>쿠파스/무신사 + VIP 월 구독</td>
+            <td>1,500~5,000원 + 월 4,900~9,900원 (추정)</td>
+            <td>★★★★☆ (4)</td>
+            <td>10~15h</td>
+            <td><span class="pill pill-mid">중</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 상세 카드 8종 -->
+  <div class="variant-grid">
+
+    <!-- 2-1 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-1. 드라마·예능 착장 복각 + 쿠팡 가성비 대체템(듀프) DM 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-high">재사용도 상</span>
+          <span class="pill pill-blue">난이도 2/5</span>
+          <span class="pill pill-blue">주 6~10시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        넷플릭스·tvN·MBC 인기 드라마/예능 속 고가 착장을 1~5만 원대 쿠팡 가성비 대체템과 1:1 비교해 보여주고, 댓글 키워드 DM으로 쿠팡 직링크 및 핫딜 알림방으로 2차 전환하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 드라마·예능 소비가 많은 2030 여성·사회초년생.<br>
+          <strong>포맷:</strong> 캐러셀(주 4~5회, 본품 vs 쿠팡 유사템 비교표) · 릴스(주 2회, 15초 가격 공개 컷) · 스토리(매일, 투표+급상승 착장 링크).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>쿠팡 파트너스 기본 <strong>3%</strong> (24h 쿠키) → 객단가 2~6만 원 가정 건당 <strong>600~1,800원 (추정)</strong><sup>[3]</sup></li>
+            <li>2차: DM 하단 텔레그램/오픈채팅 핫딜 알림방 전환</li>
+            <li>3차: 팔로워 3만+ 보세/SPA 협찬 건당 15~40만 원 (추정)</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 방영 직후 48시간 내 `#드라마패션` 검색 폭증 + 로켓배송·무료반품으로 충동 구매 장벽 최소화.<br>
+          <strong>경쟁:</strong> <a href="https://www.instagram.com/k_fashion_looks/" target="_blank" rel="noopener">@k_fashion_looks</a>, <a href="https://onthelook.co.kr" target="_blank" rel="noopener">온더룩 (ONTHELOOK)</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p><a href="https://www.reddit.com/r/InstagramMarketing/comments/1kh2nyo/manychat_automations/" target="_blank" rel="noopener">r/InstagramMarketing</a> 댓글 자동 DM 월 $2,000~$5,000 수익 사례; 국내 <a href="https://www.inpock.co.kr" target="_blank" rel="noopener">인포크매니저</a>·<a href="https://www.nhndata.com" target="_blank" rel="noopener">NHN 소셜비즈</a> 도입 확산.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-2 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-2. 셀럽 파우치·올리브영 뷰티 큐레이션 + 피부타입별 리드마그넷 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-high">재사용도 상</span>
+          <span class="pill pill-blue">난이도 2/5</span>
+          <span class="pill pill-blue">주 6~10시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        유튜브 '왓츠인마이백'·연예인 파우치 공개 화장품을 올리브영·쿠팡 구매 품목으로 매칭하고, 댓글 DM으로 제휴 링크와 무료 '피부톤/타입별 노션 가이드'를 배포해 이메일·카톡 리스트를 축적하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 올영세일·신상 메이크업 탐색 빈도가 높은 18~34세 여성.<br>
+          <strong>포맷:</strong> 캐러셀(주 4회, 피부타입·퍼스널컬러별 추천표) · 릴스(주 2~3회, 메이크업 포인트+올영템) · 스토리(주 5회, 올영세일 특가).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li><strong>올리브영 쇼핑 큐레이터</strong> 직접 구매 <strong>7%</strong> / 타상품 <strong>3%</strong> (24h 쿠키) → 객단가 2~5만 원 가정 건당 <strong>1,400~3,500원 (추정)</strong><sup>[3]</sup></li>
+            <li>백업: 쿠팡 파트너스 <strong>3%</strong> (품절템·대용량 스킨케어)</li>
+            <li>리드마그넷: 무료 노션 가이드 → 이메일/카톡 채널 전환</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 오늘드림 즉시배송 + 분기별 올영세일 대량 구매 습관. 7% 수수료는 쿠팡 대비 2.3배 수익 효율.<br>
+          <strong>경쟁:</strong> <a href="https://www.instagram.com/oliveyoung_official/" target="_blank" rel="noopener">@oliveyoung_official</a>(셔터), <a href="https://www.hwahae.co.kr" target="_blank" rel="noopener">화해 (Hwahae)</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p><a href="https://www.oliveyoung.co.kr" target="_blank" rel="noopener">올리브영 쇼핑 큐레이터</a> 공식 7%/3% 리워드 운영; 달바·아누아·롬앤·클리오 등 파우치 연계 올영 상위권 제품군 상시 바이럴.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-3 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-3. 셀럽 집들이·주방가전(나혼산·유튜브) 고단가 리빙 DM 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-high">재사용도 상 · 추천 1순위</span>
+          <span class="pill pill-blue">난이도 2/5</span>
+          <span class="pill pill-blue">주 5~8시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        《나 혼자 산다》 및 최화정·강민경 등 라이프스타일 셀럽 유튜브 집들이에 등장한 주방가전·식기·소품을 정리해, 객단가 10~80만 원대 고단가 중심으로 쿠팡·오늘의집 DM 직링크를 연결하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 홈카페·주방 정리에 지출 여력이 큰 2040 1인 가구·신혼부부·주부.<br>
+          <strong>포맷:</strong> 캐러셀(주 3~4회, 화제 주방템 5선 스펙·가격 비교) · 릴스(주 2회, 포인트 아이템 3초 컷+가격표) · 스토리(주 4회, 품절템 재입고).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>쿠팡 파트너스 <strong>3%</strong> → 객단가 10~80만 원대 가정 건당 <strong>3,000~24,000원 (추정)</strong><sup>[3]</sup></li>
+            <li>병행: <strong>오늘의집 큐레이터</strong>(등급별 차등, 24h 쿠키)<sup>[1]</sup></li>
+            <li>확장: 리빙 D2C 공동구매 수수료 10~20% (추정)</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 최화정·강민경·나혼산 주방템은 방송 직후 품절 대란을 부르는 검증된 '손민수 치트키'. 기존 홈인테리어 자원(1번)과 100% 시너지.<br>
+          <strong>경쟁:</strong> <a href="https://ohou.se" target="_blank" rel="noopener">오늘의집 (Ohouse)</a>, <a href="https://www.ggumim.co.kr" target="_blank" rel="noopener">집꾸미기 (Ggumim)</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p><a href="https://ohou.se" target="_blank" rel="noopener">오늘의집 큐레이터</a> 공식 리워드 프로그램 운영; <a href="https://www.reddit.com/r/Entrepreneur/comments/1iyqhg6/how_i_make_4kmonth_with_instagram_pages_350k/" target="_blank" rel="noopener">r/Entrepreneur</a> 홈인테리어 테마페이지 제휴 월 $4,000 사례.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-4 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-4. 셀럽 키즈·출산 육아템 큐레이션 + 맘카페·카톡 핫딜 알림 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-high">재사용도 상</span>
+          <span class="pill pill-blue">난이도 3/5</span>
+          <span class="pill pill-blue">주 7~11시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        연예인 엄마·아빠 브이로그·예능 속 유모차·아기띠·분유포트 등 '찐육아템'을 월령별로 정리해 DM 쿠팡 직링크를 보내고, 기저귀·물티슈 최저가 알림 오픈채팅방으로 2차 전환하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 예비부모·0~5세 자녀 2040 부모·조부모(골드키즈·텐포켓).<br>
+          <strong>포맷:</strong> 캐러셀(주 3~4회, 월령별 필수템·스펙 비교) · 릴스(주 2회, 육아가전 편의성 요약) · 스토리(매일, 로켓배송 기저귀/물티슈 핫딜).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>쿠팡 파트너스 <strong>3%</strong> → 장비(10~50만 원) <strong>3,000~15,000원</strong> / 소모품(3~8만 원) <strong>900~2,400원 (추정)</strong><sup>[3]</sup></li>
+            <li>2차: 무료 '출산 준비 체크리스트 PDF' + 핫딜 오픈채팅방</li>
+            <li>3차: 유아동·전집 인스타 공구 수수료 10~20% (추정)</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 저출산 속 1인당 지출이 폭증하는 골드키즈·VIB 트렌드 + '육아는 장비빨'·인스타 공구 문화.<br>
+          <strong>경쟁:</strong> <a href="https://momcalendar.com" target="_blank" rel="noopener">맘캘린더 (Momcalendar)</a>, <a href="https://cafe.naver.com/imsanbu" target="_blank" rel="noopener">맘스홀릭 베이비</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p>2025~2026년 백화점 프리미엄 유아동 매출 고성장(매일일보·머니투데이 보도) 및 공구 일정 애그리게이터 <a href="https://momcalendar.com" target="_blank" rel="noopener">맘캘린더</a> 생태계 활성화.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-5 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-5. 셀럽 펫(반려동물) 용품·간식 큐레이션 + 로켓펫배송 반복구매 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-high">재사용도 상</span>
+          <span class="pill pill-blue">난이도 2/5</span>
+          <span class="pill pill-blue">주 5~8시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        아이돌·배우의 반려견/반려묘 브이로그·예능 속 하네스·유모차·장난감·수제간식을 큐레이션하고, 댓글 DM으로 쿠팡 로켓펫배송 직링크와 소모품 최저가 알림 채널을 연결하는 반복구매형 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 반려동물을 가족처럼 대우하는 2040 반려인(1인 가구 비중 높음).<br>
+          <strong>포맷:</strong> 릴스(주 3회, 산책·하네스·간식 15초 숏폼) · 캐러셀(주 3회, 산책 필수템·고양이 모래 비교표) · 스토리(주 4회, 소모품 최저가).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>쿠팡 파트너스 <strong>3%</strong> → 유모차·급식기 <strong>3,000~9,000원</strong> / 사료·모래·간식 <strong>900~2,400원 (추정)</strong><sup>[3]</sup></li>
+            <li>특징: 24시간 쿠키 내 타 생필품 장바구니 합산 효과 + 월 1~2회 반복 구매</li>
+            <li>3차: 펫 간식·영양제 협찬 건당 10~30만 원 (추정)</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 국내 펫 시장 2025년 약 4조 원대 중후반(정부 2027년 15조 원 목표), 쿠팡 로켓펫배송·로켓펫닥터 기반 높은 재구매 습관.<br>
+          <strong>경쟁:</strong> <a href="https://www.petfriends.co.kr" target="_blank" rel="noopener">펫프렌즈 (Petfriends)</a>, <a href="https://www.aboutpet.co.kr" target="_blank" rel="noopener">어바웃펫 (AboutPet)</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p><a href="https://www.petfriends.co.kr" target="_blank" rel="noopener">펫프렌즈</a> 설립 10년 만 연간 흑자 전환(거래액 약 1,515억 원·매출 1,285억 원·재구매율 약 85%)으로 반려인 소비 충성도 입증.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-6 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-6. 남성 셀럽·스포츠 스타 러닝/골프·출근룩 큐레이션 + 무신사/쿠팡 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-mid">재사용도 중</span>
+          <span class="pill pill-blue">난이도 3/5</span>
+          <span class="pill pill-blue">주 7~10시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        남자 배우·아이돌·스포츠 스타의 러닝크루 룩, 골프웨어, 출근룩 착장을 분석해 무신사 큐레이터(최대 10%+)·쿠팡 직링크를 DM 발송하고, 무료 '체형별 코디 가이드 PDF'로 남성 구독자를 확보하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 러닝·골프·자기관리에 투자하는 25~44세 실용형 남성.<br>
+          <strong>포맷:</strong> 캐러셀(주 4회, 키/체형별 출근룩·러닝룩 무신사 매칭) · 릴스(주 2회, 온러닝·호카 등 러닝화 비교) · 스토리(주 4회, 무신사 기획전).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li><strong>무신사 큐레이터</strong> 최대 <strong>10% 이상</strong> → 객단가 8~20만 원 가정 건당 <strong>5,000~15,000원 (추정)</strong><sup>[3]</sup></li>
+            <li>보조: 쿠팡 파트너스 <strong>3%</strong> (러닝 양말·보충제·스마트워치 소품)</li>
+            <li>리드마그넷: 체형별 코디·러닝 기어 PDF → 뉴스레터/텔레그램</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 국내 러닝 인구 업계 추산 1,000만 명·러닝화 단독 시장 1조 원 이상. 여성 보세 대비 객단가 2~3배 및 경쟁 계정 희소.<br>
+          <strong>경쟁:</strong> <a href="https://www.musinsa.com" target="_blank" rel="noopener">무신사 (MUSINSA)</a>, <a href="https://www.29cm.co.kr" target="_blank" rel="noopener">29CM</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p>한국경제·중앙일보 보도(국내 운동화 4조 원대 중 러닝화 1조 원+, 러닝 인구 1,000만 명); <a href="https://www.musinsa.com/app/curator/intro" target="_blank" rel="noopener">무신사 큐레이터</a> 최대 10%+ 판매 수수료 지원.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-7 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-7. 셀럽 명품 착장 → 중고 명품 리세일(구구스·트렌비·시크·번개장터) 매칭 퍼널</div>
+        <div class="variant-badges">
+          <span class="pill pill-mid">재사용도 중</span>
+          <span class="pill pill-warn">난이도 4/5</span>
+          <span class="pill pill-blue">주 10~14시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        셀럽이 착용한 에르메스·샤넬·루이비통·까르띠에 등 초고가 명품의 신품가와 국내 검증 중고 플랫폼 실거래 리세일 시세를 비교해 주고, DM으로 매물 검색 링크 및 감정·위탁 가이드를 연결하는 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> 명품 N차 인상에 부담을 느끼는 25~45세 가치소비·정품검수 리세일 수요층.<br>
+          <strong>포맷:</strong> 캐러셀(주 3~4회, 신품가 vs 상태 등급별 중고 시세표) · 릴스(주 2회, 15초 시세 절감액) · 스토리(주 3회, 가격인상 속보).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>중고 플랫폼 제휴/CPA 또는 명품 위탁·매입 리드 제휴 건당 <strong>15,000~80,000원 (추정)</strong><sup>[2]</sup></li>
+            <li>보조: 쿠팡 파트너스 <strong>3%</strong> (이너백·가죽 클리너·보관함)</li>
+            <li>확장: 정품 감정 가이드 뉴스레터·명품 클리닝 스폰서십</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 국내 중고거래 2025년 약 43조 → 2026년 50조 원 돌파 전망, 패션·럭셔리 리커머스 약 7조 원대. 주얼리·시계까지 품목 다변화.<br>
+          <strong>경쟁:</strong> <a href="https://www.gugus.co.kr" target="_blank" rel="noopener">구구스</a>, <a href="https://www.trenbe.com" target="_blank" rel="noopener">트렌비</a>, <a href="https://m.bunjang.co.kr" target="_blank" rel="noopener">번개장터 번개케어</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p>동아일보·한국경제·중앙일보 보도(중고거래 43→50조, 럭셔리 리커머스 7조 원대); 구구스 위탁 7~15%·트렌비 7.9~14.9%·번개케어 검수료 2~20만 원 등 고마진 생태계.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2-8 -->
+    <article class="variant-card">
+      <div class="variant-header">
+        <div class="variant-title">변형 2-8. 아이돌 공항패션·주얼리 초고속 트렌드 + 유료 VIP 재입고·핫딜 구독</div>
+        <div class="variant-badges">
+          <span class="pill pill-mid">재사용도 중</span>
+          <span class="pill pill-warn">난이도 4/5</span>
+          <span class="pill pill-blue">주 10~15시간</span>
+        </div>
+      </div>
+      <div class="concept-box">
+        아이돌 공항 출국길에 포착된 젠틀몬스터·이미스·실버 주얼리 등 품절 대란 액세서리를 1시간 내 속보로 발행하고, 무료 DM 직링크와 별개로 '재입고·크림 시세 급락 1분 선알림' 유료 VIP 텔레그램 채널을 운영하는 구독 퍼널.
+      </div>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong class="label">타겟 오디언스 & 콘텐츠 포맷</strong>
+          <p><strong>타겟:</strong> K-pop 아이돌 팬덤(10~30대 여성) 및 품절템 빠른 확보에 지불 용의가 있는 액세서리 수집가.<br>
+          <strong>포맷:</strong> 릴스/피드 속보(주 5회+, 출국 1~2시간 내 브랜드·품절 여부 공개) · 캐러셀(주 2~3회, 완판템 TOP 5) · 스토리(매일, 재입고 타이머).</p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">수익 구조 (수수료·건당 추정)</strong>
+          <ul>
+            <li>무료 퍼널: 쿠파스 <strong>3%</strong>(유사 주얼리/볼캡) + 무신사 최대 <strong>10%+</strong></li>
+            <li><strong>유료 VIP 구독</strong>: 재입고·핫딜 1분 선알림 텔레그램 <strong>월 4,900~9,900원 (추정)</strong> (200명 기준 월 98~198만 원 MRR, 추정)<sup>[3]</sup></li>
+            <li>협찬: 디자이너 주얼리 브랜드 론칭 건당 20~50만 원 (추정)</li>
+          </ul>
+        </div>
+        <div class="detail-item">
+          <strong class="label">한국 시장 특화 & 실존 경쟁사</strong>
+          <p><strong>특화:</strong> 액세서리(3~35만 원대)는 사이즈 고민이 적어 노출 수 분 내 공식몰 품절 → 크림(KREAM) 웃돈 거래로 직행.<br>
+          <strong>경쟁:</strong> <a href="https://kream.co.kr" target="_blank" rel="noopener">크림 (KREAM)</a>, <a href="https://www.instagram.com/k_fashion_looks/" target="_blank" rel="noopener">@k_fashion_looks</a></p>
+        </div>
+        <div class="detail-item">
+          <strong class="label">시장 신호 근거</strong>
+          <p><a href="https://kream.co.kr" target="_blank" rel="noopener">크림(KREAM)</a> 내 젠틀몬스터·이미스 등 아이돌 착용 품절템 리세일 프리미엄 형성; <a href="https://www.starterstory.com/stories/airtrackbot" target="_blank" rel="noopener">AirTrack</a>(월 $7,000)·<a href="https://www.starterstory.com/sublaunch-breakdown" target="_blank" rel="noopener">Sublaunch</a>(월 $36K~$48K MRR) 텔레그램 유료 알림 모델 검증.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- 실행 우선순위 -->
+  <section class="panel">
+    <h2>3. 보유 자원 기준 실행 우선순위 Top 3</h2>
+    <div class="priority-grid">
+      <div class="priority-card">
+        <div class="priority-rank">RANK 1 · 최고 시너지 & 고단가</div>
+        <h3>변형 2-3. 셀럽 집들이·주방가전 리빙 DM</h3>
+        <p>보유 자원 1번(홈인테리어)+2번(셀럽 퍼널)+쿠파스 API 3종이 100% 교차. 10~80만 원대 고단가로 적은 트래픽에서도 초기 현금흐름 검증이 가장 빠름.</p>
+      </div>
+      <div class="priority-card">
+        <div class="priority-rank">RANK 2 · 고수수료 & 리스트 자산화</div>
+        <h3>변형 2-2. 셀럽 파우치·올리브영 뷰티</h3>
+        <p>올리브영 쇼핑 큐레이터 7% 수수료(쿠팡 대비 2.3배)로 수익 효율 극대화. 피부타입별 노션 가이드 리드마그넷으로 이메일/카톡 리스트 확보.</p>
+      </div>
+      <div class="priority-card">
+        <div class="priority-rank">RANK 3 · 빠른 볼륨 & 모수 확보</div>
+        <h3>변형 2-1. 드라마·예능 가성비 대체템</h3>
+        <p>난이도 2/5, 기존 파이프라인 100% 재사용. 방영 직후 48시간 검색 폭증을 타고 초기 팔로워와 2차 핫딜 알림방 모수를 빠르게 축적.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 법적·플랫폼 리스크 보정 -->
+  <div class="risk-box">
+    <h2>4. 반드시 보정해야 할 3대 법적·플랫폼 리스크</h2>
+    <ul class="risk-list">
+      <li><strong>저작권·퍼블리시티권·부정경쟁방지법 제2조 제1호 (타)목<sup>[4]</sup>:</strong> 언론사 사진·방송 캡처·SNS 이미지를 무단 다운로드해 영리 목적(제휴 링크)에 쓰면 시정명령·과태료·손해배상 리스크가 큼. <strong>보정:</strong> 셀럽 원본 사진 재게시를 최소화하고 <em>제품 공식 누끼·가격 비교표·실루엣·텍스트 요약 카드</em> 중심으로 포맷 전환.</li>
+      <li><strong>공정거래위원회 경제적 이해관계 표기 의무:</strong> 쿠팡 파트너스·올리브영·무신사·오늘의집 링크 발송 시 게시물 본문 및 DM 메시지에 수수료 수취 안내 문구를 자동 삽입해야 함.</li>
+      <li><strong>자동 DM 스팸 제재 및 플랫폼 종속성:</strong> Meta 공식 API 인증 툴(ManyChat·인포크매니저·NHN 소셜비즈)만 사용하고, 수수료 정책 변경에 대비해 2차 자체 채널(텔레그램·이메일·오픈채팅) 전환을 병행해야 함.</li>
+    </ul>
+  </div>
+
+  <!-- 각주 -->
+  <div class="footnotes">
+    <strong>각주 및 검증 기준</strong>
+    <ol>
+      <li>오늘의집 큐레이터의 정확한 등급별 수수료율 구간은 로그인 후 공식 파트너 가이드 내 비공개 정책으로 운영되므로 구체 %를 단정하지 않고 '등급·이벤트별 차등'으로 표기함.</li>
+      <li>구구스(위탁 7~15%)·트렌비(7.9~14.9%)·시크(1~3%)·번개케어(검수료 2~20만 원)의 판매/검수 수수료는 확인되었으나, 외부 크리에이터 대상 어필리에이트 CPA/CPS 요율은 비공개 개별 제휴 영역이므로 건당 수익을 (추정) 표기함.</li>
+      <li>각 변형의 건당 예상 수익 및 유료 구독 MRR은 공개된 공식 수수료율에 카테고리 평균 객단가 구간을 곱한 시뮬레이션 추정치이며, 실제 정산액은 반품·취소율과 타상품 합산 구매 비중에 따라 변동됨.</li>
+      <li>법령 근거: 부정경쟁방지 및 영업비밀보호에 관한 법률 제2조 제1호 (타)목 (<a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a>).</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
