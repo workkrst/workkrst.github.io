@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@qjc.ai - Threads 아카이브</title>
+    <style>
+        :root {
+            --bg-color: #0c0d0e;
+            --card-bg: #18191b;
+            --border-color: #2a2b2e;
+            --text-color: #f3f5f7;
+            --subtext-color: #9ba1a6;
+            --accent-color: #0095f6;
+            --hover-bg: #222427;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .author-main {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .display-name { font-weight: 700; font-size: 17px; }
+        .username {
+            color: var(--subtext-color);
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .username:hover { text-decoration: underline; }
+        .verified-badge {
+            color: #0095f6;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .post-date {
+            color: var(--subtext-color);
+            font-size: 13px;
+        }
+        .post-text {
+            font-size: 16px;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-bottom: 20px;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .media-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+        .post-stats {
+            display: flex;
+            gap: 16px;
+        }
+        .orig-link {
+            color: var(--subtext-color);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .orig-link:hover { color: var(--text-color); text-decoration: underline; }
+        .author-comments-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-comments-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .author-badge {
+            background: rgba(0, 149, 246, 0.15);
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 149, 246, 0.3);
+        }
+        .author-comment-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .author-comment-item:last-child {
+            border-bottom: none;
+        }
+        .replies-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .replies-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .reply-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .reply-item:last-child { border-bottom: none; }
+        .reply-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .reply-author { font-weight: 600; color: var(--text-color); }
+        .reply-date, .reply-likes { color: var(--subtext-color); }
+        .reply-text {
+            font-size: 14px;
+            color: #e1e3e6;
+            word-break: break-word;
+        }
+        .nested-replies {
+            margin-top: 8px;
+            border-left: 2px solid var(--border-color);
+            padding-left: 12px;
+        }
+        .empty-replies {
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+        <div class="post-card">
+            <div class="author-box">
+                <div class="author-main">
+                    <span class="display-name">퀀텀점프클럽 | 기업 AI 도입</span>
+                    
+                    <a href="https://www.threads.net/@qjc.ai" target="_blank" rel="noopener" class="username">@qjc.ai</a>
+                </div>
+                <span class="post-date">2026-11-30 12:55</span>
+            </div>
+            <div class="post-text">ㄷㄷ NotebookLM을 모두에게 무료로 공개함<br><br>Gemini Notebook 공식 API와 공식 MCP가 함께 공개됨<br><br>예전에는 기업만 쓸 수 있었지만<br>이제는 개인 계정으로도 연결할 수 있음 호출 비용도 없음</div>
+            
+            <div class="post-footer">
+                <div class="post-stats">
+                    <span>❤️ 408</span>
+                    <span>💬 13</span>
+                    <span class="source-tag">출처: direct</span>
+                </div>
+                <a href="https://www.threads.net/@qjc.ai/post/DgWfNeQD491" target="_blank" rel="noopener" class="orig-link">Threads에서 보기 ↗</a>
+            </div>
+        </div>
+        
+        <div class="author-comments-section">
+            <h3>작성자의 추가 댓글 (2개) <span class="author-badge">스레드 이어보기</span></h3>
+            <div class="author-comments-list">
+            <div class="reply-item author-comment-item">
+                <div class="reply-meta">
+                    <span class="reply-author">@qjc.ai</span>
+                    <span class="author-badge">작성자</span>
+                    <span class="reply-date">2026-11-30 12:55</span>
+                    <span class="reply-likes">❤️ 28</span>
+                </div>
+                <div class="reply-text">1/ 가장 놀라운 건<br><br>예전에는 직접 이것저것 챙겨줘야 했음<br>링크는 하나씩 붙여넣고 PDF는 하나씩 업로드해야 했음<br><br>이제는 알아서 일함<br>1. Claude가 나가서 자료를 찾고<br>2. Codex가 노트북을 만들고 정리해 줌<br>3. 자는 동안 백그라운드에서 지식 베이스를 조금씩 키워줌<br><br>웹페이지, YouTube, PDF, 오디오, 이미지 뭐든 가리지 않고 싹 다 받아먹음</div>
+            </div>
+            
+            <div class="reply-item author-comment-item">
+                <div class="reply-meta">
+                    <span class="reply-author">@qjc.ai</span>
+                    <span class="author-badge">작성자</span>
+                    <span class="reply-date">2026-11-30 12:55</span>
+                    <span class="reply-likes">❤️ 15</span>
+                </div>
+                <div class="reply-text">2/ 연결한 뒤에는 말 한마디만 하면 됨<br><br>&quot;노트북 만들어 줘 자료 꽉 채워 줘&quot;<br><br>쉽게 말해 두 번째 뇌가<br>스스로 자라기 시작함<br><br>아직 공개되지 않은 API 질문, 학습 자료 생성 기능도<br>이미 공식 로드맵에 올라 있음<br><br>공식 문서: https://developers.google.com/notebook/docs</div>
+            </div>
+            </div>
+        </div>
+        
+        
+        <div class="replies-section">
+            <h3>댓글 (13개)</h3>
+            <div class="replies-list">
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@gimdevelope</span>
+            <span class="reply-date">2026-11-30 16:57</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">나는 이게 rag이 되는거라 생각하는데 흠..</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@lastalpha_</span>
+            <span class="reply-date">2026-11-30 19:21</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">Rag이죠. ㅋㅋ 예전 부터 고수분들이 사용했어요.  ㅋㅋ 특히 하데스 구축할때. ㅎㅎ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@gimdevelope</span>
+            <span class="reply-date">2026-11-30 19:23</span>
+            
+        </div>
+        <div class="reply-text">그쵸?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@lastalpha_</span>
+            <span class="reply-date">2026-11-30 19:26</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">이게 좋은게 1개 노트북 만들고  openclaw, hermes, agy , opencode, codex 등등 <br>공영 메모리로 합치면 시너지가 엄청남. ㅋㅋ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@gimdevelope</span>
+            <span class="reply-date">2026-12-01 04:23</span>
+            
+        </div>
+        <div class="reply-text">ㅇㅈ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@bamboo.mama</span>
+            <span class="reply-date">2026-11-30 15:27</span>
+            
+        </div>
+        <div class="reply-text">오호!!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@superbia_diem</span>
+            <span class="reply-date">2026-11-30 12:59</span>
+            
+        </div>
+        <div class="reply-text">노트북 넘 좋죠 학습용으로 최고!!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@custom_lab_goods</span>
+            <span class="reply-date">2026-11-30 13:44</span>
+            <span class="reply-likes">❤️ 5</span>
+        </div>
+        <div class="reply-text">구글 노트북이 진짜인데<br>이제 에이전트가 다 붙을 수 <br>있다는 얘기인가?<br>대박!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@park_ing_ame</span>
+            <span class="reply-date">2026-11-30 13:28</span>
+            
+        </div>
+        <div class="reply-text">동영상 개요도 자동화로 가능했다면 더 좋았을텐데..</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@gosooacademy</span>
+            <span class="reply-date">2026-12-01 04:08</span>
+            
+        </div>
+        <div class="reply-text">이것은 또 무엇이냐....</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@leestefano</span>
+            <span class="reply-date">2026-11-30 19:57</span>
+            
+        </div>
+        <div class="reply-text">이거 대박이네요..</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@lastalpha_</span>
+            <span class="reply-date">2026-11-30 19:20</span>
+            
+        </div>
+        <div class="reply-text">파이썬으로 내 에이전트들 장기메모리로 사용했는데 공식 지원 되는구나.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@c90e56</span>
+            <span class="reply-date">2026-11-30 16:00</span>
+            
+        </div>
+        <div class="reply-text">공부거리가 또 늘었네! 감사감사</div>
+        
+    </div>
+    </div>
+        </div>
+        
+    </div>
+</body>
+</html>
