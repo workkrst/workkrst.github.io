@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-02",
+    "url": "2026-12-02/",
+    "top_product": "Obvious",
+    "count": 5,
+    "upvotes_total": 1069,
+    "comments_total": 45
+  },
+  {
     "date": "2026-11-30",
     "url": "2026-11-30/",
     "top_product": "Voice Cursor",

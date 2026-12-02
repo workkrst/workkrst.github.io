@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-02</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-02 · Top 5 · 수집 댓글 45개 · 수집 2026-12-02 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-02",
+ "collected_at": "2026-12-02 12:30 KST",
+ "summary": "오늘 Product Hunt Top 5는 전부 AI 분야 제품으로, 코딩·워크플로 에이전트 및 신뢰 인프라 3종과 1.2B~4B급 경량 오픈 웨이트 멀티모달 파운데이션 모델 2종으로 양분되었습니다. 댓글에서는 단순 기능 소개보다 실무 투입 시의 검증과 통제 문제가 공통 논점으로 떠올랐으며, 에이전트 제품군에서는 권한 분리·쓰기 승인·로깅과 저장소별 정량 평가 방식에 질문이 집중되었습니다. 오픈 모델 제품군 역시 원본 해상도 유지 여부와 대형 이미지 처리 시 GPU 메모리 요구량 등 실제 도입 가능성을 가늠하는 기술적 검증이 주를 이루었습니다.",
+ "notable": [
+  {
+   "slug": "one-11",
+   "why": "AI 에이전트 확산에 따라 가장 시급한 과제인 권한 통제와 감사 로깅을 단일 MCP·CLI 레이어로 통합해 실무자들의 높은 관심을 받았습니다. 댓글에서도 16만 개 이상 도구의 테스트 방식과 팀별·직급별 에이전트 권한 분리, 비공개 API 연동 및 읽기 전용·쓰기 승인 적용 가능 여부 등 구체적인 운영 질문이 이어지며 현장 수요를 증명했습니다."
+  },
+  {
+   "slug": "relai-agent-eval-loop",
+   "why": "감이 아닌 팀의 병합된 PR 데이터로 코딩 에이전트 설정을 정량 검증하는 오픈소스 접근이 개발자들로부터 강한 공감을 얻었습니다. 댓글에서 테스트를 통과한 400개 수정 중 실제 머지 가능한 사례가 172개(43%)에 그쳤다는 수치에 호응이 이어졌고, 메이커가 저장소 간 편차(3~40%)가 에이전트 간 차이(11~26%)보다 크다는 실험 결과와 연결 이슈 기반 숨겨진 테스트 설계를 상세히 공유하며 기술적 신뢰도를 높였습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Obvious",
+   "tagline_en": "Build your dream software factory",
+   "tagline_kr": "꿈꾸던 소프트웨어 팩토리를 구축하세요",
+   "image": "https://ph-files.imgix.net/f4f5b67c-c42b-428f-bd2b-0774e3d06146.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.obvious.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Coding Agents",
+    "AI Workflow Automation",
+    "AI Agents"
+   ],
+   "upvotes": 304,
+   "comments_count": 56,
+   "maker": [
+    "David Boskovic",
+    "Neel Shivdasani",
+    "Becca Weiss",
+    "Andrew Procter"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Obvious는 소프트웨어 엔지니어링 프로세스를 처음부터 다시 설계한 자율 소프트웨어 팩토리 플랫폼입니다. 개발자와 팀이 자체 소프트웨어 팩토리를 구성해 개발 기준을 설정하고, 계획을 승인하며 에이전트와 함께 프로토타입을 발전시킬 수 있습니다. AI 에이전트가 모든 코드 변경 사항에 대해 철저한 QA를 수행하며, 녹화 영상과 테스트 결과, 리스크 매트릭스 등 검증 근거를 함께 제공해 안심하고 리뷰할 수 있게 합니다. 팀원이 남기는 모든 피드백과 PR 논의 결과는 자기 개선 루프를 통해 팩토리에 학습되어 에이전트가 같은 실수를 반복하지 않도록 돕습니다. 또한 'Obvious Seal' 인증을 획득한 코드에 대해 최대 100만 달러 규모의 책임 보장을 제공해 자율 개발 환경의 신뢰성을 높였습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/obvious",
+   "comment_summary": "커뮤니티에서는 자기 개선형 소프트웨어 팩토리 개념과 깔끔한 웹사이트 및 소개 영상에 대한 호평이 이어졌으며, 실제 복잡한 프로젝트 대응력과 주요 활용 사례에 대한 질문이 나왔습니다. 메이커 팀은 Obvious 자체를 Obvious로 개발하고 있으며, 명확한 스펙이나 버그 수정, 목표가 정해진 작업에서 가장 뛰어난 성능을 발휘한다고 답했습니다. 또한 팀원 간 의견이 충돌할 경우 PR 리뷰 논쟁에서 최종 채택된 결정을 학습하고 여러 PR의 공통 함정을 추세로 분석해 규칙화한다는 자기 개선 메커니즘을 구체적으로 설명했습니다.",
+   "warnings": [
+    "첫 번째 메이커 댓글 텍스트가 원문에서 일부 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "David Boskovic",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! I’m David, co-founder and CEO of @Obvious. Today we're introducing Obvious: software engineering on autopilot, with up to $1M in liability coverage for code that earns the Obvious Seal. The first generation of software factories made it possible to throw Jira tickets at agents. I refuse to believe the future of software engineering is humans writing those tickets at one end and reviewing PRs at the other. Today we’re releasing Obvious so you can design, train, and perfect you",
+     "kr": "📌 안녕하세요 Product Hunt! @Obvious의 공동 창업자이자 CEO인 David입니다. 오늘 Obvious를 공개합니다. Obvious Seal을 획득한 코드에 최대 100만 달러의 책임 보장을 제공하는 자율 주행 소프트웨어 엔지니어링 플랫폼입니다. 1세대 소프트웨어 팩토리는 에이전트에게 Jira 티켓을 던져주는 수준이었습니다. 저는 소프트웨어 엔지니어링의 미래가 한쪽에서는 사람이 티켓을 쓰고 반대쪽에서는 PR을 리뷰하는 모습이라고 믿지 않습니다. 오늘 여러분이 직접 설계하고 학습시키며 완성할 수 있도록 Obvious를 출시합니다..."
+    },
+    {
+     "author": "Dipanshu Kushwaha",
+     "is_maker": false,
+     "text": "@dboskovic Love the idea of building a self improving software factory. Curious to see how well the agents handle complex real world projects!",
+     "kr": "@dboskovic 자기 개선형 소프트웨어 팩토리를 만든다는 아이디어가 정말 마음에 듭니다. 에이전트가 복잡한 실제 프로젝트를 얼마나 잘 처리하는지 궁금하네요!"
+    },
+    {
+     "author": "Neel Shivdasani",
+     "is_maker": true,
+     "text": "@dipanshu\\_kushwaha5 We use Obvious to build itself. The product may look and feel simple and elegant, but there's a deceptive complexity under the hood. Needless to say, Obvious is up to the task.",
+     "kr": "@dipanshu\\_kushwaha5 저희는 Obvious를 사용해 Obvious 자체를 개발하고 있습니다. 겉보기에는 단순하고 깔끔해 보일 수 있지만 내부에는 상당한 복잡성이 숨어 있습니다. 두말할 필요 없이 Obvious는 그 작업을 충분히 해내고 있습니다."
+    },
+    {
+     "author": "Paul Jones",
+     "is_maker": false,
+     "text": "@dboskovic This is so good!",
+     "kr": "@dboskovic 정말 멋지네요!"
+    },
+    {
+     "author": "Becca Weiss",
+     "is_maker": true,
+     "text": "@dboskovic This is incredible! Go get that extra usage!",
+     "kr": "@dboskovic 정말 대단합니다! 추가 사용량 혜택도 꼭 챙겨가세요!"
+    },
+    {
+     "author": "Conrado Vidal",
+     "is_maker": false,
+     "text": "@dboskovic So it learns from PR debates, and the Seal is what lets people stop debating PRs. As more code gets sealed, where does the learning come from? What happens after it ships?",
+     "kr": "@dboskovic 그러니까 PR 논쟁에서 학습하고, Seal은 사람들이 더 이상 PR 논쟁을 하지 않아도 되게 해주는군요. 더 많은 코드가 Seal 인증을 받게 되면 학습은 어디서 이루어지나요? 배포된 이후에는 어떻게 되나요?"
+    },
+    {
+     "author": "David Boskovic",
+     "is_maker": true,
+     "text": "@conradovidal learning comes from human guidance along the way and gets incorporated into the factory design",
+     "kr": "@conradovidal 학습은 진행 과정에서의 사람 가이드로부터 이루어지며, 이것이 팩토리 설계에 반영됩니다."
+    },
+    {
+     "author": "Jaleh Rezaei",
+     "is_maker": false,
+     "text": "@dboskovic This is definitely where we want to take our eng stack. What are the top use cases today, that can be automated with high quality?",
+     "kr": "@dboskovic 저희 엔지니어링 스택이 나아가고 싶은 방향과 정확히 일치합니다. 현재 높은 품질로 자동화할 수 있는 대표적인 활용 사례는 무엇인가요?"
+    },
+    {
+     "author": "David Boskovic",
+     "is_maker": true,
+     "text": "@jaleh\\_rezaei1 best use cases are any defined software spec, bugfix, or goal! Obvious will just rip on those!",
+     "kr": "@jaleh\\_rezaei1 가장 좋은 활용 사례는 명확하게 정의된 소프트웨어 스펙, 버그 수정, 또는 목표입니다! Obvious가 그런 작업들을 거침없이 처리해 냅니다!"
+    },
+    {
+     "author": "Iryna Dolid",
+     "is_maker": false,
+     "text": "Congrats on the launch! Your website is beautiful, so clean and minimal, and the video is really well put together too. Curious - if two teammates give the agents opposite feedback, whose does the factory learn from?",
+     "kr": "출시 축하합니다! 웹사이트가 정말 아름답고 깔끔하며 미니멀하네요. 영상도 아주 잘 만들어졌습니다. 궁금한 점이 있는데, 두 팀원이 에이전트에게 서로 반대되는 피드백을 주면 팩토리는 누구의 피드백을 학습하나요?"
+    },
+    {
+     "author": "Andrew Procter",
+     "is_maker": true,
+     "text": "@iryna\\_dolid Thank you! The team put a lot of love into both 🙏 Our agents learn in large part from what they see on Pull Requests. So in this case whoever won the debate during PR review! That way we're picking up on actual decisions rather than just \"who spoke last\".",
+     "kr": "@iryna\\_dolid 감사합니다! 팀이 웹사이트와 영상 모두에 큰 정성을 들였습니다 🙏 저희 에이전트는 주로 Pull Request에서 일어나는 내용을 학습합니다. 그래서 이 경우 PR 리뷰 논쟁에서 최종 채택된 쪽의 의견을 따르게 됩니다! 단순히 \"마지막에 말한 사람\"이 아니라 실제 내려진 결정을 학습하는 방식입니다."
+    },
+    {
+     "author": "Neel Shivdasani",
+     "is_maker": true,
+     "text": "@iryna\\_dolid In addition to what @andrewprocter said, our self-improvement process looks over many PRs and builds for trends. It identifies common pitfalls and what solution actually overcame them, then it codifies that solution so that agents won't make that same mistake again.",
+     "kr": "@iryna\\_dolid @andrewprocter의 설명에 덧붙이자면, 저희 자기 개선 프로세스는 수많은 PR과 빌드를 살펴보며 추세를 파악합니다. 자주 발생하는 함정과 이를 실제로 해결한 방법을 찾아낸 뒤 그 해결책을 규칙으로 코드화하여 에이전트가 같은 실수를 다시 저지르지 않도록 합니다."
+    }
+   ],
+   "slug": "obvious"
+  },
+  {
+   "rank": 2,
+   "name": "One",
+   "tagline_en": "The trust layer for AI agents",
+   "tagline_kr": "AI 에이전트를 위한 신뢰 레이어",
+   "image": "https://ph-files.imgix.net/ea70c26d-c402-4678-9514-b1359a0f9538.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.withone.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Infrastructure Tools",
+    "AI Workflow Automation",
+    "AI Agents"
+   ],
+   "upvotes": 265,
+   "comments_count": 40,
+   "maker": [
+    "Moe Katib",
+    "Paul Krishnamurthy"
+   ],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "One은 AI 에이전트가 다양한 업무 앱과 안전하고 안정적으로 연동될 수 있도록 돕는 신뢰 레이어 인프라입니다. 1,100개 이상의 플랫폼에 걸친 16만 개 이상의 검증된 도구 정보를 제공하며, 실시간 이벤트를 기반으로 에이전트를 트리거할 수 있습니다. 각 앱을 One 계정에 한 번만 연결해 두면 Claude Code, Codex, OpenClaw 등 사용 중인 모든 에이전트가 MCP나 CLI를 통해 일관되게 접근할 수 있습니다. 에이전트별로 접근 권한을 세밀하게 제어하고 방화벽으로 읽기 전용 설정이나 쓰기 승인 절차를 적용할 수 있으며, 모든 작업 내역이 로그로 기록됩니다. 내부 업무 자동화부터 자사 제품 내 에이전트 기능 구현까지 폭넓게 활용할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/one-11",
+   "comment_summary": "사용자들 사이에서는 1,100여 개 플랫폼과 16만 개 이상의 도구를 어떻게 검증했는지, 커스텀·비공개 연동 지원 여부, 그리고 읽기 전용 및 사람 승인 방식의 권한 제어 가능 여부에 대한 실무적인 질문이 집중되었습니다. 메이커들은 12년 이상의 연동 구축 경험과 자체 테스트 도구로 품질을 확보했으며, 공개 API는 GitHub 이슈로 빠르게 추가하고 비공개 API는 엔터프라이즈 조직 전용으로 지원한다고 안내했습니다. 또한 앱마다 제각각 흩어져 있던 MCP 서버와 CLI 설정을 하나로 통합하고, 방화벽과 전체 로깅을 통해 안전한 제어 환경을 제공하는 것이 핵심 대체 가치라고 강조했습니다.",
+   "warnings": [
+    "첫 번째 메이커 댓글 텍스트가 원문에서 일부 절단됨",
+    "price_model 및 price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Moe Katib",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I’m Moe, founder of One. I’ve spent 12 years building integrations, and agents changed the job again. Every new agent wanted its own login and more access than the task needed, and when something went wrong there was no record of what it did. We built One to fix that handover. You connect each app once, in your own One account, and every agent you run uses that connection through our MCP or CLI. Claude Code, Codex, OpenClaw, whatever you already use. What you get: * **Verifi",
+     "kr": "📌 안녕하세요 Product Hunt 👋 One의 창업자 Moe입니다. 저는 12년간 연동 시스템을 구축해 왔는데, 에이전트가 등장하면서 방식이 또 한 번 바뀌었습니다. 새로운 에이전트마다 개별 로그인과 작업에 필요한 것 이상의 과도한 권한을 요구했고, 문제가 생겨도 무엇을 했는지 기록이 남지 않았습니다. 저희는 그 연결 지점을 해결하기 위해 One을 만들었습니다. 본인 One 계정에 각 앱을 한 번만 연결해 두면 실행하는 모든 에이전트가 저희 MCP나 CLI를 통해 해당 연결을 사용합니다. Claude Code, Codex, OpenClaw 등 이미 쓰고 계신 도구 무엇이든 가능합니다. 제공되는 기능: * **검증된..."
+    },
+    {
+     "author": "Josip Lukacevic",
+     "is_maker": false,
+     "text": "Congrats on the launch! Sounds like a pretty powerful tool which I will try! I would really like to know how did you test all 160,000 + tools accross 1,100 platforms, because that's a huge load of work, even for AI agents! P.S. I like the \"logging everything\" feature...",
+     "kr": "출시 축하합니다! 꽤 강력한 도구 같아서 꼭 써보겠습니다! 1,100개 플랫폼의 16만 개가 넘는 도구를 어떻게 전부 테스트하셨는지 정말 궁금합니다. AI 에이전트에게도 엄청난 작업량이었을 텐데요! 추신: \"모든 것을 로깅하는\" 기능이 마음에 드네요..."
+    },
+    {
+     "author": "Moe Katib",
+     "is_maker": true,
+     "text": "@josip\\_lukacevic thank you very much, i look forward to hearing about your experience. It is a massive deal indeed, we have been working with integrations for over 12 years and we built tools that helps us with the test, it comes down to system and engineers and a lot and a lot of hard work 😅 The logging is really powerful and gives a peace of mind",
+     "kr": "@josip\\_lukacevic 정말 감사합니다. 사용 후기도 기대하겠습니다. 말씀대로 정말 방대한 작업이었는데, 12년 넘게 연동을 다뤄오며 테스트를 돕는 자체 도구를 구축했고 결국 시스템과 엔지니어들, 그리고 엄청난 노력의 결과입니다 😅 로깅 기능은 정말 강력해서 큰 안도감을 줍니다."
+    },
+    {
+     "author": "Paul Krishnamurthy",
+     "is_maker": true,
+     "text": "@josip\\_lukacevic Thanks! And yeah, I am continually finding out useful insights from my logs page!",
+     "kr": "@josip\\_lukacevic 감사합니다! 맞아요, 저도 로그 페이지에서 유용한 인사이트를 계속 발견하고 있습니다!"
+    },
+    {
+     "author": "Steve Andrews",
+     "is_maker": false,
+     "text": "Can we add our own integrations, i.e. we built our content creation system and have an mcp for that - we'd want to know which agents have access to that, and can we have multiple versions of an agent - i.e. we have one account for a team member that can do this, whereas we have another agent for management that can do this?",
+     "kr": "자체 연동을 추가할 수도 있나요? 예를 들어 저희가 만든 콘텐츠 제작 시스템과 그에 대한 MCP가 있는데, 어떤 에이전트가 여기에 접근 권한을 가졌는지 파악하고 싶습니다. 또 팀원용 에이전트와 경영진용 에이전트처럼 권한이 다른 여러 버전의 에이전트를 둘 수 있나요?"
+    },
+    {
+     "author": "Paul Krishnamurthy",
+     "is_maker": true,
+     "text": "@shereignscreative Absolutely! If your content creation system has a public API, our team can add it as a One integration in a couple of days. Just open a GitHub issue to request it. The access controls you described are already available in One. You can see which agents have access to each integration and give a team member’s agent different permissions from a management agent.",
+     "kr": "@shereignscreative 물론입니다! 콘텐츠 제작 시스템에 공개 API가 있다면 저희 팀이 며칠 내에 One 연동으로 추가해 드릴 수 있습니다. GitHub 이슈를 열어 요청해 주시면 됩니다. 말씀하신 접근 제어 기능은 이미 One에 구현되어 있어 각 연동에 접근 가능한 에이전트를 확인하고 팀원용 에이전트와 경영진용 에이전트에 서로 다른 권한을 부여할 수 있습니다."
+    },
+    {
+     "author": "Moe Katib",
+     "is_maker": true,
+     "text": "@shereignscreative @paulkr totally, and if the api is closed we can work with you directly. we do this with enterprise customers: we add your private integration just for your org, and you still control which agents can use it.",
+     "kr": "@shereignscreative @paulkr 맞습니다. 비공개 API인 경우에도 직접 협력해 지원할 수 있습니다. 엔터프라이즈 고객을 대상으로 귀사 조직 전용 비공개 연동을 추가해 드리며, 어떤 에이전트가 사용할 수 있는지도 동일하게 제어하실 수 있습니다."
+    },
+    {
+     "author": "Ľuboš Petrovič",
+     "is_maker": false,
+     "text": "can i set an agent to read only and have a person ok every write",
+     "kr": "에이전트를 읽기 전용으로 설정하고 모든 쓰기 작업마다 사람이 승인하게 할 수 있나요?"
+    },
+    {
+     "author": "Moe Katib",
+     "is_maker": true,
+     "text": "@lubos\\_petrovic yes you can do this via the firewall",
+     "kr": "@lubos\\_petrovic 네, 방화벽(firewall) 기능을 통해 그렇게 설정하실 수 있습니다."
+    },
+    {
+     "author": "KP",
+     "is_maker": false,
+     "text": "Congrats on the launch! What’s the main tool you believe this replaces?",
+     "kr": "출시 축하합니다! 이 제품이 주로 어떤 도구를 대체한다고 보시나요?"
+    },
+    {
+     "author": "Moe Katib",
+     "is_maker": true,
+     "text": "@thisiskp\\_ Thanks KP! Honestly, the mess of mcp servers and cli's, one per app, sign-in and connect everywhere. One gives you a single place for all of them, and you decide what each can access. Also, you can see what each agent is doing with the access they have",
+     "kr": "@thisiskp\\_ 감사합니다 KP! 솔직히 앱마다 제각각 설치하고 여기저기 로그인해 연결해야 하는 복잡한 MCP 서버와 CLI들을 대체합니다. One은 이를 한곳으로 통합해 각 에이전트의 접근 범위를 직접 결정하게 해주고, 부여된 권한으로 무엇을 하고 있는지도 한눈에 볼 수 있게 해줍니다."
+    },
+    {
+     "author": "Robert Richman",
+     "is_maker": false,
+     "text": "Can it connect agents together with messaging that doesn't require routines to check an inbox?",
+     "kr": "받은편지함을 주기적으로 확인하는 루틴 없이도 메시징으로 에이전트끼리 직접 연결할 수 있나요?"
+    }
+   ],
+   "slug": "one-11"
+  },
+  {
+   "rank": 3,
+   "name": "Mistral AI",
+   "tagline_en": "Open and portable generative AI for devs and businesses",
+   "tagline_kr": "개발자와 비즈니스를 위한 개방적이고 이식성 높은 생성형 AI",
+   "image": "https://ph-files.imgix.net/8865aea9-3628-4665-823d-8375cf1ae8f8.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://mistral.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Infrastructure Tools",
+    "Foundation Models"
+   ],
+   "upvotes": 198,
+   "comments_count": 6,
+   "maker": [],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Mistral AI는 개발자와 기업을 위해 개방적이고 효율적인 오픈 모델과 고성능 상용 모델을 함께 제공하는 생성형 AI 기업으로, 이번 출시는 Mistral AI의 26번째 Product Hunt 런칭입니다. 이번 런칭의 핵심은 'Clipstral'로도 불리는 1.2B(12.4억) 파라미터 규모의 오픈 웨이트 멀티모달 임베딩 모델 'Mistral Multimodal Embed'입니다. 비전(409M), 비디오 인코더(50M), 텍스트(783M) 구성으로 이미지, 영상 클립, 텍스트를 모두 단일 1024차원 공유 공간에 매핑해 교차 모달 검색을 가능하게 합니다. 이미지를 고정 크기로 축소하지 않고 원본 해상도와 종횡비 그대로 처리해 세부 디테일 손실을 줄인 것이 특징입니다. Apache 2.0 라이선스로 무료 공개되어 소규모 프로젝트부터 실무 검색 시스템까지 유연하게 활용할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/mistral-7b",
+   "comment_summary": "헌터가 Clipstral(Mistral Multimodal Embed)의 아키텍처와 원본 해상도 처리 특징을 소개한 가운데, 댓글에서는 API 제공 여부와 어휘가 겹치지 않는 복잡한 텍스트 검색에서의 성능에 대한 궁금증이 제기되었습니다. 특히 이미지를 원본 해상도로 처리하면서 1.2B 경량 크기와 Apache 2.0 라이선스를 갖춘 점이 실용적이라는 개발자 반응과 함께, 무드보드나 시각 자산 검색에 활용하고 싶다는 디자이너의 기대감도 나타났습니다.",
+   "warnings": [
+    "top5.json에서는 'Mistral Clipstral'로 표시되나 compact 입력은 Mistral AI 제품 페이지(mistral-7b)의 메타데이터를 포함함",
+    "메이커 댓글 없음(헌터 등록)",
+    "헌터 댓글 및 4번째 댓글 텍스트가 원문에서 일부 절단됨",
+    "Likely AI 표시 댓글 1건 포함",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Mistral just released **Mistral Multimodal Embed**, also called **Clipstral**, a 1.2B open-weight embedding model for images, video clips and text. It maps all three into one shared 1024-dimensional space, so you can search across them, for example finding a video clip from a text query or an image from another image. **What's in it:** * 1.24B parameters (409M vision, 50M video encoder, 783M text) * Images are processed at their native resolution and aspect ratio, tested from 224 to 103",
+     "kr": "헌터 📌 Mistral이 이미지, 영상 클립, 텍스트를 위한 1.2B 오픈 웨이트 임베딩 모델 **Mistral Multimodal Embed**(일명 **Clipstral**)를 방금 공개했습니다. 세 모달리티를 하나의 1024차원 공유 공간에 매핑해 텍스트 쿼리로 영상 클립을 찾거나 이미지로 다른 이미지를 찾는 등 교차 검색이 가능합니다. **주요 사양:** * 1.24B 파라미터(비전 409M, 비디오 인코더 50M, 텍스트 783M) * 이미지를 원본 해상도와 종횡비 그대로 처리하며 224부터 103..."
+    },
+    {
+     "author": "Theo A",
+     "is_maker": false,
+     "text": "Is it available via API yet?",
+     "kr": "이미 API로도 사용할 수 있나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The native-resolution handling is the part that caught my eye — most retrieval I've tried flattens images to a fixed size and loses the small details. A single 1024-d space for images, video and text at 1.2B, Apache 2.0, also makes it feel actually usable for a small project instead of just a demo. Curious how it holds up on long, messy real-world text where the query and the document don't share much vocabulary.",
+     "kr": "원본 해상도 처리 부분이 가장 눈에 띄네요. 제가 써본 대부분의 검색 모델은 이미지를 고정 크기로 눌러버려서 작은 디테일을 잃곤 했거든요. 1.2B 크기에 Apache 2.0 라이선스로 이미지·영상·텍스트를 하나의 1024차원 공간에 담을 수 있다는 점도 단순 데모가 아니라 소규모 프로젝트에 실제로 쓸 만해 보입니다. 쿼리와 문서 간에 겹치는 어휘가 적은 길고 복잡한 실제 텍스트에서 어느 정도 성능을 보여줄지 궁금하네요."
+    },
+    {
+     "author": "Famitha M A",
+     "is_maker": false,
+     "text": "Likely AI Okay, as a designer this one has me low-key excited. If I'm getting it right (non-dev here, so correct me lol), images, video clips and text all end up in the same \"space\", so you could search a pile of visuals just by describing them? That's basically my dream for moodboards and asset libraries. Typing \"warm minimal packaging, soft shadows\" and actually finding the right reference instead of scrolling through 400 screenshots named IMG\\_2231 😭 Would love to see a simple demo of this fo",
+     "kr": "[AI 작성 추정] 디자이너 입장에서 은근히 기대되네요. 제가 제대로 이해한 게 맞다면(비개발자라 틀렸으면 알려주세요 ㅎㅎ), 이미지와 영상 클립, 텍스트가 모두 같은 \"공간\"에 들어가서 말로 설명하는 것만으로 수많은 시각 자료를 검색할 수 있다는 건가요? 무드보드와 에셋 라이브러리에서 딱 꿈꾸던 기능입니다. IMG\\_2231 같은 이름의 스크린샷 400장을 스크롤하는 대신 \"따뜻한 미니멀 패키징, 부드러운 그림자\"라고 쳐서 원하는 레퍼런스를 바로 찾을 수 있다니 😭 이걸 위한 간단한 데모도..."
+    }
+   ],
+   "slug": "mistral-7b"
+  },
+  {
+   "rank": 4,
+   "name": "RELAI Agent Eval Loop",
+   "tagline_en": "Make your coding agent measurably better at your codebase",
+   "tagline_kr": "코딩 에이전트가 내 코드베이스에서 측정 가능하게 더 잘 작동하도록 만드세요",
+   "image": "https://ph-files.imgix.net/40ddee1b-c17f-4629-89d8-a747daf025f6.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://github.com/relai-ai/agent-eval-loop&utm_source=producthunt",
+   "categories": [
+    "AI Coding Agents",
+    "AI Metrics and Evaluation",
+    "LLM Developer Tools"
+   ],
+   "upvotes": 163,
+   "comments_count": 25,
+   "maker": [
+    "Soheil Feizi",
+    "Wenxiao Wang",
+    "Priyatham Kattakinda"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "RELAI Agent Eval Loop는 공개 벤치마크만으로는 알 수 없는 자사 코드베이스에서의 코딩 에이전트 성능을 직접 평가하고 개선하는 오픈소스(Apache 2.0) 플러그인입니다. 팀의 병합된 PR을 평가 데이터셋(eval)으로 자동 변환해 검증한 뒤, Claude Code나 Codex 같은 코딩 에이전트를 실제 리뷰어 기준(동작 여부, 머지 가능성, 신뢰성, 비용)으로 채점합니다. 이후 CLAUDE.md, AGENTS.md, 스킬 설정 등을 자동으로 개선하되 동일한 평가에서 측정 가능한 향상이 입증된 변경 사항만 유지합니다. 별도의 계정이나 외부 플랫폼 없이 저장소 내 파일만으로 실행할 수 있어 도입 부담이 적습니다. 감에 의존해 에이전트 설정을 바꾸던 관행에서 벗어나 데이터 기반으로 에이전트 품질을 체계적으로 끌어올릴 수 있도록 돕습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/relai-agent-eval-loop",
+   "comment_summary": "댓글에서는 감에 의존하지 않고 병합된 PR 기반으로 에이전트 설정을 정량 평가하는 접근 방식에 대한 높은 공감과 오픈소스 공개에 대한 응원이 이어졌습니다. PR 평가 생성 시 연결된 이슈를 어떻게 활용하는지 묻는 질문에 메이커들은 이슈가 작업 지시문이자 숨겨진 테스트의 범위를 규정해 불필요한 세부 구현 강요를 방지한다고 상세히 설명했습니다. 또한 자체 연구에서 에이전트 종류보다 저장소별 머지 준비율 편차가 훨씬 컸으며, 추론 강도를 높이는 것보다 읽기 전용 리뷰어 서브에이전트를 추가하는 편이 성능을 약 두 배 끌어올렸다는 구체적 실험 결과를 공유해 기술적 신뢰도를 높였습니다.",
+   "warnings": [
+    "1번 및 3번 메이커 댓글 텍스트가 원문에서 일부 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Soheil Feizi",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I'm Soheil, CS professor at the University of Maryland and founder of RELAI. Every week there's a new model, a new skill or a new CLAUDE.md trick that promises a better coding agent. Teams switch on vibes, because nobody can answer the one question that matters: **does it work better on _our_ codebase?** So we built RELAI Agent Eval Loop. It's a plugin for Claude Code, Codex and other coding agents, and it's **100% open source (Apache 2.0).** No account, no platform, no paid",
+     "kr": "📌 안녕하세요 Product Hunt 👋 메릴랜드 대학교 컴퓨터공학과 교수이자 RELAI 창업자 Soheil입니다. 매주 더 나은 코딩 에이전트를 약속하는 새 모델, 새 스킬, 새 CLAUDE.md 요령이 쏟아집니다. 정작 가장 중요한 질문인 **'우리 코드베이스에서 더 잘 작동하는가?'**에 아무도 답하지 못해 팀들은 감에 의존해 도구를 바꾸곤 합니다. 그래서 저희는 RELAI Agent Eval Loop를 만들었습니다. Claude Code, Codex 및 기타 코딩 에이전트를 위한 플러그인이며 **100% 오픈소스(Apache 2.0)**입니다. 계정, 플랫폼, 유료..."
+    },
+    {
+     "author": "Anders Olsson",
+     "is_maker": false,
+     "text": "Eval loops are great. It's an interesting area where you can take a problem with many variables, vary different things like the model or the prompt, and see how it does. It also seems like an area where you could create a lot of descriptive statistics or apply various types of regression analysis.",
+     "kr": "평가 루프는 정말 훌륭합니다. 변수가 많은 문제에서 모델이나 프롬프트 같은 요소를 바꿔가며 결과를 확인할 수 있는 흥미로운 분야네요. 다양한 기술 통계나 회귀 분석을 적용해 볼 여지도 많아 보입니다."
+    },
+    {
+     "author": "Wenxiao Wang",
+     "is_maker": true,
+     "text": "@anders\\_olsson Agreed, and the variables don't matter equally. In our study, merge-ready rates varied more across repositories (ranging from 3% to 40%) than across agents (from 11% to 26%). And when we varied the setup for a specific repo (through the \"improve\" skill in our open-source plugin btw), raising the model's reasoning effort didn't significantly help, while adding a read-only reviewer subagent roughly doubled the merge-ready rate. We will release the full breakdown this week in our te",
+     "kr": "@anders\\_olsson 동의합니다. 게다가 모든 변수가 똑같이 중요하지도 않습니다. 저희 연구에서는 에이전트 간 차이(11%~26%)보다 저장소 간 머지 준비율 차이(3%~40%)가 훨씬 컸습니다. 또한 특정 저장소의 설정을 바꿨을 때(참고로 저희 오픈소스 플러그인의 \"improve\" 스킬을 통해 수행했습니다) 모델의 추론 강도를 높이는 것은 큰 도움이 되지 않았던 반면, 읽기 전용 리뷰어 서브에이전트를 추가하자 머지 준비율이 약 두 배로 올랐습니다. 이번 주 기술 보고서에서 전체 분석 내용을 공개할 예정입니다..."
+    },
+    {
+     "author": "Leo Heo",
+     "is_maker": false,
+     "text": "does it read the linked issue when it builds an eval from a PR?",
+     "kr": "PR에서 평가(eval)를 생성할 때 연결된 이슈도 함께 읽나요?"
+    },
+    {
+     "author": "Priyatham Kattakinda",
+     "is_maker": true,
+     "text": "@leoheo Yes it does, the linked issue or ticket becomes the task instruction for the coding agent being evaluated (within the harbor environment). There might some small modifications to not give away the answer.",
+     "kr": "@leoheo 네, 그렇습니다. 연결된 이슈나 티켓이 harbor 환경 내에서 평가 대상 코딩 에이전트에게 주어지는 작업 지시문이 됩니다. 정답을 직접 노출하지 않도록 약간의 수정이 들어갈 수는 있습니다."
+    },
+    {
+     "author": "Wenxiao Wang",
+     "is_maker": true,
+     "text": "@leoheo @priyathamkat Adding to Priyatham: the issue also defines what the hidden tests in a created eval are allowed to check. Tests should only cover behavior the issue actually asks for, plus regression guards for behavior that already existed before the fix. So the agent won't be expected to reproduce unspecified detail of the original fix that it couldn't have known from the issue.",
+     "kr": "@leoheo @priyathamkat Priyatham의 답변에 덧붙이자면, 이슈는 생성된 평가의 숨겨진 테스트가 무엇을 검증할 수 있는지도 정의합니다. 테스트는 이슈에서 실제로 요구한 동작과 수정 전부터 존재하던 동작을 지키는 회귀 방지 테스트만 포함해야 합니다. 덕분에 에이전트가 이슈만 보고는 알 수 없는 원본 수정의 미명시 세부 사항까지 똑같이 재현하도록 강요받지 않습니다."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The 43% number is what sold me — 400 fixes passing tests, only 172 actually merge-ready. I've been judging my agent mostly by feel: a good session and I assume the setup improved, a bad one and I tweak the instructions and hope. Building evals from my own merged PRs and only keeping a change if it measurably helps on the same evals is the part that stops the setup from drifting on vibes. Going to run it on my own repo.",
+     "kr": "43%라는 수치가 마음을 완전히 사로잡았네요. 테스트를 통과한 400개 수정 중 실제로 머지 가능한 것은 172개뿐이었다니요. 저도 그동안 에이전트를 주로 느낌으로 판단해 왔습니다. 한 번 잘되면 설정이 좋아졌다고 여기고, 안 되면 지시문을 고치며 잘되길 바랐죠. 제 병합된 PR로 평가를 만들고 같은 평가에서 측정 가능한 도움이 될 때만 변경을 유지한다는 점이 감에 휩쓸리지 않게 막아주는 핵심이네요. 제 저장소에서도 바로 돌려보겠습니다."
+    },
+    {
+     "author": "Priyatham Kattakinda",
+     "is_maker": true,
+     "text": "@jcbuilds Awesome! Let us know how it goes and leave us any feedback on our Github: https://github.com/relai-ai/agent-eval-loop",
+     "kr": "@jcbuilds 멋집니다! 사용 결과와 피드백을 저희 GitHub(https://github.com/relai-ai/agent-eval-loop)에 꼭 남겨주세요."
+    },
+    {
+     "author": "Wenxiao Wang",
+     "is_maker": true,
+     "text": "@jcbuilds Thanks JC! Drifting on vibes could exactly be the issue. The data in our study actually back you up: For 3 independent attempts per task, even the best agent in our study was merge-ready at least one out of three attempts on 20 tasks but all three times on only 6, so one good session really can be luck and that can cause the performance to drift. Excited to hear how it goes on your repo. Let us know what it finds, especially if the results surprise you!",
+     "kr": "@jcbuilds 감사합니다 JC! 감에 의존해 흔들리는 것이야말로 핵심 문제입니다. 저희 연구 데이터도 이를 뒷받침합니다. 작업당 3번의 독립 시도를 했을 때 최고 성능의 에이전트조차 20개 작업에서 최소 1번은 머지 가능했지만 3번 모두 통과한 작업은 6개뿐이었습니다. 즉, 한 번의 좋은 세션은 정말 우연일 수 있고 그 때문에 성능이 흔들리게 됩니다. 저장소에서 돌려보신 결과가 기대되네요. 특히 의외의 결과가 나오면 꼭 알려주세요!"
+    },
+    {
+     "author": "Rohit Kushwaha",
+     "is_maker": false,
+     "text": "@soheil\\_feizi Congrats 👏 on Launch Soheil & Team!! Could save developers a lot of time when trying different models and agent setup. Great work on making it open source!!",
+     "kr": "@soheil\\_feizi Soheil과 팀 여러분, 출시 축하합니다 👏 다양한 모델과 에이전트 설정을 시험할 때 개발자들의 시간을 크게 아껴줄 것 같네요. 오픈소스로 공개해 주셔서 정말 훌륭합니다!!"
+    },
+    {
+     "author": "Priyatham Kattakinda",
+     "is_maker": true,
+     "text": "@soheil\\_feizi @heyrohitk Thank you so much! We're excited for you to try and give us any feedback.",
+     "kr": "@soheil\\_feizi @heyrohitk 정말 감사합니다! 직접 써보시고 피드백 주시길 기대하겠습니다."
+    },
+    {
+     "author": "Rohit Kushwaha",
+     "is_maker": false,
+     "text": "@soheil\\_feizi @priyathamkat Sure!",
+     "kr": "@soheil\\_feizi @priyathamkat 물론이죠!"
+    }
+   ],
+   "slug": "relai-agent-eval-loop"
+  },
+  {
+   "rank": 5,
+   "name": "Xiaomi-Lens-0",
+   "tagline_en": "A 4B open model that points to objects at pixel level",
+   "tagline_kr": "픽셀 단위로 객체를 가리키는 4B 오픈 모델",
+   "image": "https://ph-files.imgix.net/75015e93-89cc-4577-9cea-d6f3e2160dcd.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=411",
+   "website": "https://xiaomi-research.github.io/xiaomi-lens-0/&utm_source=producthunt",
+   "categories": [
+    "Foundation Models"
+   ],
+   "upvotes": 139,
+   "comments_count": 5,
+   "maker": [],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Xiaomi-Lens-0는 샤오미의 SeerRay Lab이 공개한 4B 파라미터 규모의 픽셀 단위 그라운딩 및 시각 추론 멀티모달 모델입니다. Qwen3.5-4B 백본에 경량 마스크 디코더를 결합해 단일 모델에서 질의응답과 픽셀 마스크 디코딩을 동시에 수행합니다. 자연어 문구로 특정 객체를 찾아 바운딩 박스나 픽셀 마스크를 반환하는 것은 물론, 다중 인스턴스 그라운딩과 추론 기반 세그멘테이션까지 폭넓게 지원합니다. 샤오미 측 발표에 따르면 RefCOCO 계열 벤치마크와 ReasonSeg 테스트에서 선두 성능을 기록했습니다. 모델 가중치, 코드, 데모와 함께 LensBench 벤치마크까지 모두 공개되어 누구나 자유롭게 활용할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/xiaomi-lens-0",
+   "comment_summary": "커뮤니티에서는 4B라는 경량 크기에도 단일 백본으로 질의응답과 추론 기반 픽셀 세그멘테이션을 함께 처리할 수 있다는 실용성과 명확한 초점에 긍정적인 반응이 모였습니다. 한편 대형 이미지 세그멘테이션 시 실제 필요한 GPU 메모리 규모와 출력 마스크가 원본 이미지 전체 해상도인지 인코더 그리드 기준으로 축소되는지에 대한 기술적 질문도 제기되었습니다.",
+   "warnings": [
+    "메이커 댓글 없음(헌터 등록)",
+    "헌터 댓글 텍스트가 원문에서 일부 절단됨",
+    "Likely AI 표시 댓글 2건 포함",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Xiaomi's SeerRay Lab just released **Xiaomi-Lens-0**, a 4B multimodal model for pixel-level grounding and visual reasoning. You describe what you're looking for in an image, and it returns boxes or pixel masks for it. It extends Qwen3.5-4B with a lightweight mask decoder, so the same model both answers and decodes masks. **What it can do:** * Find an object from a phrase and return a box or a pixel mask * Mark every instance of a category, each with a box and a mask * Reasoning segmenta",
+     "kr": "헌터 📌 샤오미의 SeerRay Lab이 픽셀 단위 그라운딩 및 시각 추론을 위한 4B 멀티모달 모델 **Xiaomi-Lens-0**를 방금 공개했습니다. 이미지에서 찾고 싶은 대상을 설명하면 바운딩 박스나 픽셀 마스크로 반환해 줍니다. Qwen3.5-4B에 경량 마스크 디코더를 확장해 동일한 모델이 응답과 마스크 디코딩을 모두 처리합니다. **주요 기능:** * 문구로 객체를 찾아 박스나 픽셀 마스크 반환 * 특정 카테고리의 모든 인스턴스를 각각 박스와 마스크로 표시 * 추론 세그멘테이션..."
+    },
+    {
+     "author": "Shakira English",
+     "is_maker": false,
+     "text": "The 4B size caught my attention. How much GPU memory does it need for practical use, especially when running segmentation on larger images?",
+     "kr": "4B라는 크기가 눈에 띄네요. 실용적으로 사용할 때, 특히 큰 이미지에서 세그멘테이션을 실행할 때 GPU 메모리가 얼마나 필요한가요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The 4B size is what stood out to me — pixel-level grounding and masks from the same backbone that answers questions, without needing a huge model. The reasoning segmentation example, like \"what could package a gift?\", is a neat test of that. For image tools that need to point at a specific thing, having boxes and masks in one small open model feels genuinely useful.",
+     "kr": "4B 크기라는 점이 가장 돋보이네요. 거대한 모델 없이도 질문에 답하는 동일한 백본에서 픽셀 단위 그라운딩과 마스크까지 생성한다니요. \"선물을 포장할 수 있는 것은 무엇인가?\" 같은 추론 세그멘테이션 예시도 이를 잘 보여주는 멋진 테스트입니다. 특정 대상을 가리켜야 하는 이미지 도구에서 박스와 마스크를 하나의 작은 오픈 모델로 처리할 수 있다는 점이 정말 실용적으로 느껴집니다."
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Likely AI Four billion parameters is small enough to run on the machine holding the photo, and one decoder shared by answers and reasoning is what makes that practical. Does the mask come back at full image resolution, or scaled down to the encoder grid?",
+     "kr": "[AI 작성 추정] 40억 파라미터는 사진이 저장된 기기에서 바로 실행할 수 있을 만큼 작고, 응답과 추론이 하나의 디코더를 공유한다는 점이 실용성을 높여주네요. 출력 마스크는 원본 이미지 전체 해상도로 반환되나요, 아니면 인코더 그리드 크기로 축소되어 나오나요?"
+    },
+    {
+     "author": "Umar Abdullah",
+     "is_maker": false,
+     "text": "Likely AI Building it around \"A 4B open model that points to objects at pixel level\" keeps it focused. It gives Xiaomi-Lens-0 a clear reason to exist next to bigger tools.",
+     "kr": "[AI 작성 추정] \"픽셀 단위로 객체를 가리키는 4B 오픈 모델\"이라는 방향성에 집중해 설계한 점이 좋네요. 더 거대한 도구들 사이에서도 Xiaomi-Lens-0만의 분명한 존재 이유를 만들어 줍니다."
+    }
+   ],
+   "slug": "xiaomi-lens-0"
+  }
+ ],
+ "disquiet": [
+  {
+   "slug": "fitstreak-25dd47c8-d6e8-4ee0-b66d-8896275b1752",
+   "name": "FitStreak",
+   "tagline": "5분 홈트와 함께 자라는 펫, iPhone 운동 앱",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/fitstreak-25dd47c8-d6e8-4ee0-b66d-8896275b1752",
+   "comment": "짧은 실내 운동 습관을 반려 캐릭터 육성 요소와 결합한 iOS 기반 피트니스 앱으로, 운동 지속 동기를 게임화 방식으로 풀어내려는 시도가 돋보입니다."
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
