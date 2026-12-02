@@ -28,7 +28,7 @@
             margin: 0 auto;
         }
         .page-header {
-            margin-bottom: 28px;
+            margin-bottom: 20px;
             padding-bottom: 16px;
             border-bottom: 1px solid var(--border-color);
             display: flex;
@@ -37,6 +37,38 @@
         }
         .page-title { font-size: 24px; font-weight: 800; }
         .post-count { color: var(--subtext-color); font-size: 14px; }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .chip {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: #c9ccd1;
+            border-radius: 18px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .chip:hover {
+            border-color: #3b3d42;
+            color: #fff;
+        }
+        .chip.active {
+            background: var(--accent-color);
+            border-color: transparent;
+            color: #fff;
+        }
+        .noresult {
+            display: none;
+            text-align: center;
+            color: var(--subtext-color);
+            padding: 40px 0;
+        }
         .card-grid {
             display: flex;
             flex-direction: column;
@@ -66,8 +98,17 @@
             display: flex;
             align-items: baseline;
             gap: 8px;
+            flex-wrap: wrap;
         }
         .author-name { font-weight: 700; font-size: 15px; }
+        .folder-tag {
+            background: #1e2a24;
+            color: #8fd3a8;
+            border-radius: 10px;
+            padding: 1px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
         .author-handle {
             color: var(--subtext-color);
             font-size: 13px;
@@ -124,12 +165,22 @@
             <h1 class="page-title">Threads 아카이브</h1>
             <span class="post-count">총 23건</span>
         </header>
+        <nav class="chips" id="chips">
+            <button class="chip active" data-f="__all__">전체 23</button>
+            <button class="chip" data-f="AI">📁 AI 14</button>
+            <button class="chip" data-f="사업">📁 사업 8</button>
+            <button class="chip" data-f="건강">📁 건강 0</button>
+            <button class="chip" data-f="꿀팁">📁 꿀팁 1</button>
+            <button class="chip" data-f="미분류">📁 미분류 0</button>
+        </nav>
+        <div class="noresult" id="noresult">이 폴더에는 아직 게시물이 없습니다</div>
         <main class="card-grid">
             
-        <div class="archive-card">
+        <div class="archive-card" id="DgWfNeQD491" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">퀀텀점프클럽 | 기업 AI 도입</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-11-30 12:55</span>
             </div>
@@ -148,10 +199,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DgCneAzD1wv" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">TaeHo</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-11-22 19:42</span>
             </div>
@@ -170,10 +222,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dfk9N9wAhxe" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">성공북스77</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-11-11 07:15</span>
             </div>
@@ -192,10 +245,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="De_u05BkwPo" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">이소정 l 콘텐츠로 사람과 비즈니스를 키웁니다</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-10-27 20:17</span>
             </div>
@@ -214,10 +268,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DetixtzH-zu" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">차주완</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-20 18:46</span>
             </div>
@@ -236,10 +291,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Demdq-hGLKx" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">돈버는 빈이형 | 경제·돈의 흐름</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-18 00:46</span>
             </div>
@@ -258,10 +314,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Del0_o3mtE2" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">숏튜버</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-17 18:51</span>
             </div>
@@ -280,10 +337,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DelKhZgG8dm" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">QT_Lab_ai | Ai, 부업</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-17 12:40</span>
             </div>
@@ -302,10 +360,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DekqpH1j9Zg" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">QT_Lab_ai | Ai, 부업</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-17 08:01</span>
             </div>
@@ -324,10 +383,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dei5QGzigCS" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">정 | 0 to 1 실행하는 사람</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-16 15:30</span>
             </div>
@@ -346,10 +406,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DeQkKNTj5zA" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">QT_Lab_ai | Ai, 부업</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-09 12:40</span>
             </div>
@@ -368,10 +429,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DeKzrVHiQXK" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">​딸깍보스 | 식품위탁판매 수익화 전문가</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-10-07 07:00</span>
             </div>
@@ -390,10 +452,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="DeApn8ZH3nY" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">낭만AI</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-03 08:20</span>
             </div>
@@ -412,10 +475,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd_LU9UEwfn" data-folder="꿀팁">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">이슬기</span>
+                    <span class="folder-tag">📁 꿀팁</span>
                 </div>
                 <span class="card-date">2026-10-02 18:36</span>
             </div>
@@ -434,10 +498,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd_J0yDCdoA" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">전자책 · AI 부업 · 지식창업 교육 | 스레드스파이</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-02 18:23</span>
             </div>
@@ -456,10 +521,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd_JsyHia-Z" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">전자책 · AI 부업 · 지식창업 교육 | 스레드스파이</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-02 18:22</span>
             </div>
@@ -478,10 +544,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd8kTI3CX-M" data-folder="AI">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">전자책 · AI 부업 · 지식창업 교육 | 스레드스파이</span>
+                    <span class="folder-tag">📁 AI</span>
                 </div>
                 <span class="card-date">2026-10-01 18:16</span>
             </div>
@@ -500,10 +567,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd8gVROjDGv" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">Brezel</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-10-01 17:42</span>
             </div>
@@ -522,10 +590,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd6mHDQkj-H" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">​딸깍보스 | 식품위탁판매 수익극대화 전문가</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-09-30 23:54</span>
             </div>
@@ -544,10 +613,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd6jAGTEs-N" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">코리안 머니 프린터</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-09-30 23:26</span>
             </div>
@@ -566,10 +636,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd56CCsCQlp" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">Ashton</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-09-30 17:28</span>
             </div>
@@ -588,10 +659,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd3wE53FLtM" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">코리안 머니 프린터</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-09-29 21:23</span>
             </div>
@@ -610,10 +682,11 @@
             </div>
         </div>
         
-        <div class="archive-card">
+        <div class="archive-card" id="Dd1g-cvEtix" data-folder="사업">
             <div class="card-header">
                 <div class="card-author">
                     <span class="author-name">코리안 머니 프린터</span>
+                    <span class="folder-tag">📁 사업</span>
                 </div>
                 <span class="card-date">2026-09-29 00:33</span>
             </div>
@@ -634,5 +707,25 @@
         
         </main>
     </div>
+    <script>
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('.archive-card');
+    var noresult = document.getElementById('noresult');
+    chips.forEach(function(ch) {
+      ch.addEventListener('click', function() {
+        chips.forEach(function(c) { c.classList.remove('active'); });
+        ch.classList.add('active');
+        var f = ch.getAttribute('data-f');
+        var shown = 0;
+        cards.forEach(function(card) {
+          var ok = (f === '__all__' || card.getAttribute('data-folder') === f);
+          card.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        noresult.style.display = shown ? 'none' : 'block';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      });
+    });
+    </script>
 </body>
 </html>
