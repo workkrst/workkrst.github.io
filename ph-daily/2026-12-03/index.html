@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-03</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-03 · Top 5 · 수집 댓글 50개 · 수집 2026-12-03 12:31 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-03",
+ "collected_at": "2026-12-03 12:31 KST",
+ "summary": "오늘 Product Hunt Top 5는 GEO 도구(Wellows)와 모바일 AI 비서(readywhen)부터 AI 워크플로우 기반 HR·데이터 인프라(Thrivea, Landbase), 오픈웨이트 코딩 모델(Amazon Ergo)까지 AI 에이전트 생태계의 모델·인프라·실무 앱 영역이 고르게 분포했습니다. 커뮤니티 댓글에서는 화려한 기능 시연보다 데이터 보안과 신뢰도 검증(Claude 비즈니스 API 학습 미사용, 20개 이상 제공업체 워터폴 검증, AI 인용 변동성 및 오래된 정보 대응), 기존 도구 연동성(캘린더·급여·MCP), 장시간 세션의 실제 품질 유지력 같은 현장 도입 기준에 질문이 집중됐습니다. 전반적으로 AI 도구의 실무 정착 단계에서 지속성·정확도·운영 안전성을 구체적으로 검증하려는 흐름이 뚜렷했습니다.",
+ "notable": [
+  {
+   "slug": "wellows-3",
+   "why": "AI 답변 출처의 변동성을 '지속성 점수'로 추적하는 GEO 플랫폼으로 346표를 기록하며 오늘 1위에 올랐습니다. 댓글에서는 주간 인용 변화에 따른 GamePlan 우선순위 재조정 여부와 오래된 정보 페이지 인용 시 대응 등 실무 질문이 이어졌고, 창업자가 주간 변동 리포트와 기존 페이지 섹션별 업데이트 안내 방식을 구체적으로 답변하며 마케터와 에이전시의 높은 관심을 끌어냈습니다."
+  },
+  {
+   "slug": "amazon-ergo",
+   "why": "Amazon이 1.1T(활성 55B) 규모 오픈웨이트 코딩 추론 모델을 입력·출력 100만 토큰당 $1/$3 가격과 초당 400+ 토큰 속도로 공개하며 모델 경쟁에 본격 가세했습니다. 메이커 공식 댓글은 없었지만 커뮤니티 댓글에서는 저렴한 가격과 속도보다 장시간 멀티파일 리팩토링 세션에서 1M 컨텍스트 윈도우가 끝까지 일관된 품질을 유지할 수 있는지가 실제 도입의 핵심 관건으로 짚어졌습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Wellows",
+   "tagline_en": "AI answers keep changing sources. See which ones stick.",
+   "tagline_kr": "AI 답변의 출처는 계속 바뀝니다. 끝까지 살아남는 출처를 확인하세요.",
+   "image": "https://ph-files.imgix.net/12ad52a3-8dde-4c07-8a2a-00f9b332207f.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://wellows.com/&utm_source=producthunt",
+   "categories": [
+    "GEO Tools"
+   ],
+   "upvotes": 346,
+   "comments_count": 53,
+   "maker": [
+    "Masab Gadit"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Wellows는 ChatGPT, Gemini, Google AI Overviews 및 AI Mode 전반에서 브랜드의 AI 검색 노출과 인용 현황을 추적하는 GEO(생성형 엔진 최적화) 플랫폼입니다. 매주 변동하는 AI 인용 출처 중 어떤 페이지가 꾸준히 유지되는지를 'Stickiness Score(지속성 점수)'로 분석해 우선순위가 높은 아웃리치 대상을 파악할 수 있습니다. 페이지별 구체적인 수정안과 근거를 제시하는 콘텐츠 최적화 기능은 물론, 키워드 잠식(cannibalization)과 내부 링크 문제 해결까지 지원합니다. 또한 실시간 SERP 및 LLM 분석을 바탕으로 브랜드 가이드라인에 맞춘 콘텐츠 제작 기능과 30일 단위 주간 실행 계획인 GamePlan을 제공합니다. 에이전시를 위한 화이트라벨 리포트(Pitches)와 27개 항목 100점 만점의 기술 감사(Technical Audit)도 함께 갖추고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/wellows-3",
+   "comment_summary": "커뮤니티에서는 AI 답변의 변동성에 대한 신뢰도 산출 방식, 오래된 정보가 인용될 때의 감지 여부, 그리고 에이전시용 다중 브랜드 워크스페이스 및 화이트라벨 리포트 지원 여부에 대한 실무 질문이 주를 이뤘습니다. 창업자 Masab은 매일 프롬프트를 실행해 롤링 윈도우로 지속성 점수를 산출하는 방식과 주간 변동 리포트로 GamePlan 우선순위가 동적으로 조정되는 구조, 클라이언트별 독립 프로젝트 지원 등을 상세히 답변했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 Masab here, founder of Wellows, the Result Crafter for AI search. You got cited. Then you disappeared. Ask AI the same question on two different days and it can cite different pages. Cited once is luck. Staying cited is craft. When we launched in April, Wellows showed brands how AI talks about them. Since then, the two questions we heard most were: which fix comes first, and will that citation last? Wellows 2.0 answers both, then lays out the work: **📨 Outreach + Stickiness ",
+     "kr": "📌 안녕하세요 프로덕트 헌트 👋 AI 검색을 위한 Result Crafter, Wellows의 창업자 Masab입니다. 인용되었다가 금세 사라진 경험 있으시죠. 같은 질문을 이틀에 걸쳐 AI에게 물어도 서로 다른 페이지를 인용할 수 있습니다. 한 번 인용되는 것은 운이지만, 계속 인용되는 것은 기술입니다. 4월 출시 당시 Wellows는 AI가 브랜드를 어떻게 설명하는지 보여주었습니다. 그 이후 가장 많이 받은 질문 두 가지는 '어떤 수정부터 해야 하는가'와 '그 인용이 오래 유지될 것인가'였습니다. Wellows 2.0은 두 질문 모두에 답하고 실행 계획까지 제시합니다: **📨 아웃리치 + Stickiness...**"
+    },
+    {
+     "author": "Saurabh Rai",
+     "is_maker": false,
+     "text": "@masabgadit This space is going to get bigger and bigger. But do you have any guides or skills that folks can use to do an initial assessment for GEO readiness? And how well the translation from SEO (prev Google Page 1) -> AI overview is?",
+     "kr": "@masabgadit 이 시장은 앞으로 점점 더 커질 것 같습니다. 혹시 사람들이 GEO 준비도를 초기 진단할 수 있는 가이드나 스킬도 제공하시나요? 그리고 기존 SEO(구글 1페이지)에서 AI 오버뷰로의 전환은 어느 정도 잘 이어지는지도 궁금합니다."
+    },
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "@srbhr Thanks! Totally agree, it's only getting bigger and after yesterday's announcement about GSC its going to explode :D For a quick GEO readiness check, try our free AI Visibility Report (wellows.com/tools/ai-visibility-report). Drop in your domain and see how ChatGPT, Gemini and Google's AI Overviews and AI Mode describe you, and who's getting cited instead. There's also Prompt Audit (wellows.com/tools/prompt-audit), which tells you how hard it is to get cited for a given prompt, kind of li",
+     "kr": "@srbhr 감사합니다! 전적으로 동의합니다. 어제 GSC 관련 발표 이후로 시장은 더 폭발적으로 성장할 것 같아요 :D 빠른 GEO 준비도 점검을 위해서는 무료 AI 가시성 리포트(wellows.com/tools/ai-visibility-report)를 사용해 보세요. 도메인을 입력하면 ChatGPT, Gemini, Google AI Overviews 및 AI Mode가 귀사를 어떻게 설명하는지, 그리고 대신 누가 인용되고 있는지 확인할 수 있습니다. 특정 프롬프트에서 인용되기 얼마나 어려운지 알려주는 Prompt Audit(wellows.com/tools/prompt-audit)도 있는데, 일종의..."
+    },
+    {
+     "author": "Kate Ramakaieva",
+     "is_maker": false,
+     "text": "Congrats on the launch, Wellows team! Great hunt @rohanrecommends 🎉 Pitches is a really nice touch for agencies. Does GamePlan reshuffle priorities every week as citations shift, or does the plan stay fixed once it's built?",
+     "kr": "출시 축하합니다, Wellows 팀! 멋진 헌트예요 @rohanrecommends 🎉 Pitches 기능은 에이전시에게 정말 유용해 보입니다. GamePlan은 인용 현황이 바뀔 때마다 매주 우선순위를 다시 조정하나요, 아니면 한 번 생성되면 계획이 고정되나요?"
+    },
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "@rohanrecommends @kate\\_ramakaieva Thanks so much 🙌 GamePlan is built as a 30-day plan, broken down week by week, so your team has a clear order to work in. It isn't locked in place, though. Every week you get a movement report showing what shifted, what was gained and what was lost. If a citation drops or a competitor takes a spot, that gets pulled up in the plan's priorities. So the structure stays steady, and the priorities follow the data",
+     "kr": "@rohanrecommends @kate_ramakaieva 정말 감사합니다 🙌 GamePlan은 팀이 명확한 순서대로 작업할 수 있도록 주 단위로 나뉜 30일 계획으로 구성됩니다. 다만 그대로 고정되지는 않습니다. 매주 무엇이 바뀌었고 무엇을 얻거나 잃었는지 보여주는 변동 리포트가 제공됩니다. 인용이 떨어지거나 경쟁사가 자리를 차지하면 해당 항목이 계획의 상위 우선순위로 끌어올려집니다. 즉 구조는 안정적으로 유지되면서 우선순위는 데이터를 따라갑니다."
+    },
+    {
+     "author": "Deciphai Cognitive Solutions",
+     "is_maker": false,
+     "text": "Likely AI @masabgadit Love the positioning, especially **“Cited once is luck. Staying cited is craft.”** 👏",
+     "kr": "Likely AI @masabgadit 포지셔닝이 정말 마음에 드네요, 특히 **“한 번 인용되는 것은 운이지만, 계속 인용되는 것은 기술이다.”**라는 문구가요 👏"
+    },
+    {
+     "author": "Agshin Rajabov",
+     "is_maker": false,
+     "text": "congrats on the launch masab. first page i refresh is the one that already gets cited but with old info, like old pricing or a feature we removed. thats worse than not being cited at all, ai keeps telling people wrong things about you. does wellows flag when the cited page is outdated?",
+     "kr": "출시 축하해요 Masab. 제가 가장 먼저 새로 고치는 페이지는 이미 인용되고 있지만 예전 가격이나 제거된 기능처럼 오래된 정보가 담긴 페이지입니다. AI가 사람들에게 잘못된 정보를 계속 알려주기 때문에 아예 인용되지 않는 것보다 더 안 좋죠. Wellows는 인용된 페이지가 오래된 정보일 때 이를 감지해 표시해 주나요?"
+    },
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "@agshin\\_rajabov Thank you! And agreed, a stale page that's still cited is the worst kind of visibility. Where Wellows helps today is the other side of it: when you already have a page that should be cited but isn't, it tells you that page exists and exactly what to update, section by section, and where, using the pages AI is citing right now as the reference. So you're refreshing the right page with the right info, not rewriting blind. A flag for pages that are cited but carry outdated info, li",
+     "kr": "@agshin_rajabov 감사합니다! 맞습니다, 오래된 페이지가 계속 인용되는 것이 가장 최악의 노출 방식이죠. 현재 Wellows가 돕는 부분은 그 반대편입니다. 인용되어야 하는데 그렇지 못한 기존 페이지가 있을 때, 그 페이지의 존재를 알려주고 현재 AI가 인용 중인 페이지를 참고해 어떤 섹션을 어디서 어떻게 업데이트해야 하는지 정확히 짚어줍니다. 그래서 막연히 다시 쓰는 것이 아니라 올바른 페이지를 올바른 정보로 갱신할 수 있습니다. 인용은 되지만 오래된 정보를 담고 있는 페이지를 표시하는 기능은..."
+    },
+    {
+     "author": "Richard Acheampong",
+     "is_maker": false,
+     "text": "Congrats on the launch. I find this very interesting since AI answers vary a lot. Two quick questions please. Do you have a confidence range and secondly, do you have data to support citation gains to actual signups?",
+     "kr": "출시 축하합니다. AI 답변은 변동이 매우 크기 때문에 굉장히 흥미롭게 보입니다. 짧은 질문 두 가지만 드릴게요. 신뢰 구간(confidence range)을 제공하시나요? 그리고 두 번째로, 인용 증가가 실제 가입으로 이어진다는 뒷받침 데이터가 있나요?"
+    },
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "@richatsealedvault Thank you! And you're right, AI answers vary a lot, which is exactly why we never treat one answer as the truth. **Confidence:** we run each prompt every day and look at the pattern over time, not single snapshots. Scores are smoothed over a rolling window, so one odd answer doesn't swing your numbers, and the Stickiness Score only builds up once a page keeps showing up day after day. So rather than a single number, you see how consistently you're cited, mentioned and recommen",
+     "kr": "@richatsealedvault 감사합니다! 말씀하신 대로 AI 답변은 변동이 커서 저희도 단 한 번의 답변을 진실로 취급하지 않습니다. **신뢰도:** 각 프롬프트를 매일 실행해 단일 스냅샷이 아니라 시간에 따른 패턴을 봅니다. 점수는 롤링 윈도우(이동 구간)로 평활화되어 이상치 답변 하나가 수치를 흔들지 않으며, Stickiness Score는 페이지가 며칠에 걸쳐 꾸준히 노출될 때만 쌓입니다. 따라서 단일 숫자 대신 얼마나 일관되게 인용되고, 언급되고, 추천되는지를..."
+    },
+    {
+     "author": "Abu Sufyan",
+     "is_maker": false,
+     "text": "I'd be running this for several clients. Can I set up a separate workspace for each brand, and can the reports go out white-label like the free AI Visibility Report?",
+     "kr": "여러 클라이언트를 대상으로 운영하려고 합니다. 브랜드마다 별도의 워크스페이스를 설정할 수 있나요? 그리고 무료 AI 가시성 리포트처럼 리포트를 화이트라벨로 내보낼 수 있나요?"
+    },
+    {
+     "author": "Masab Gadit",
+     "is_maker": true,
+     "text": "@abu\\_sufyan7 Yes to both 🙂 Each client gets its own project in Wellows, with its own prompts, competitors and engines, so you can keep every brand separate and switch between them easily. A lot of agencies already run their clients this way.",
+     "kr": "@abu_sufyan7 둘 다 가능합니다 🙂 각 클라이언트는 Wellows 내에서 자체 프롬프트, 경쟁사, 엔진 설정을 갖춘 개별 프로젝트를 갖게 되므로 모든 브랜드를 분리해 관리하고 쉽게 전환할 수 있습니다. 이미 많은 에이전시가 이런 방식으로 클라이언트를 운영하고 있습니다."
+    }
+   ],
+   "slug": "wellows-3"
+  },
+  {
+   "rank": 2,
+   "name": "readywhen",
+   "tagline_en": "Your personal assistant on your phone",
+   "tagline_kr": "휴대폰 속 나만의 개인 비서",
+   "image": "https://ph-files.imgix.net/ce187f3e-ae15-4cda-9453-ffc31ee55998.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://app.readywhen.ai/start?utm_source=producthunt&utm_medium=listing&utm_campaign=mobile_app",
+   "categories": [
+    "Productivity"
+   ],
+   "upvotes": 244,
+   "comments_count": 26,
+   "maker": [
+    "Sancar"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "readywhen은 이동 중에도 업무를 처리해야 하는 소규모 비즈니스 운영자를 위한 모바일 기반 개인 AI 비서입니다. 전화, 문자 메시지 또는 음성 메모로 지시하면 약속한 업무를 놓치지 않도록 기록하고 누가 회신을 기다리고 있는지 추적해 줍니다. 나중에 참고할 사진을 보내거나 팀 모임 장소를 찾고, 영수증을 정리하는 등 일상적인 실무를 대신 처리합니다. 모든 외부 발송 작업은 사용자의 최종 승인(OK)을 거치도록 설계되었으며, 단순 채팅을 넘어 자동 업데이트되는 할 일 목록 형태의 웹 프로젝트 보드도 함께 제공합니다. 현재 iPhone에서 무료로 다운로드할 수 있으며, Anthropic의 Claude 비즈니스 API 기반으로 암호화된 데이터 보호를 지원합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/readywhen",
+   "comment_summary": "사용자 댓글에서는 이메일 등 개인 데이터 거버넌스와 보안, Android 출시 일정 및 다국어 지원, 그리고 타 AI 에이전트(OpenAI 등)와의 차별점에 대한 질문이 이어졌습니다. 공동 창업자 Sancar는 Claude 비즈니스 API를 사용해 모델 학습에 데이터를 쓰지 않으며, 곧 Android 버전을 출시할 예정이고 소규모 사업자를 위한 웹 프로젝트 보드 가시성에 집중하고 있다고 설명했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt 👋 I’m Sançar, co-founder of **ready**_when_. If you run your business on the go, this one’s for you. You say yes to things all day. A “leave it with me” at the end of a customer call. An investor who wants the deck “when you get a chance”. A client who needs the proposal by Friday. A pricing idea you have on the walk back from a meeting. By the time you sit down, half of it has slipped, and the bit you do remember is still in your head at 11pm. None of us drop the ball on purpo",
+     "kr": "📌 안녕하세요 프로덕트 헌트 👋 **ready**_when_의 공동 창업자 Sançar입니다. 이동 중에 사업을 운영하신다면 바로 여러분을 위한 제품입니다. 우리는 하루 종일 여러 일에 '알겠다'고 답합니다. 고객 통화 끝의 '저에게 맡겨주세요', '시간 될 때' 자료를 달라는 투자자, 금요일까지 제안서가 필요한 클라이언트, 미팅 후 걸어가다 떠오른 가격 아이디어까지. 자리에 앉을 때쯤이면 절반은 놓쳤고, 기억나는 일부도 밤 11시까지 머릿속에 맴돕니다. 누구도 일부러 일을 빠뜨리지는..."
+    },
+    {
+     "author": "Marcin Praski",
+     "is_maker": false,
+     "text": "About to try it out now! How does your governance look like? Do you host your own models, or is my data (email inbox) shared with third parties. Congratulations on your launch!",
+     "kr": "지금 바로 써보려고 합니다! 데이터 거버넌스는 어떻게 구성되어 있나요? 자체 모델을 호스팅하시나요, 아니면 제 데이터(이메일 수신함 등)가 제3자와 공유되나요? 출시 축하드립니다!"
+    },
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "@marcinpraski Thanks so much! Great question. We don't host our own models. readywhen runs on Anthropic's Claude via their business API, so your data is never used to train any models, theirs or ours. Everything is encrypted, it's only shared with the few providers we need to run the service, and you can disconnect or delete your data whenever you want. Hope you enjoy it, and let me know what you think!",
+     "kr": "@marcinpraski 정말 감사합니다! 좋은 질문이네요. 저희는 자체 모델을 호스팅하지 않습니다. readywhen은 Anthropic의 Claude 비즈니스 API를 통해 구동되므로 귀하의 데이터는 저희나 Anthropic의 모델 학습에 절대 사용되지 않습니다. 모든 데이터는 암호화되며 서비스 운영에 필수적인 소수의 제공업체와만 연동되고, 원할 때 언제든 연결을 해제하거나 데이터를 삭제할 수 있습니다. 잘 사용해 보시고 의견도 들려주세요!"
+    },
+    {
+     "author": "Marcin Praski",
+     "is_maker": false,
+     "text": "@meandering\\_sancar Thank you! I'll give it a go then.",
+     "kr": "@meandering_sancar 감사합니다! 그럼 한 번 써보겠습니다."
+    },
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "@marcinpraski 🎉",
+     "kr": "@marcinpraski 🎉"
+    },
+    {
+     "author": "Alex Berlyand",
+     "is_maker": false,
+     "text": "congrats on the launch it is a great product, quick question i want to know when it it available for android and how many languages it can translate ?",
+     "kr": "출시 축하합니다, 정말 멋진 제품이네요. 짧은 질문이 있는데 Android 버전은 언제 출시되나요? 그리고 몇 개 언어를 번역할 수 있나요?"
+    },
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "@alex\\_berlyand we'll be launching on Android soon so definitely keep an eye out. I recommend following us on Insta so you will see when it goes live. We're at @readywhenhq. Regarding languages, you can already chat with readywhen in multiple languages but it's definitely still best in English.",
+     "kr": "@alex_berlyand 조만간 Android에서도 출시할 예정이니 꼭 지켜봐 주세요. 출시 소식을 보시려면 인스타그램(@readywhenhq) 팔로우를 추천드립니다. 언어의 경우 이미 여러 언어로 readywhen과 대화할 수 있지만, 현재로서는 여전히 영어에서 가장 뛰어난 성능을 보입니다."
+    },
+    {
+     "author": "Dilmurat Zairakhunov",
+     "is_maker": false,
+     "text": "What kind difference between your agent and dots (openai )",
+     "kr": "여러분 에이전트와 dots(OpenAI)의 차이점은 무엇인가요?"
+    },
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "@nekiaz there are a lot of similarities but we're laser focussed on the small business owners. Big feedback we got early on is that hands-on business owners don't only want to interact with their agent like a chatbot, but also have a source of truth project board where they get full visbility of what's being worked on (like a auto-updating to-do-list). That's why we also have a web app.",
+     "kr": "@nekiaz 비슷한 점도 많지만 저희는 소규모 비즈니스 운영자에 집중하고 있습니다. 초기에 얻은 큰 피드백은 실무형 사업자들이 에이전트와 챗봇처럼 대화하는 것뿐만 아니라, 현재 어떤 일이 진행 중인지 한눈에 파악할 수 있는 단일 기준점(source of truth)인 프로젝트 보드(자동 업데이트되는 할 일 목록 같은)를 원한다는 점이었습니다. 그래서 저희는 웹 앱도 함께 제공하고 있습니다."
+    },
+    {
+     "author": "KP",
+     "is_maker": false,
+     "text": "Hunter Hey PH 👋 Excited to hunt readywhen again! I've hunted this team before and they're relentless shippers, so I was happy to help with this one too. If you run your business from your phone, you know how it goes: you say yes to things all day, like a proposal by Friday, a deck for an investor, or a follow up after a call, and by evening half of it has slipped. readywhen is a personal assistant on your phone that catches all of it. You call it, message it or send a voice note, and it keeps tr",
+     "kr": "헌터 안녕하세요 PH 👋 readywhen을 다시 헌트하게 되어 기쁩니다! 이 팀을 이전에도 헌트한 적이 있는데 정말 끊임없이 제품을 만들어내는 팀이라 이번에도 기꺼이 도왔습니다. 휴대폰으로 사업을 운영해 보신 분이라면 금요일까지 보내야 할 제안서, 투자자용 덱, 통화 후 후속 조치 등 하루 종일 약속을 하다가 저녁이면 절반을 놓치는 상황을 잘 아실 겁니다. readywhen은 그 모든 것을 챙겨주는 휴대폰 속 개인 비서입니다. 전화를 걸거나 메시지, 음성 메모를 보내면 모든 내용을..."
+    },
+    {
+     "author": "Sancar",
+     "is_maker": true,
+     "text": "@thisiskp\\_ really appreciate your support!",
+     "kr": "@thisiskp_ 응원해 주셔서 정말 감사합니다!"
+    },
+    {
+     "author": "Shahriar Hasan",
+     "is_maker": false,
+     "text": "If I ask readywhen to follow up with a client on Friday (or any other day), can it draft the message for me and tell me if the client already replied?",
+     "kr": "제가 readywhen에게 금요일(또는 다른 날짜)에 클라이언트에게 후속 연락을 하라고 요청하면, 메시지를 대신 초안 작성해 주고 클라이언트가 이미 답장했는지도 알려줄 수 있나요?"
+    }
+   ],
+   "slug": "readywhen"
+  },
+  {
+   "rank": 3,
+   "name": "Thrivea",
+   "tagline_en": "Free hiring for startups, HR for every day after",
+   "tagline_kr": "스타트업을 위한 무료 채용, 그리고 그 이후 매일의 HR",
+   "image": "https://ph-files.imgix.net/dd21bc6f-5e03-4337-be9c-06b65f2ea737.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://thrivea.com/&utm_source=producthunt",
+   "categories": [
+    "AI Chatbots",
+    "Hiring software",
+    "AI Workflow Automation"
+   ],
+   "upvotes": 220,
+   "comments_count": 60,
+   "maker": [
+    "Tijana Andjelic",
+    "Mirjana Trifković",
+    "Marko Karanović"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Thrivea는 스타트업이 신용카드 등록 없이 무료로 무제한 채용 공고를 올리고 팀 전체와 협업해 오퍼 서명까지 마무리할 수 있는 AI 기반 HR 플랫폼입니다. 지원자 진행 상황 안내를 자동화하고, 채용이 확정된 후보자는 별도의 재입력 없이 지원자 프로필이 그대로 직원 레코드로 전환되어 온보딩으로 자연스럽게 이어집니다. 채용 전환 시 문서 처리, 승인, 매니저 및 IT 팀 업무 배정, 온보딩 체크인까지 하나의 워크플로우로 자동 실행되며 채용 과정의 내부 메모는 입사자에게 비공개로 유지됩니다. 또한 Claude, ChatGPT, Slack 또는 Pops와 MCP 등으로 연동해 대화하듯 온보딩과 HR 행정 업무를 처리할 수 있습니다. 현재 Google Calendar 면접 일정 자동화 연동을 지원하며, 향후 급여(Payroll) 및 외부 HR 시스템 연동도 순차적으로 확대할 예정입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/thrivea",
+   "comment_summary": "댓글에서는 채용 단계에서 직원 레코드로 데이터가 매끄럽게 이어지는 구조와 MCP 연동 기능에 대한 긍정적인 반응이 많았으며, 캘린더 및 외부 HR 시스템 연동 계획에 대한 질문이 나왔습니다. 메이커 팀은 Google Calendar 워크플로우 지원과 향후 급여 시스템 연동 계획을 공유하며 사용자들의 연동 요청(Factorial 등)을 적극적으로 수렴했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Tijana Andjelic",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I’m Tijana, co-founder and CEO of Thrivea, an HR platform where AI handles the admin. If you're hiring while building a product or running a team, you know how quickly the process fills your day. Candidates need updates, colleagues need to share feedback, and offers need to get approved and signed. We built Thrivea together with Vega IT, a software company of 800 people, after living this ourselves: every hire meant chasing updates across separate HR tools and re-typing the ",
+     "kr": "📌 안녕하세요 프로덕트 헌트 👋 AI가 행정 업무를 처리해 주는 HR 플랫폼 Thrivea의 공동 창업자 겸 CEO Tijana입니다. 제품을 만들거나 팀을 운영하면서 채용까지 병행해 보셨다면 이 과정이 하루를 얼마나 빨리 채우는지 아실 겁니다. 지원자에게는 진행 상황을 알려줘야 하고, 동료들은 피드백을 공유해야 하며, 오퍼는 승인과 서명을 받아야 합니다. 저희는 800명 규모의 소프트웨어 기업 Vega IT와 함께 직접 이 문제를 겪은 뒤 Thrivea를 만들었습니다. 채용할 때마다 분리된 HR 툴들 사이에서 업데이트를 챙기고 데이터를 다시 입력해야..."
+    },
+    {
+     "author": "Kate Ramakaieva",
+     "is_maker": false,
+     "text": "@tijana007 go, team!",
+     "kr": "@tijana007 팀 화이팅!"
+    },
+    {
+     "author": "Mirjana Trifković",
+     "is_maker": true,
+     "text": "@tijana007 So far people are loving the \"candidate data moving to employee record\" part + MCP options allowing them to chat & work. Keeping my notes open for the rest of the day 🤓📝",
+     "kr": "@tijana007 지금까지 반응들을 보면 '지원자 데이터가 직원 레코드로 바로 넘어가는 기능'과 대화하며 업무를 처리할 수 있는 MCP 옵션을 특히 좋아해 주시네요. 하루 종일 메모장을 열어두고 피드백을 기록하고 있습니다 🤓📝"
+    },
+    {
+     "author": "Zoja Kukic",
+     "is_maker": false,
+     "text": "@tijana007 Love how you are now connecting hiring process with the rest of the HR system, great work!",
+     "kr": "@tijana007 채용 프로세스를 나머지 HR 시스템과 하나로 연결한 점이 정말 멋지네요, 훌륭합니다!"
+    },
+    {
+     "author": "Kate Ramakaieva",
+     "is_maker": false,
+     "text": "Congrats, team! Great launch! Does Thrivea integrate with Google Calendar or Outlook for scheduling interviews?",
+     "kr": "축하합니다 팀! 멋진 출시네요! Thrivea는 면접 일정 조율을 위해 Google Calendar나 Outlook과 연동되나요?"
+    },
+    {
+     "author": "Marko Karanović",
+     "is_maker": true,
+     "text": "@kate\\_ramakaieva Thanks Kate! Google Calendar yes. You can set up a workflow that runs when a candidate moves to the Interview stage, creates the event and invites the interviewers. Outlook isn't there yet. For booking, a lot of teams just have the workflow email the candidate their Calendly or Google booking link.",
+     "kr": "@kate_ramakaieva 감사합니다 Kate! Google Calendar는 지원합니다. 지원자가 면접 단계로 이동하면 자동으로 일정을 생성하고 면접관을 초대하는 워크플로우를 설정할 수 있습니다. Outlook은 아직 지원하지 않습니다. 일정 예약의 경우 많은 팀이 워크플로우를 통해 지원자에게 Calendly나 Google 예약 링크를 이메일로 보내는 방식을 사용합니다."
+    },
+    {
+     "author": "Aleksandar Radanovic",
+     "is_maker": false,
+     "text": "Been using Thrivea for some time and I really like the variety and robustness of features and the possibility to have a bunch of relevant stuff connected on the same platform. Looking forward to the planned integrations - especially with other HR systems, and general further development of the platform!",
+     "kr": "Thrivea를 꽤 오래 사용해 왔는데 기능의 다양성과 탄탄함, 그리고 여러 관련 업무를 하나의 플랫폼에 연결할 수 있다는 점이 정말 마음에 듭니다. 특히 다른 HR 시스템들과의 예정된 연동과 플랫폼의 지속적인 발전을 기대하고 있습니다!"
+    },
+    {
+     "author": "Tijana Andjelic",
+     "is_maker": true,
+     "text": "@alex92r Thanks Aleksandar! Next up are integrations with payroll systems, so people data and pay stay in full sync. Will let you know as soon as the first ones are live 🙂",
+     "kr": "@alex92r 감사합니다 Aleksandar! 다음 단계는 급여(payroll) 시스템과의 연동으로, 인사 데이터와 급여가 완전히 동기화되도록 할 예정입니다. 첫 연동이 출시되는 대로 바로 알려드리겠습니다 🙂"
+    },
+    {
+     "author": "Mirjana Trifković",
+     "is_maker": true,
+     "text": "@alex92r Thanks, Aleksandar! Feel free to tell us which HR systems matter most to you, so we can prioritise them internally :) I'll make sure we communicate this on the roadmap, too.",
+     "kr": "@alex92r 감사합니다 Aleksandar! 어떤 HR 시스템이 가장 중요하신지 편하게 알려주시면 내부적으로 우선순위를 정하는 데 참고하겠습니다 :) 로드맵에도 이 내용을 공유하도록 할게요."
+    },
+    {
+     "author": "Aleksandar Radanovic",
+     "is_maker": false,
+     "text": "@trifkovic\\_mirjana Thank you! Personally would love to see Factorial, for instance. There's a wish for the New Year :D",
+     "kr": "@trifkovic_mirjana 감사합니다! 개인적으로는 예를 들어 Factorial 연동을 꼭 보고 싶습니다. 새해 소원이네요 :D"
+    },
+    {
+     "author": "Mirjana Trifković",
+     "is_maker": true,
+     "text": "@alex92r Noted! Let's see if our Santa Claus team can make that wish come true :D",
+     "kr": "@alex92r 메모해 두었습니다! 저희 산타클로스 팀이 그 소원을 이뤄드릴 수 있을지 지켜봐 주세요 :D"
+    },
+    {
+     "author": "Marko Karanović",
+     "is_maker": true,
+     "text": "Hello Product Hunt! I'm Marko, a Product Manager at Thrivea. The bit of Hiring I'm most excited for you to try is what happens after someone says yes. Moving a candidate to **Hired** can kick off a workflow you have built, with their employee record **prefilled from their candidate profile**. Once they join, their application and the hiring team's notes stay hidden from them. From there, the same workflow can handle documents, approvals, tasks for the manager and IT, and onboarding check-ins, so",
+     "kr": "안녕하세요 프로덕트 헌트! Thrivea의 프로덕트 매니저 Marko입니다. 채용 기능 중 여러분이 꼭 써보셨으면 하는 부분은 지원자가 합격을 수락한 직후에 일어나는 일입니다. 지원자를 **채용됨(Hired)**으로 옮기면 미리 만들어 둔 워크플로우가 실행되며, **지원자 프로필로 직원 레코드가 자동 입력**됩니다. 입사 후에도 지원서와 채용 팀의 메모는 본인에게 보이지 않게 유지됩니다. 이후 같은 워크플로우에서 문서, 승인, 매니저와 IT 팀의 할 일, 온보딩 체크인까지 처리할 수 있어..."
+    }
+   ],
+   "slug": "thrivea"
+  },
+  {
+   "rank": 4,
+   "name": "Landbase",
+   "tagline_en": "Go beyond web search with business data built for AI agents.",
+   "tagline_kr": "AI 에이전트를 위해 구축된 비즈니스 데이터로 웹 검색을 넘어서세요.",
+   "image": "https://ph-files.imgix.net/67be344b-a4df-460e-9227-b588c8da562d.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.landbase.com/&utm_source=producthunt",
+   "categories": [
+    "Lead generation software",
+    "AI Infrastructure Tools",
+    "AI Workflow Automation"
+   ],
+   "upvotes": 204,
+   "comments_count": 47,
+   "maker": [
+    "Daniel Saks",
+    "Will Church",
+    "Hugh Hopkins"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Landbase는 AI 에이전트가 단순 웹 검색을 넘어 정형화된 비즈니스 데이터를 기반으로 추론하고 분석할 수 있도록 지원하는 데이터 인프라 플랫폼입니다. 8억 명 이상의 인물 데이터와 4,000만 개 이상의 기업 데이터를 제공하며, 사용자가 보유한 자체 데이터와 결합해 수천 개 기업을 비교하거나 복합적인 계산 결과를 도출할 수 있습니다. 단순 링크나 요약이 아니라 기업 속성 및 시그널을 분석해 즉시 활용 가능한 데이터셋과 연산된 답변을 반환하는 것이 강점입니다. 원래 GTM(시장 진출)용 응용 AI 랩으로 출발했으나 현재는 영업팀뿐 아니라 채용 담당자, 투자자, 변호사, 마케터 등 다양한 직군에서 활용되고 있습니다. 20개 이상의 데이터 제공업체를 거치는 워터폴 보강 방식을 통해 검증된 연락처에 대해서만 과금하며, 소규모 팀의 ICP 타겟팅 및 LinkedIn 광고 캠페인 최적화에도 쓰일 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/landbase",
+   "comment_summary": "커뮤니티에서는 잘못된 전화번호 필터링 기준, 전담 리서치 팀 없는 소규모 팀의 활용 가능성, B2B 마케팅 및 광고 타겟팅 사례와 리드 품질 균형에 대한 질문이 활발했습니다. 메이커 팀은 20개 이상 제공업체를 거치는 워터폴 검증 구조와 검증된 번호에만 과금하는 정책, 그리고 ICP 기반 리스트 생성 후 LinkedIn Ads에 연동하는 실제 활용법을 중심으로 답변했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Daniel Saks",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt, I'm Daniel Saks, co-founder and CEO of Landbase. We started Landbase as an applied AI lab for go-to-market. We built people and company data that agents could use to find, enrich and keep accounts current. Along the way we noticed that many of the people using it weren't in sales at all. Recruiters, investors, lawyers, brokers, insurers. They all had the same problem. Their AI agents are great at reasoning, but they have nothing to reason on. Ask your agent which employers ar",
+     "kr": "📌 안녕하세요 프로덕트 헌트, Landbase의 공동 창업자 겸 CEO Daniel Saks입니다. 저희는 GTM(Go-To-Market)을 위한 응용 AI 랩으로 Landbase를 시작했습니다. 에이전트가 계정을 찾고, 데이터를 보강하며, 최신 상태로 유지할 수 있도록 인물과 기업 데이터를 구축했습니다. 그 과정에서 이 데이터를 쓰는 많은 사람들이 영업 직군이 아니라는 것을 알게 되었습니다. 채용 담당자, 투자자, 변호사, 브로커, 보험사 등 모두가 같은 문제를 겪고 있었습니다. AI 에이전트는 추론 능력이 뛰어나지만, 정작 추론할 근거 데이터가 없다는 것이죠. 에이전트에게 어떤 고용주가..."
+    },
+    {
+     "author": "Alyssa Perez",
+     "is_maker": false,
+     "text": "@daniel\\_h\\_saks How often are \"wrong numbers\" filtered out of the system as a whole?",
+     "kr": "@daniel_h_saks 시스템 전체에서 '잘못된 번호'는 얼마나 자주 걸러지나요?"
+    },
+    {
+     "author": "Will Church",
+     "is_maker": true,
+     "text": "@daniel\\_h\\_saks @alyssa\\_p23 you will only be charged for verified numbers - our enrichment tool waterfalls through 20+ providers.",
+     "kr": "@daniel_h_saks @alyssa_p23 검증된 번호에 대해서만 비용이 청구되며, 저희 데이터 보강 도구는 20개 이상의 제공업체를 워터폴 방식으로 순차 조회합니다."
+    },
+    {
+     "author": "Will Church",
+     "is_maker": true,
+     "text": "@daniel\\_h\\_saks @noam\\_cohen15 Landbase has enabled a wide variety of use cases to utilize our data for positive business outcomes.",
+     "kr": "@daniel_h_saks @noam_cohen15 Landbase는 다양한 활용 사례에서 저희 데이터를 통해 긍정적인 비즈니스 성과를 낼 수 있도록 지원해 왔습니다."
+    },
+    {
+     "author": "Vincent Lamanna",
+     "is_maker": false,
+     "text": "@daniel\\_h\\_saks Congats! Great product and great team! Can't wait to see what's coming next.",
+     "kr": "@daniel_h_saks 축하합니다! 멋진 제품과 훌륭한 팀이네요! 앞으로 나올 기능들도 정말 기대됩니다."
+    },
+    {
+     "author": "Imogen Wallace",
+     "is_maker": false,
+     "text": "Could this help small teams run targeted campaigns without hiring a dedicated sales research team? Congrats team Landbase",
+     "kr": "전담 영업 리서치 팀을 고용하지 않고도 소규모 팀이 타겟 캠페인을 운영하는 데 도움이 될까요? Landbase 팀 축하합니다."
+    },
+    {
+     "author": "Hugh Hopkins",
+     "is_maker": true,
+     "text": "@imogen\\_wallace 100% I've got a lil demo here on how a 30 second prompt on my end would have been weeks worth of work beforehand",
+     "kr": "@imogen_wallace 100% 도움이 됩니다. 예전이라면 몇 주가 걸렸을 작업을 30초 프롬프트 하나로 끝내는 짧은 데모도 여기 준비해 두었습니다."
+    },
+    {
+     "author": "Will Church",
+     "is_maker": true,
+     "text": "@imogen\\_wallace Thank you, for me as a marketer doing targeted ads, Landbase would allow me to build a specific list of based on my ICP which then I can use for LinkedIn Ads. This helps identify the right ICP and optimize the ads to get the best ROI.",
+     "kr": "@imogen_wallace 감사합니다. 타겟 광고를 운영하는 마케터 입장에서도 Landbase를 활용하면 ICP(이상적 고객 프로필)에 맞는 구체적인 리스트를 구축해 LinkedIn Ads에 활용할 수 있습니다. 이를 통해 정확한 ICP를 파악하고 최고의 ROI를 얻도록 광고를 최적화할 수 있습니다."
+    },
+    {
+     "author": "Kayela Young",
+     "is_maker": false,
+     "text": "Are there any use cases for B2B marketing, specifically how could we use this for advertising to improve quality over time?",
+     "kr": "B2B 마케팅 활용 사례가 있나요? 특히 시간이 지남에 따라 광고 품질을 개선하는 데 어떻게 활용할 수 있을까요?"
+    },
+    {
+     "author": "Will Church",
+     "is_maker": true,
+     "text": "@kayela\\_young you can use Landbase to build targeted lists and upload into LinkedIn Ads manager. You can also enrich attendee lists from events and target those through LinkedIn.",
+     "kr": "@kayela_young Landbase로 타겟 리스트를 만들어 LinkedIn Ads 관리자에 업로드할 수 있습니다. 또한 행사 참석자 리스트를 보강(enrich)한 뒤 LinkedIn을 통해 해당 대상을 타겟팅할 수도 있습니다."
+    },
+    {
+     "author": "Kayela Young",
+     "is_maker": false,
+     "text": "@will\\_church That's really interesting. We'll have to give it a try! Really exciting product. Nice work, Landbase team.",
+     "kr": "@will_church 정말 흥미롭네요. 꼭 한 번 써봐야겠습니다! 정말 기대되는 제품이네요. Landbase 팀 멋집니다."
+    },
+    {
+     "author": "Croft Benjamin",
+     "is_maker": false,
+     "text": "Congrats! How does Landbase balance lead quantity with actual lead quality?",
+     "kr": "축하합니다! Landbase는 리드의 양(quantity)과 실제 리드의 질(quality) 사이의 균형을 어떻게 맞추나요?"
+    }
+   ],
+   "slug": "landbase"
+  },
+  {
+   "rank": 5,
+   "name": "Amazon Ergo",
+   "tagline_en": "Amazon's open-weight coding AI at 400+ tokens/sec",
+   "tagline_kr": "초당 400+ 토큰 속도의 Amazon 오픈웨이트 코딩 AI",
+   "image": "https://ph-files.imgix.net/616b03cf-b837-4e40-88e4-38f4d8c098ab.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=440",
+   "website": "https://www.aboutamazon.com/amazon-ergo&utm_source=producthunt",
+   "categories": [
+    "Foundation Models"
+   ],
+   "upvotes": 134,
+   "comments_count": 2,
+   "maker": [],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Amazon Ergo는 코딩, AI 에이전트, 복잡한 전문 업무를 위해 설계된 Amazon의 오픈웨이트 추론(reasoning) 모델입니다. 총 1.1조(1.1T) 파라미터 중 550억(55B) 활성 파라미터를 사용하는 구조와 100만(1M) 토큰 컨텍스트 윈도우를 갖추고 있습니다. Amazon Bedrock에서 입력 100만 토큰당 1달러, 출력 100만 토큰당 3달러의 가격으로 초당 400토큰 이상의 추론 속도를 제공하며, 제한적 프리뷰인 Turbo 모드에서는 초당 2,200토큰까지 도달합니다. 가중치를 직접 다운로드해 파인튜닝하거나 수정할 수 있으며, 자체 인프라에 상업적 용도로 자유롭게 배포할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/amazon-ergo",
+   "comment_summary": "헌터는 1.1T(활성 55B) 규모의 오픈웨이트 코딩 모델이라는 점과 초당 400+ 토큰(터보 모드 2,200토큰) 속도 및 $1/$3 가격 경쟁력을 강조했습니다. 커뮤니티에서는 빠른 속도와 저렴한 비용에 관심을 보이면서도, 실제 장시간 멀티파일 리팩토링 같은 에이전트 세션에서 1M 컨텍스트 윈도우가 끝까지 일관된 품질을 유지할 수 있을지에 주목했습니다.",
+   "warnings": [
+    "메이커 공식 댓글 없음"
+   ],
+   "comments": [
+    {
+     "author": "Justin Jincaid",
+     "is_maker": false,
+     "text": "Hunter 📌 Amazon just entered the frontier open-weight model race with Ergo. It's a 1.1T parameter model with 55B active parameters, built primarily for coding and agents. The numbers that caught my attention are **400+ tokens/sec** at **$1/M input and $3/M output** tokens. Amazon also demonstrated a Turbo mode running at 2,200 tokens/sec on its new Trainium3SR hardware. The weights are downloadable and commercially usable, too. Really curious to see how Ergo performs in everyday coding tasks aga",
+     "kr": "헌터 📌 Amazon이 Ergo와 함께 프론티어 오픈웨이트 모델 경쟁에 본격 뛰어들었습니다. 총 1.1조(1.1T) 파라미터에 활성 550억(55B) 파라미터 모델로, 주로 코딩과 에이전트 용도로 설계되었습니다. 제 눈길을 끈 수치는 **입력 100만 토큰당 1달러, 출력 100만 토큰당 3달러** 가격에 **초당 400+ 토큰**이라는 점입니다. Amazon은 새로운 Trainium3SR 하드웨어에서 초당 2,200토큰으로 동작하는 Turbo 모드도 시연했습니다. 가중치도 다운로드 가능하고 상업적으로 이용할 수 있습니다. 일상적인 코딩 작업에서 Ergo가 다른 모델 대비 어떤 성능을 보일지 정말 궁금하네요..."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The 400+ tokens/sec at $1/$3 per million is eye-catching, but as a solo dev running long agentic sessions, the number that matters more to me is what it does with that 1M-token window. On a long multi-file refactor, does it stay coherent as the context fills up, or does quality fall off well before the window does? The open weights being commercially usable makes it tempting to find out firsthand.",
+     "kr": "100만 토큰당 $1/$3 가격에 초당 400+ 토큰이라는 수치는 확실히 눈에 띄지만, 장시간 에이전트 세션을 돌리는 1인 개발자 입장에서는 1M 토큰 컨텍스트 윈도우를 실제로 얼마나 잘 소화하느냐가 더 중요합니다. 긴 멀티파일 리팩토링 과정에서 컨텍스트가 차오를 때도 일관성을 유지하는지, 아니면 한계에 도달하기 훨씬 전에 품질이 떨어지는지가 관건이죠. 오픈웨이트를 상업적으로 쓸 수 있다는 점 덕분에 직접 테스트해 보고 싶어지네요."
+    }
+   ],
+   "slug": "amazon-ergo"
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
