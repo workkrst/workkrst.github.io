@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-04",
+    "url": "2026-12-04/",
+    "top_product": "hiCreator",
+    "count": 5,
+    "upvotes_total": 1453,
+    "comments_total": 60
+  },
+  {
     "date": "2026-12-03",
     "url": "2026-12-03/",
     "top_product": "Wellows",

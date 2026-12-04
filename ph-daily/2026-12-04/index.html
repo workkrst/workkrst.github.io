@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-04</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-04 · Top 5 · 수집 댓글 60개 · 수집 2026-12-04 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-04",
+ "collected_at": "2026-12-04 12:30 KST",
+ "summary": "오늘 Top 5는 마케팅·피트니스·반복 업무를 대신하는 AI 에이전트 앱 3종(hiCreator, athletedata MCP, Wiro AI)과 에이전트 검증·실행 격리를 지원하는 개발·클라우드 인프라 2종(TestMu AI, CreateOS)으로 구성되어, AI 에이전트의 실전 투입과 운영 인프라가 전면에 부각되었습니다. 댓글 전반에서는 단순 기능 소개보다 자율 에이전트를 실무에 믿고 맡길 수 있는지에 초점이 맞춰졌으며, 아웃리치·게시 전 사전 승인 절차(hiCreator, Wiro AI), 미완료 작업 검증(TestMu AI), 보안 격리 투명성(CreateOS), 복수 기기 데이터 병합 정확도(athletedata MCP) 등 통제권과 신뢰성 질문이 공통적으로 이어졌습니다. 또한 MCP와 코딩 에이전트용 Skill 연동이 다수 제품에서 언급되며 에이전트를 기존 워크플로에 직접 연결하는 흐름도 뚜렷했습니다.",
+ "notable": [
+  {
+   "slug": "lambdatest",
+   "why": "351표로 2위에 올랐으며, 에이전트가 스스로 보고하는 로그 대신 실제 시스템 반영 여부를 검증한다는 문제의식이 댓글에서 강한 공감을 얻었습니다. 특히 절반만 완료된 작업의 처리 방식을 묻는 댓글에 메이커가 시나리오 실패 판정, 단계별 증거 제시, 검증 불가 항목의 'Unable to Verify' 분리 계산을 구체적으로 답하며 실무 검증 기준을 분명히 했습니다."
+  },
+  {
+   "slug": "createos",
+   "why": "검토되지 않은 AI 에이전트 코드를 실행하는 격리 구조는 직접 읽을 수 있어야 한다는 취지로 Firecracker microVM·eBPF 기반 샌드박스를 오픈소스(Apache-2.0/GPL-2.0)로 공개해 주목받았습니다. 댓글에서는 1년 이상 실사용해 온 사용자가 오픈소스 전환을 반기며 다국어 SDK 지원을 제안했고, 메이커 팀은 대행 서비스가 아닌 KVM 리눅스 셀프 호스팅 가능 인프라임을 명확히 하며 통제권을 강조했습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "hiCreator",
+   "tagline_en": "Turn a product link into a signed influencer campaign",
+   "tagline_kr": "제품 링크 하나로 인플루언서 캠페인 계약까지 한 번에",
+   "image": "https://ph-files.imgix.net/69212459-ecff-468c-aca7-5dd48e5d7c1a.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://hicreator.ai/?utm_term=HUNT20&utm_source=producthunt",
+   "categories": [
+    "Influencer marketing platforms",
+    "AI Agents"
+   ],
+   "upvotes": 439,
+   "comments_count": 352,
+   "maker": [
+    "BEICHUAN YU",
+    "Maria Anosova 🔥",
+    "Tina Yao",
+    "Rachel"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "hiCreator는 창업자, 브랜드 팀, 에이전시를 위해 인플루언서 마케팅 캠페인 전 과정을 대신 수행하는 AI 에이전트입니다. 사용자가 직접 목록을 필터링하고 회신을 추적해야 하는 기존 크리에이터 데이터베이스와 달리, 제품 링크만 입력하면 인스타그램·틱톡·유튜브·X에서 콘텐츠와 오디언스가 잘 맞는 크리에이터를 찾아줍니다. 발굴 이후에는 아웃리치 발송, 팔로업, 예산 범위 내 단가 협상까지 에이전트가 자동으로 처리합니다. 계약 체결부터 수수료 없는 정산 지급까지 한 공간에서 통합 관리할 수 있어 여러 툴을 오가는 번거로움을 줄여줍니다. 웹 앱과 크롬 확장 프로그램은 물론 Claude Code, Codex, Cursor의 Skill 형태로도 워크플로에 바로 연동해 사용할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/hicreator",
+   "comment_summary": "창업자 Colin(BEICHUAN YU)이 기존 인플루언서 캠페인 운영의 수작업 비효율을 해결하기 위해 hiCreator를 만든 배경을 소개하자 커뮤니티의 축하와 관심이 이어졌습니다. 아웃리치 메일 발송 전 크리에이터 후보 리스트를 사전 승인할 수 있는지 묻는 질문에, 메이커 팀은 사용자가 리스트를 검토·조정하고 최종 승인한 뒤 발송하도록 통제 단계를 두었다고 답변했습니다.",
+   "warnings": [
+    "compact 입력의 첫 번째 메이커 댓글 원문이 길이 제한으로 중간에 잘려 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "BEICHUAN YU",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋 I’m Colin, founder of **hiCreator**. My team and I have run a lot of influencer campaigns for brands. Before we reached out to anyone, we’d sit down with the brand to figure out who they wanted to reach, what they wanted creators to make, and how much they could spend. Then we’d open a row of tabs to review creators, build a shortlist in a spreadsheet, and move to email for pitches, rates, and follow-ups. A creator saying yes usually meant opening two more tools. We’d dig t",
+     "kr": "📌 안녕하세요, 프로덕트 헌트! 👋 **hiCreator** 창업자 Colin입니다. 저와 팀은 브랜드를 위해 수많은 인플루언서 캠페인을 운영해 왔습니다. 누군가에게 연락하기 전에 먼저 브랜드와 함께 타깃 오디언스, 제작하고 싶은 콘텐츠, 예산을 정리했습니다. 그다음 수많은 탭을 열어 크리에이터를 검토하고, 스프레드시트에 후보 리스트를 만든 뒤, 이메일로 넘어가 제안과 단가 협상, 팔로업을 진행했죠. 크리에이터가 수락하면 보통 두 개의 툴을 더 열어야 했습니다. 우리는 파고들..."
+    },
+    {
+     "author": "Siyu(Helen)Xiong",
+     "is_maker": false,
+     "text": "Congrats hiCreator team! We’ve actually been looking for something like this. Managing creators takes up so much time and effort. Can we approve the creator shortlist before any emails go out ~",
+     "kr": "hiCreator 팀, 출시 축하드립니다! 마침 이런 서비스를 찾고 있었어요. 크리에이터 관리는 정말 많은 시간과 노력이 들거든요. 이메일이 발송되기 전에 크리에이터 후보 리스트를 먼저 승인할 수 있나요?"
+    },
+    {
+     "author": "Maria Anosova 🔥",
+     "is_maker": true,
+     "text": "@helen9 Thank you!",
+     "kr": "@helen9 감사합니다!"
+    },
+    {
+     "author": "Tina Yao",
+     "is_maker": true,
+     "text": "@helen9 Thanks! Yes, you can review and approve the creator shortlist before any emails go out. You can also adjust it with the agent until you’re happy with the fit",
+     "kr": "@helen9 감사합니다! 네, 이메일이 발송되기 전에 크리에이터 후보 리스트를 검토하고 승인하실 수 있습니다. 마음에 드는 구성이 나올 때까지 에이전트와 함께 리스트를 조정할 수도 있어요."
+    },
+    {
+     "author": "BEICHUAN YU",
+     "is_maker": true,
+     "text": "@helen9 Thanks so much, Helen! I’m glad hiCreator feels relevant to Prelulu. We built the approval step so teams can stay in control before outreach, would love to hear your feedback when you try it",
+     "kr": "@helen9 정말 감사합니다, Helen! hiCreator가 Prelulu에 잘 맞을 것 같다니 기쁘네요. 팀이 아웃리치 전에 주도권을 유지할 수 있도록 승인 단계를 넣었습니다. 사용해 보시고 피드백 들려주시면 감사하겠습니다."
+    },
+    {
+     "author": "Nastassia",
+     "is_maker": false,
+     "text": "@colin\\_yu\\_123 good luck, guys!",
+     "kr": "@colin_yu_123 여러분, 행운을 빕니다!"
+    },
+    {
+     "author": "Rachel",
+     "is_maker": true,
+     "text": "@colin\\_yu\\_123 @nastassia\\_k Thank you!",
+     "kr": "@colin_yu_123 @nastassia_k 감사합니다!"
+    },
+    {
+     "author": "Maria Anosova 🔥",
+     "is_maker": true,
+     "text": "@nastassia\\_k ❤️ Thank you",
+     "kr": "@nastassia_k ❤️ 감사합니다"
+    },
+    {
+     "author": "Tina Yao",
+     "is_maker": true,
+     "text": "@colin\\_yu\\_123 @nastassia\\_k Thank you Nastassia!",
+     "kr": "@colin_yu_123 @nastassia_k 감사합니다, Nastassia!"
+    },
+    {
+     "author": "Tilo Schmidt",
+     "is_maker": false,
+     "text": "@colin\\_yu\\_123 Congratulations on the launch! Good luck.",
+     "kr": "@colin_yu_123 출시 축하드립니다! 좋은 결과 있길 바랍니다."
+    },
+    {
+     "author": "Maria Anosova 🔥",
+     "is_maker": true,
+     "text": "@tiloschmidt thank you",
+     "kr": "@tiloschmidt 감사합니다"
+    },
+    {
+     "author": "Tina Yao",
+     "is_maker": true,
+     "text": "@colin\\_yu\\_123 @tiloschmidt Thank you Tilo!",
+     "kr": "@colin_yu_123 @tiloschmidt 감사합니다, Tilo!"
+    }
+   ],
+   "slug": "hicreator"
+  },
+  {
+   "rank": 2,
+   "name": "TestMu AI",
+   "tagline_en": "Agentic AI Quality Engineering for apps and AI agents",
+   "tagline_kr": "앱과 AI 에이전트를 위한 에이전틱 AI 품질 엔지니어링",
+   "image": "https://ph-files.imgix.net/403b7705-6aaf-4e4d-8808-8089fca94391.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "http://www.testmuai.com/&utm_source=producthunt",
+   "categories": [
+    "Engineering & Development",
+    "Testing and QA software",
+    "Cloud Computing Platforms"
+   ],
+   "upvotes": 351,
+   "comments_count": 36,
+   "maker": [
+    "Jay Singh",
+    "Vipul Kumar Verma"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "TestMu AI(구 LambdaTest)는 엔터프라이즈 및 실서비스 환경의 AI 배포 품질을 검증하는 에이전틱 AI 품질 엔지니어링 플랫폼입니다. 이번 15번째 런칭으로 공개된 Rook for Agent Assurance는 AI 에이전트가 완료했다고 보고하는 로그만 믿는 대신, 실제 시스템에서 의도한 작업을 정확히 수행했는지 출시 전에 검증합니다. Agent Testing 기능으로 채팅·음성·IVR·영상·이미지 전반에서 AI 에이전트의 응답 정확도를 점검하고, Agent Assurance로 실제 행동의 정합성을 확인합니다. 또한 3,000개 이상의 브라우저와 50,000대 이상의 실제 디바이스 환경에서 웹·모바일 앱 대상 에이전틱 테스트를 지원합니다. 자가 치유 테스트를 제공하는 KaneAI와 코딩 에이전트용 Kane CLI까지 함께 제공해 기존 앱 테스트와 AI 에이전트 품질 보증을 아우릅니다.",
+   "launch_url_used": "https://www.producthunt.com/products/lambdatest",
+   "comment_summary": "공동 창업자 Jay Singh이 에이전트 자체 로그에 의존하는 검증의 한계를 지적하며 Rook for Agent Assurance의 전체 공개를 알리자 헌터와 사용자들의 호응과 실무 질문이 이어졌습니다. 댓글에서는 작업을 절반만 수행한 경우의 처리 방식, 웹사이트 테스트와의 역할 구분, 사소한 오류의 사전 탐지, 팀 단위 디버깅 공유 방법 등이 집중적으로 논의되었습니다. 메이커 팀은 단계별 증거와 'Unable to Verify' 표시, 웹 테스트용 Kane CLI와의 구분, CI 연동 및 조직 내 실행 링크 공유와 로컬 UI 지원을 상세히 설명했습니다.",
+   "warnings": [
+    "top5.json의 런칭명('Rook for Agent Assurance')과 compact 제품 페이지명('TestMu AI')이 다르며, compact 기준 name 값을 그대로 유지했습니다.",
+    "compact 입력의 일부 장문 댓글(1번·3번) 원문이 길이 제한으로 중간에 잘려 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "Jay Singh",
+     "is_maker": true,
+     "text": "📌 Hi, I’m Jay Singh, Co-Founder of TestMu AI, and today we’re opening Agent Assurance to everyone.🙌 Agents can now edit code, update CRM records and push changes into live systems, yet we still check their work by reading what they report back. That falls apart the moment an agent says it qualified a lead and assigned it to sales but only changed the status, because the agent wrote the log you’re reading. So we built Agent Assurance to check what actually changed. Point it at your agent and it r",
+     "kr": "📌 안녕하세요, TestMu AI 공동 창업자 Jay Singh입니다. 오늘 Agent Assurance를 모두에게 공개합니다. 🙌 이제 에이전트가 코드를 수정하고 CRM 레코드를 업데이트하며 라이브 시스템에 변경 사항을 반영할 수 있지만, 우리는 여전히 에이전트가 스스로 보고한 내용을 읽으며 작업을 확인합니다. 에이전트가 리드를 검증해 영업팀에 배정했다고 보고했지만 실제로는 상태값만 바꾼 순간, 우리가 읽는 로그 자체가 에이전트가 쓴 것이기 때문에 이런 검증은 무너집니다. 그래서 실제로 무엇이 변경되었는지 확인하는 Agent Assurance를 만들었습니다. 에이전트에 연결하면..."
+    },
+    {
+     "author": "Bruno Hiis",
+     "is_maker": false,
+     "text": "@testmuai @jay\\_0687 Congrats on launching this looks epic!",
+     "kr": "@testmuai @jay_0687 출시 축하합니다, 정말 멋져 보이네요!"
+    },
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter @testmuai Many congratulations Jay, Mudit, Asad, Neha and the team! 😊 **How do I know the makers**: Been following TestMu and the team for a couple years. They have quietly built one of the most trusted testing platforms out there, and watching them reinvent it for the AI era has been genuinely exciting. **Here's what makes today's launch different**: Rook for Agent Assurance isn't testing websites, it's testing whether your AI agents actually _do_ what they claim. It reads your agent's c",
+     "kr": "헌터 @testmuai Jay, Mudit, Asad, Neha 그리고 팀 전체에 진심으로 축하드립니다! 😊 **메이커들과의 인연**: 몇 년째 TestMu와 팀을 지켜봐 왔습니다. 가장 신뢰받는 테스트 플랫폼 중 하나를 묵묵히 만들어 왔고, AI 시대에 맞춰 새롭게 탈바꿈하는 과정이 정말 흥미로웠습니다. **오늘 출시가 특별한 이유**: Rook for Agent Assurance는 웹사이트를 테스트하는 도구가 아니라, AI 에이전트가 실제로 주장한 대로 _행동했는지_ 검증합니다. 에이전트의..."
+    },
+    {
+     "author": "Deepak 🏆",
+     "is_maker": false,
+     "text": "Really like this approach @TestMu AI . An agent saying it completed a task doesn't always mean it actually did. Curious how you handle cases where it gets only half the job done...",
+     "kr": "@TestMu AI 이런 접근 방식이 정말 마음에 듭니다. 에이전트가 작업을 마쳤다고 말해도 실제로 완료한 게 아닐 때가 많죠. 작업의 절반만 처리된 경우는 어떻게 다루시는지 궁금합니다..."
+    },
+    {
+     "author": "Jay Singh",
+     "is_maker": true,
+     "text": "Great question @deepaksingh09. A half-finished task fails the scenario, but you still see each step separately, with the evidence for what landed and what didn't. Anything Rook can't check is marked \"Unable to Verify\" and stays out of the pass rate. What does your agent do?",
+     "kr": "좋은 질문입니다 @deepaksingh09. 절반만 완료된 작업은 시나리오 실패로 처리되지만, 각 단계를 개별적으로 확인하면서 무엇이 반영되었고 무엇이 누락되었는지 증거와 함께 볼 수 있습니다. Rook이 확인할 수 없는 항목은 \"Unable to Verify\"로 표시되며 통과율 계산에서 제외됩니다. 어떤 에이전트를 운영 중이신가요?"
+    },
+    {
+     "author": "Abdul Rehman",
+     "is_maker": false,
+     "text": "Congrats @jay\\_0687 how well does the platform handle testing websites with complex animations and dynamic content?",
+     "kr": "축하드립니다 @jay_0687 복잡한 애니메이션과 동적 콘텐츠가 있는 웹사이트 테스트는 플랫폼에서 얼마나 잘 처리하나요?"
+    },
+    {
+     "author": "Vipul Kumar Verma",
+     "is_maker": true,
+     "text": "@abod\\_rehman Thanks! One clarification: Rook doesn't test websites. It tests AI agents, the kind that take real actions like issuing refunds or updating records, and checks what they actually did. For testing a website itself, dynamic pages included, that's Kane CLI from TestMu AI. It runs your real app in a real browser and checks that it works. If you have an AI agent working on top of that site, that's where Rook comes in. What are you building?",
+     "kr": "@abod_rehman 감사합니다! 한 가지 짚고 넘어가자면, Rook은 웹사이트를 테스트하지 않습니다. 환불 처리나 레코드 업데이트 같은 실제 행동을 수행하는 AI 에이전트를 테스트하고 실제로 무엇을 했는지 검증합니다. 동적 페이지를 포함한 웹사이트 자체의 테스트는 TestMu AI의 Kane CLI가 담당하며, 실제 브라우저에서 실제 앱을 실행해 정상 동작 여부를 확인합니다. 그 사이트 위에서 동작하는 AI 에이전트가 있다면 바로 그때 Rook을 쓰게 됩니다. 어떤 서비스를 만들고 계신가요?"
+    },
+    {
+     "author": "Olivia Bennett",
+     "is_maker": false,
+     "text": "Congratulation on the launch! Could Rook help teams spot small agent mistakes before they become big problems?",
+     "kr": "출시 축하드립니다! Rook이 팀에서 에이전트의 작은 실수가 큰 문제로 번지기 전에 미리 찾아내는 데 도움이 될까요?"
+    },
+    {
+     "author": "Jay Singh",
+     "is_maker": true,
+     "text": "That's the idea@olivia\\_bennett7! Small mistakes usually get through because nobody looks closely at the steps that seem fine, like a ticket filed with the wrong priority. Rook checks each step against what the agent did in your systems. Most teams run it in CI, so they catch these slips before a release, while each one is still a small fix.",
+     "kr": "바로 그 점입니다 @olivia_bennett7! 잘못된 우선순위로 등록된 티켓처럼 겉보기에 멀쩡해 보이는 단계는 아무도 세세히 확인하지 않기 때문에 작은 실수가 그냥 통과되곤 합니다. Rook은 각 단계를 시스템 내 에이전트의 실제 행동과 대조해 검증합니다. 대부분의 팀이 CI에서 이를 실행해 배포 전에 아직 간단히 고칠 수 있는 단계에서 실수를 잡아내고 있습니다."
+    },
+    {
+     "author": "Barnaby Lloyd",
+     "is_maker": false,
+     "text": "Congrats @jay\\_0687 quick question: can developers easily share live testing sessions with teammates to debug issues together?",
+     "kr": "축하합니다 @jay_0687 짧은 질문 하나 드릴게요. 개발자가 팀원들과 실시간 테스트 세션을 쉽게 공유해 함께 디버깅할 수 있나요?"
+    },
+    {
+     "author": "Vipul Kumar Verma",
+     "is_maker": true,
+     "text": "@jay\\_0687 @barnaby\\_lloyd Every run syncs to the Rook web app for your whole TestMu AI org. Send a teammate the run's link and you're both looking at the same evidence: each verdict, the conversation that produced it and the tools the agent called. A run that's still going shows up as in progress. You can also see locally on your machine (rook ui --local).",
+     "kr": "@jay_0687 @barnaby_lloyd 모든 실행 결과는 TestMu AI 조직 전체가 쓰는 Rook 웹 앱에 동기화됩니다. 팀원에게 실행 링크를 보내면 각 판정 결과, 해당 결과를 만든 대화 내용, 에이전트가 호출한 도구 등 동일한 증거를 함께 볼 수 있습니다. 진행 중인 실행은 'in progress' 상태로 표시되며, 로컬 머신에서도 직접 확인할 수 있습니다(rook ui --local)."
+    },
+    {
+     "author": "Leo Heo",
+     "is_maker": false,
+     "text": "if our spec is a bit stale, will it test against the old behavior?",
+     "kr": "만약 스펙 문서가 다소 오래되었다면 이전 동작 기준으로 테스트하게 되나요?"
+    }
+   ],
+   "slug": "lambdatest"
+  },
+  {
+   "rank": 3,
+   "name": "CreateOS",
+   "tagline_en": "Build and deploy apps from any AI coding tool, in one place",
+   "tagline_kr": "어떤 AI 코딩 도구로 만든 앱이든 한곳에서 빌드하고 배포",
+   "image": "https://ph-files.imgix.net/345f1965-d20f-4336-85b3-6f0c902ab1d8.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://createos.sh/&utm_source=producthunt",
+   "categories": [
+    "AI Infrastructure Tools",
+    "Cloud Computing Platforms",
+    "LLM Developer Tools"
+   ],
+   "upvotes": 260,
+   "comments_count": 57,
+   "maker": [
+    "Pratik Balar",
+    "Naved Alam",
+    "Rahil Mavani",
+    "Naman K"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "CreateOS는 복잡한 DevOps 설정이나 도구 분산 없이 하나의 통합 워크스페이스에서 앱을 빌드·배포·확장할 수 있도록 돕는 플랫폼입니다. 이번 3번째 런칭인 CreateOS Sandbox OSS는 5개월 전 처음 선보였던 AI 에이전트용 클라우드 샌드박스 서버 코드를 Apache-2.0 라이선스로 오픈소스 공개한 출시입니다. 각 샌드박스는 독립된 게스트 커널을 갖춘 Firecracker microVM으로 격리되어 있어, 검토되지 않은 에이전트 코드를 실행해도 보안 영향이 해당 VM 내부로 제한됩니다. 호스트 간 프라이빗 네트워크는 WireGuard 기반으로 연결되며 GPL-2.0 라이선스의 eBPF 프로그램으로 네트워크 격리와 외부 송신(egress) 허용 목록을 호스트 레벨에서 강제합니다. 자체 클라우드 환경뿐 아니라 KVM을 지원하는 리눅스 서버에 직접 셀프 호스팅해 투명하게 운영할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/createos",
+   "comment_summary": "기존 사용자와 헌터가 CreateOS Sandbox의 오픈소스 전환을 반기며 시작된 댓글에서는 에이전시 서비스와의 차이점, 보안 격리 구조, 셀프 호스팅 난이도에 대한 질문이 이어졌습니다. 메이커 팀은 이 제품이 대행 에이전시가 아닌 Apache-2.0 기반 AI 에이전트 실행용 Firecracker microVM 샌드박스임을 명확히 하고, 호스트 단의 WireGuard·eBPF 기반 네트워크 및 도메인 허용 목록 제어 방식을 설명했습니다. 또한 소규모 팀도 KVM 지원 리눅스 서버 몇 대(가급적 베어메탈)로 충분히 셀프 호스팅할 수 있다는 실무 가이드를 공유했습니다.",
+   "warnings": [
+    "top5.json의 런칭명('CreateOS Sandbox OSS')과 compact 제품 페이지명('CreateOS')이 다르며, compact 기준 name 값을 그대로 유지했습니다.",
+    "compact 입력의 1·2번 댓글에는 리뷰 UI 메타텍스트가 혼입되어 있고, 8번 댓글은 길이 제한으로 잘려 있으며, 12번 댓글의 작성자명(@igorblink)과 is_maker(false) 필드는 원문 추출 오류 가능성이 있으나 원본 값을 유지했습니다."
+   ],
+   "comments": [
+    {
+     "author": "Nishchit Dhanani",
+     "is_maker": false,
+     "text": "used CreateOS to build AICamp •6 reviews I’ve been using this sandbox for the past year, and I can confidently say it’s one of the best in its class compared to the alternatives. I’m genuinely excited and happy to see it go open source, giving the community an opportunity to use it, contribute to its development, and help make it even better. A fantastic move! I think various language specification SDKs would be helpful for community try it out instantly Helpful 10 views11h ago",
+     "kr": "AICamp 구축에 CreateOS 사용 • 리뷰 6건 — 지난 1년간 이 샌드박스를 사용해 왔는데, 다른 대안들과 비교해도 동급 최고 수준이라고 자신 있게 말할 수 있습니다. 오픈소스로 공개되어 커뮤니티가 직접 사용하고 개발에 기여하며 더 발전시킬 수 있게 되어 진심으로 기쁘고 기대됩니다. 정말 훌륭한 결정이네요! 커뮤니티가 바로 체험해 볼 수 있도록 다양한 언어별 SDK가 제공되면 더 도움이 될 것 같습니다. (도움됨 · 조회수 10 · 11시간 전)"
+    },
+    {
+     "author": "Pratik Balar",
+     "is_maker": false,
+     "text": "used CreateOS to build CreateOS Sandbox •1 review We didn't want four services stitched together to ship Sandbox. CreateOS builds, deploys, and monetizes from one pipeline, so Sandbox launched on the same infrastructure we use for everything else Helpful 73 views5mo ago What do you think? … Login to comment",
+     "kr": "CreateOS Sandbox 구축에 CreateOS 사용 • 리뷰 1건 — Sandbox를 출시하기 위해 네 개의 서비스를 억지로 엮고 싶지 않았습니다. CreateOS는 하나의 파이프라인에서 빌드, 배포, 수익화까지 모두 처리하기 때문에 Sandbox 역시 우리가 모든 것에 쓰는 동일한 인프라 위에서 출시했습니다. (도움됨 · 조회수 73 · 5개월 전)"
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Hunter 📌 love this direction. launched 5 months ago, @CreateOS Sandbox is now open-source. OSS ftw!",
+     "kr": "헌터 📌 이 방향 정말 좋네요. 5개월 전 출시됐던 @CreateOS Sandbox가 이제 오픈소스가 되었습니다. 오픈소스 최고!"
+    },
+    {
+     "author": "Pratik Balar",
+     "is_maker": true,
+     "text": "@fmerian Thank you. The first Sandbox launch was in July, and now the code is open for everyone to read: github.com/NodeOps-app/createos-sandbox",
+     "kr": "@fmerian 감사합니다. 첫 번째 Sandbox 출시는 7월이었고, 이제 누구나 코드를 직접 읽어볼 수 있도록 공개했습니다: github.com/NodeOps-app/createos-sandbox"
+    },
+    {
+     "author": "Mufassir Kazi",
+     "is_maker": false,
+     "text": "thanks @fmerian for citing this. Great product team -would be giving this a spin. One quick question - how is this different from using an agency? given we keep control over the subscriptions? (i think i know the answer but would love to hear your take)",
+     "kr": "@fmerian 소개해 주셔서 감사합니다. 훌륭한 제품 팀이네요, 직접 써보겠습니다. 짧은 질문 하나 드리자면, 구독에 대한 통제권을 우리가 유지한다는 점에서 에이전시를 이용하는 것과 어떻게 다른가요? (답은 대략 알 것 같지만 팀의 생각을 듣고 싶습니다)"
+    },
+    {
+     "author": "Naved Alam",
+     "is_maker": true,
+     "text": "@fmerian @mufassir\\_kazi hey, just to make sure we're talking about the same thing: this launch is an open source sandbox for running agent code, not an agency or a subscription we manage for you. you can self-host it or use our cloud. if you meant something else, happy to point you to the right place",
+     "kr": "@fmerian @mufassir_kazi 안녕하세요, 같은 내용을 이야기하고 있는지 확인차 말씀드리면 이번 출시는 에이전트 코드를 실행하기 위한 오픈소스 샌드박스이며 에이전시나 저희가 대신 관리하는 구독 서비스가 아닙니다. 직접 셀프 호스팅하거나 저희 클라우드를 사용하실 수 있습니다. 다른 것을 의미하셨다면 알맞은 곳으로 안내해 드릴게요."
+    },
+    {
+     "author": "Pratik Balar",
+     "is_maker": true,
+     "text": "@mufassir\\_kazi Thanks for trying it. CreateOS Sandbox is not an agency and does not work on your behalf. It gives your own AI agents a computer of their own in the cloud, and the code is open source under Apache-2.0, so you can read it and stay in control. If I misread your question, tell me what you are comparing it to.",
+     "kr": "@mufassir_kazi 사용해 보신다니 감사합니다. CreateOS Sandbox는 에이전시가 아니며 고객을 대신해 업무를 수행하지도 않습니다. 사용자의 AI 에이전트에게 클라우드 상의 전용 컴퓨터를 제공하며, 코드가 Apache-2.0 오픈소스로 공개되어 있어 직접 확인하고 통제권을 유지할 수 있습니다. 제가 질문을 잘못 이해했다면 어떤 것과 비교하고 계신지 알려주세요."
+    },
+    {
+     "author": "Rahil Mavani",
+     "is_maker": true,
+     "text": "Rahil Mavani here, maker at CreateOS Sandbox. If an agent runs code nobody reviewed, the isolation under it should be something you can read. So the whole server side is open under Apache-2.0, and the eBPF programs are GPL-2.0. Each sandbox is a Firecracker microVM with its own guest kernel, so a kernel compromise stays inside that one VM. Sandboxes can't see each other unless you attach them to the same private network. Between hosts that network runs over WireGuard, and eBPF decides which sand",
+     "kr": "안녕하세요, CreateOS Sandbox 메이커 Rahil Mavani입니다. 에이전트가 아무도 검토하지 않은 코드를 실행한다면 그 아래의 격리 구조는 직접 읽어볼 수 있어야 합니다. 그래서 서버 사이드 전체를 Apache-2.0으로, eBPF 프로그램은 GPL-2.0으로 공개했습니다. 각 샌드박스는 자체 게스트 커널을 가진 Firecracker microVM이므로 커널 침해가 발생해도 해당 VM 안에 격리됩니다. 같은 프라이빗 네트워크에 연결하지 않는 한 샌드박스끼리는 서로 볼 수 없습니다. 호스트 간에는 WireGuard로 네트워크가 연결되며, eBPF가 어떤 샌드..."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "This is right in the problem I run into as a solo dev — I let agents run code I haven't reviewed yet, so the Firecracker isolation with its own kernel plus pause-with-state-preserved stood out to me. Curious how you think about egress being open until the first rule is added — is locking that down the first thing you'd recommend for untrusted agent code?",
+     "kr": "1인 개발자로서 제가 딱 겪고 있는 문제네요. 아직 검토하지 않은 코드를 에이전트가 실행하게 두다 보니 자체 커널을 갖춘 Firecracker 격리와 상태 보존 일시정지 기능이 눈에 띄었습니다. 첫 규칙을 추가하기 전까지 외부 송신(egress)이 열려 있는 점은 어떻게 보시는지 궁금합니다. 신뢰할 수 없는 에이전트 코드라면 이를 먼저 잠그는 것을 권장하시나요?"
+    },
+    {
+     "author": "Naman K",
+     "is_maker": true,
+     "text": "@jcbuilds For code you haven't reviewed, yes, that is the first thing I'd do. Pass an allowlist when you create the sandbox and the rules are on the host before the VM boots, so only the hosts you list get out, which for most agents is a package registry and a model API. Domain rules match on TLS SNI for HTTPS and on the Host header for plain HTTP, and they are enforced on the host, where nothing running inside the guest can change them.",
+     "kr": "@jcbuilds 검토하지 않은 코드라면 네, 가장 먼저 그렇게 하시길 권합니다. 샌드박스를 생성할 때 허용 목록(allowlist)을 전달하면 VM이 부팅되기 전에 호스트에 규칙이 적용되어, 지정한 호스트(대부분의 에이전트는 패키지 레지스트리와 모델 API)로만 외부 통신이 가능합니다. 도메인 규칙은 HTTPS의 경우 TLS SNI, 일반 HTTP의 경우 Host 헤더를 기준으로 매칭되며 호스트에서 강제되므로 게스트 내부에서 실행되는 어떤 것도 이를 변경할 수 없습니다."
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "how hard is it to run on our own couple of servers, or is that mostly for bigger teams",
+     "kr": "저희가 보유한 서버 몇 대에 직접 올려 운영하는 게 많이 어려운가요, 아니면 주로 큰 팀을 위한 기능인가요?"
+    },
+    {
+     "author": "@igorblink",
+     "is_maker": false,
+     "text": "A couple of servers is enough. The code is Apache-2.0, and the README shows how to build the five binaries from source. The machine binary needs a Linux host with KVM. Bare metal runs best; on cloud VMs, nested virtualization has shown 6 to 10x slowdowns. Guide: https://createos.sh/docs/Sandbox/Self-Hosting/ Please feel free to reach out to us to get you setup",
+     "kr": "서버 몇 대면 충분합니다. 코드는 Apache-2.0 라이선스이며, README에 5개의 바이너리를 소스에서 빌드하는 방법이 안내되어 있습니다. machine 바이너리는 KVM을 지원하는 리눅스 호스트가 필요합니다. 베어메탈에서 가장 잘 동작하며, 클라우드 VM의 중첩 가상화 환경에서는 6~10배 속도 저하가 관찰되었습니다. 가이드: https://createos.sh/docs/Sandbox/Self-Hosting/ 세팅이 필요하시면 편하게 연락해 주세요."
+    }
+   ],
+   "slug": "createos"
+  },
+  {
+   "rank": 4,
+   "name": "athletedata MCP",
+   "tagline_en": "Garmin, WHOOP and 40+ apps, all inside Claude and ChatGPT",
+   "tagline_kr": "Garmin, WHOOP 등 40개 이상의 운동 앱 데이터를 Claude와 ChatGPT 안에서",
+   "image": "https://ph-files.imgix.net/d415b859-3074-4377-9341-1c1462e5eac3.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.athletedata.health/mcp&utm_source=producthunt",
+   "categories": [
+    "Health & Fitness",
+    "Wearables",
+    "AI Agents"
+   ],
+   "upvotes": 202,
+   "comments_count": 21,
+   "maker": [
+    "Julian Flieller"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "athletedata MCP는 러너, 사이클리스트, 철인3종·HYROX 선수, 근력 운동가의 모든 훈련 데이터를 Claude와 ChatGPT 안으로 연결해 주는 통합 MCP 서비스입니다. Garmin, WHOOP, Oura, COROS, Polar, Apple Health, Zwift, TrainingPeaks, intervals.icu, Hevy, MyFitnessPal 등 40개 이상의 웨어러블 및 피트니스 앱을 한곳에 연동합니다. 사용자는 훈련 부하, 수면, HRV, 회복도, VO2max, 칼로리 등 흩어져 있던 본인 데이터를 자연어로 질문해 통합적인 분석 답변을 얻을 수 있습니다. 더 나아가 AI에게 개별 세션이나 전체 훈련 계획을 요청하면 구조화된 워크아웃을 시계로 바로 전송할 수 있습니다. 여러 기기에 분산된 운동·회복·영양 기록을 단일 데이터 계층으로 정리해 지구력 스포츠에 특화된 개인 맞춤형 AI 코칭을 지원합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/athletedata-mcp",
+   "comment_summary": "메이커 Julian Flieller가 여러 웨어러블과 앱에 흩어진 운동·수면·식단 데이터를 Claude에 연결하고자 개발한 배경을 공유하며 토론이 시작되었습니다. 사용자들은 복수 기기 중복 기록 병합 정확도, 회복 지표 기반 훈련 조정, 과훈련 조기 감지 가능성을 질문했고, 메이커는 시작 시간·종목·거리 기반 세션 병합과 HRV·수면 기준선 비교 방식을 설명했습니다. 실제 기존 사용자들은 여러 소스를 하나의 MCP로 묶어 분석할 수 있는 점에 높은 만족도를 보였으며, 전체 심박수 이력 조회 제한을 풀어달라는 기능 개선 피드백도 남겼습니다.",
+   "warnings": [
+    "compact 입력의 일부 장문 댓글(1번·9번) 원문이 길이 제한으로 중간에 잘려 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "Julian Flieller",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, Julian here, with my co-founder Daniel 🏃‍♂️ We started this project because our training, recovery and calorie data was scattered across various wearables and apps and had no easy way to ask Claude something like \"How does this marathon build compare with last year's, including sleep and fuelling?\" Our runs were in Garmin, the sleep in WHOOP, the lifts in Hevy, the calories in MyFitnessPal, and Claude could see none of it. So we built the missing connection. A few learnings al",
+     "kr": "📌 안녕하세요 프로덕트 헌트, 공동 창업자 Daniel과 함께 인사드리는 Julian입니다 🏃‍♂️ 저희의 훈련, 회복, 칼로리 데이터가 여러 웨어러블과 앱에 흩어져 있어서 Claude에게 \"수면과 영양 섭취까지 포함해 올해 마라톤 준비 과정이 작년과 어떻게 다른가?\" 같은 질문을 쉽게 할 수 없었던 문제 때문에 이 프로젝트를 시작했습니다. 러닝은 Garmin에, 수면은 WHOOP에, 근력 운동은 Hevy에, 칼로리는 MyFitnessPal에 있었고 Claude는 그 어느 것도 볼 수 없었죠. 그래서 빠진 연결 고리를 만들었습니다. 개발하면서 얻은 몇 가지 배움..."
+    },
+    {
+     "author": "Vipul Kumar",
+     "is_maker": false,
+     "text": "@fliellerjulian How accurate does athletedata combine data from different wearables when the same activity is recorded across multiple devices?",
+     "kr": "@fliellerjulian 동일한 운동이 여러 기기에 동시에 기록되었을 때 athletedata는 서로 다른 웨어러블의 데이터를 얼마나 정확하게 결합하나요?"
+    },
+    {
+     "author": "Julian Flieller",
+     "is_maker": true,
+     "text": "@vipul\\_kumar1280 We merge overlapping workouts into one session using start time, sport, duration, and distance, then fill in missing data like chest-strap HR from the secondary device.",
+     "kr": "@vipul_kumar1280 시작 시간, 종목, 운동 시간, 거리를 기준으로 겹치는 운동을 하나의 세션으로 병합한 뒤, 보조 기기의 가슴 스트랩 심박수처럼 누락된 데이터를 채워 넣습니다."
+    },
+    {
+     "author": "sandeep",
+     "is_maker": false,
+     "text": "@fliellerjulian can calude use your past training history to suggest adjustments to upcoming workouts based on recovery ?",
+     "kr": "@fliellerjulian Claude가 과거 훈련 이력을 바탕으로 회복 상태에 맞춰 다가오는 운동의 조정을 제안할 수 있나요?"
+    },
+    {
+     "author": "Julian Flieller",
+     "is_maker": true,
+     "text": "@sandeep73 Yes, Claude pulls your training history and recovery data together to suggest changes to upcoming workouts, and it can push the updated session straight to your watch.",
+     "kr": "@sandeep73 네, Claude가 훈련 이력과 회복 데이터를 함께 불러와 다가오는 운동의 변경 사항을 제안하며, 수정된 세션을 시계로 바로 전송할 수도 있습니다."
+    },
+    {
+     "author": "Sujit Gupta",
+     "is_maker": false,
+     "text": "@fliellerjulian Can athletedata help identify when an athelete is increasing training intensity faster than their recovery can handle?",
+     "kr": "@fliellerjulian athletedata는 선수가 회복 능력보다 더 빠르게 훈련 강도를 높이고 있을 때 이를 감지하는 데 도움이 되나요?"
+    },
+    {
+     "author": "Julian Flieller",
+     "is_maker": true,
+     "text": "@sujit\\_gupta2 It compares your training load and intensity ramp against your own HRV and sleep baselines, so you or Claude can spot when you're pushing faster than you're recovering.",
+     "kr": "@sujit_gupta2 훈련 부하와 강도 상승 추이를 본인의 HRV 및 수면 기준선과 비교해 주기 때문에, 사용자나 Claude가 회복 속도보다 무리하고 있는 시점을 파악할 수 있습니다."
+    },
+    {
+     "author": "Sujit Gupta",
+     "is_maker": false,
+     "text": "@fliellerjulian That's really useful ! comparing training intensity with personal recovery trends makes it easier to the avoid overtraining and train smarter.",
+     "kr": "@fliellerjulian 정말 유용하네요! 훈련 강도를 개인 회복 추세와 비교할 수 있으니 과훈련을 피하고 더 똑똑하게 훈련하기 쉬워지겠어요."
+    },
+    {
+     "author": "R. Colin Kennedy",
+     "is_maker": false,
+     "text": "Been using athletedata for a couple of weeks now, and during that time the team keeps the improvements coming fast and furious. It's the best way for me to get all my training data in one place, with one MCP that my Agents can use to help me with analysis and planning. Having all of it through one place now has allowed me to do things like * Detailed W/kg analysis on specific race days, using a decade of Garmin data, Race tags in Strava, and WiThings body comp data * Examine powermeter IDs from ",
+     "kr": "몇 주째 athletedata를 사용 중인데 그동안 팀이 정말 빠르고 꾸준하게 개선 사항을 내놓고 있습니다. 제 에이전트들이 분석과 계획 수립에 활용할 수 있도록 하나의 MCP로 모든 훈련 데이터를 한곳에 모으는 최고의 방법이에요. 모든 데이터가 한곳에 모이니 다음과 같은 작업이 가능해졌습니다: * 10년 치 Garmin 데이터, Strava 레이스 태그, Withings 체성분 데이터를 결합한 특정 대회일 상세 W/kg 분석 * 파워미터 ID 점검..."
+    },
+    {
+     "author": "Sean Bernstein",
+     "is_maker": false,
+     "text": "Been using this for a month now and love it. Just please remove the limit from the MCP of seeing my full heart rate history! It’s relevant for informing my training but athletdata seems to be limited to how much it can see.",
+     "kr": "한 달째 사용 중인데 정말 마음에 듭니다. 다만 MCP에서 제 전체 심박수 이력을 볼 수 있도록 조회 제한을 풀어주세요! 훈련 계획을 잡는 데 중요한 정보인데 athletedata가 조회할 수 있는 범위에 제한이 있는 것 같아요."
+    },
+    {
+     "author": "Liana Ziskind",
+     "is_maker": false,
+     "text": "Nice - it's like a single source but a smart and user friendly one - I once developed a multi-source analytics platform - it sounds similar but for a specific business with adjusted AI inside it - it's likely that the idea can be applied to other markets - Thanks, I like it.",
+     "kr": "멋지네요. 스마트하고 사용자 친화적인 단일 데이터 소스 같아요. 저도 예전에 멀티 소스 분석 플랫폼을 개발한 적이 있는데, 특정 분야에 맞춘 AI를 결합한 점에서 비슷하게 느껴집니다. 다른 시장에도 충분히 적용될 수 있는 아이디어 같네요. 감사합니다, 마음에 듭니다."
+    },
+    {
+     "author": "Julian Flieller",
+     "is_maker": true,
+     "text": "@liana\\_ziskind1 Thanks Liana! If you've built a multi-source platform before, you know how messy the data layer gets, and staying focused on endurance sports is what makes the AI and harness superior :)",
+     "kr": "@liana_ziskind1 감사합니다 Liana! 멀티 소스 플랫폼을 만들어 보셨다면 데이터 레이어가 얼마나 복잡해지는지 잘 아실 텐데요, 지구력 스포츠에 집중하는 것이야말로 AI와 하네스의 완성도를 높이는 핵심입니다 :)"
+    }
+   ],
+   "slug": "athletedata-mcp"
+  },
+  {
+   "rank": 5,
+   "name": "Wiro AI",
+   "tagline_en": "AI agents with their own computer do the work you outsource",
+   "tagline_kr": "자체 컴퓨터를 갖춘 AI 에이전트가 외주 업무를 대신 처리",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/393e293b-a8d7-40d0-a334-365e6b5474b9.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://wiro.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Generative Media",
+    "AI Infrastructure Tools",
+    "AI Agents"
+   ],
+   "upvotes": 201,
+   "comments_count": 32,
+   "maker": [
+    "Emin Budak"
+   ],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Wiro AI는 모든 AI 에이전트에게 클라우드 상의 전용 컴퓨터를 부여해 에이전시에 외주하던 반복 업무를 대신 처리하게 하는 플랫폼입니다. 에이전트는 실제 소프트웨어를 설치하고 웹을 탐색하며 광고 제작, 리뷰 답변, 영상 제작, 뉴스레터, 상품 등록 같은 실무 작업을 수행합니다. 예약 작업(Scheduled Tasks)을 설정해 두면 사용자의 노트북이 꺼져 있어도 24시간 연중무휴로 업무를 이어갑니다. 채팅 창에서 에이전트의 화면을 직접 열어 작업 과정을 실시간으로 확인하거나 필요할 때 제어권을 넘겨받을 수 있습니다. 기반 인프라로 1,000개 이상의 이미지·영상·음성·LLM 모델을 제공하며, 개발자는 단일 API와 MCP 서버로도 활용할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/wiro-ai",
+   "comment_summary": "창업자 Emin Budak이 1,000개 이상의 생성형 AI 모델 API에서 나아가 전용 컴퓨터를 가진 Wiro Agents를 출시한 배경을 소개하자, 1년 이상 사용해 온 기존 사용자의 MCP 호평과 실무 질문이 이어졌습니다. 댓글에서는 게시 전 승인·검토 흐름, 야간 예약 작업 실패 시 대응 및 재시도 방식, 로컬 데스크톱 앱 중심 도구(os.wazza.ai)와의 차별점이 주로 다뤄졌습니다. 메이커는 계정별 기본 승인 대기(허용/확인/차단) 설정, 페이지 변경·로그인 자동 대응 및 다음 예약 주기의 재시도, 그리고 기업 반복 업무에 특화된 프라이빗 클라우드 컴퓨터 기반 자동화라는 강점을 답변했습니다.",
+   "warnings": [
+    "compact 입력의 첫 번째 메이커 댓글 원문이 길이 제한으로 중간에 잘려 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "📌 Hi everyone, I'm Emin, founder of Wiro AI. Wiro is one API for generative AI: more than 1,000 image, video, voice, music, 3D and language models behind the same request format, and teams use it to put AI into their apps. But a lot of what people make with those models is the same work every week: ad creatives, review replies, product listings, short videos. Someone still has to sit there and run it. So we built Wiro Agents. The idea we kept coming back to: an agent needs its own computer. When",
+     "kr": "📌 안녕하세요 여러분, Wiro AI 창업자 Emin입니다. Wiro는 생성형 AI를 위한 단일 API로, 1,000개 이상의 이미지·영상·음성·음악·3D·언어 모델을 동일한 요청 형식으로 제공해 여러 팀이 앱에 AI를 통합하는 데 사용하고 있습니다. 하지만 사람들이 이 모델들로 만드는 결과물 중 상당수는 광고 소재, 리뷰 답변, 상품 등록, 숏폼 영상처럼 매주 반복되는 업무입니다. 여전히 누군가가 자리에 앉아 실행해야 했죠. 그래서 Wiro Agents를 만들었습니다. 우리가 계속 되짚은 아이디어는 에이전트에게 자체 컴퓨터가 필요하다는 것이었습니다..."
+    },
+    {
+     "author": "Bedirhan GUL",
+     "is_maker": false,
+     "text": "@emin\\_budak I've been using Wiro AI for more than one year, and Wiro AI MCP is so useful!",
+     "kr": "@emin_budak 1년 넘게 Wiro AI를 쓰고 있는데 Wiro AI MCP가 정말 유용합니다!"
+    },
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "@bedirhangul Thanks for sticking with us for over a year Bedirhan! Glad the MCP is useful, tell us anything you'd improve in it.",
+     "kr": "@bedirhangul 1년 넘게 함께해 주셔서 감사합니다, Bedirhan! MCP가 유용하다니 기쁘네요. 개선했으면 하는 점이 있다면 무엇이든 알려주세요."
+    },
+    {
+     "author": "Priya K",
+     "is_maker": false,
+     "text": "@emin\\_budak nice launch team.. i liked it qq how do you keep track of edits or drafts before an agent actually publishes something live?",
+     "kr": "@emin_budak 멋진 출시네요 팀 여러분.. 마음에 들어요. 짧은 질문 하나 드리면, 에이전트가 실제로 콘텐츠를 라이브 게시하기 전에 수정본이나 초안은 어떻게 관리하나요?"
+    },
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "@priya\\_kushwaha1 Thanks Priya! By default anything an agent wants to post waits for your approval first. You can change that per connected account: allow, ask or block.",
+     "kr": "@priya_kushwaha1 감사합니다 Priya! 기본적으로 에이전트가 게시하려는 모든 항목은 먼저 사용자의 승인을 기다립니다. 연결된 계정별로 허용(allow), 확인(ask), 차단(block) 중에서 설정을 변경할 수 있습니다."
+    },
+    {
+     "author": "Priya K",
+     "is_maker": false,
+     "text": "@emin\\_budak that's great.. best of luck for launch👏",
+     "kr": "@emin_budak 좋네요.. 출시 성공을 기원합니다 👏"
+    },
+    {
+     "author": "Vadym Mirvald",
+     "is_maker": false,
+     "text": "Opening the agent's screen and taking over is useful. When a scheduled task fails overnight (login expired, page layout changed), how do I find out, and does it retry?",
+     "kr": "에이전트 화면을 열어 제어권을 넘겨받는 기능이 유용하네요. 밤사이 예약 작업이 실패하면(로그인 만료, 페이지 레이아웃 변경 등) 어떻게 알 수 있고 재시도도 하나요?"
+    },
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "@zerox9dev Most of the time it figures it out on its own, a redesigned page or a login screen usually won't stop it. You can see what it did in the chat, and if a run fails it tries again on the next scheduled run.",
+     "kr": "@zerox9dev 대부분의 경우 스스로 해결하기 때문에 페이지 개편이나 로그인 화면이 나와도 멈추지 않는 편입니다. 채팅에서 수행 내역을 확인할 수 있으며, 실행이 실패하면 다음 예약 실행 시 다시 시도합니다."
+    },
+    {
+     "author": "Vadym Mirvald",
+     "is_maker": false,
+     "text": "@emin\\_budak Thanks, Emin. Retrying on the next scheduled run is a sensible default, and seeing what it did in the chat covers the rest.",
+     "kr": "@emin_budak 감사합니다, Emin. 다음 예약 실행에서 재시도하는 건 합리적인 기본 동작이고, 채팅에서 작업 내역을 볼 수 있으니 나머지도 충분히 커버되네요."
+    },
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "@zerox9dev Glad that helps. Let me know how it goes if you try it.",
+     "kr": "@zerox9dev 도움이 되었다니 다행입니다. 직접 사용해 보시고 어떠셨는지 알려주세요."
+    },
+    {
+     "author": "Thomas Bee",
+     "is_maker": false,
+     "text": "very interesting! How would you compare to os.wazza.ai ?",
+     "kr": "정말 흥미롭네요! os.wazza.ai와는 어떻게 비교되나요?"
+    },
+    {
+     "author": "Emin Budak",
+     "is_maker": true,
+     "text": "@thomas\\_wazza Wazza OS looks like a good fit for agents working inside desktop apps like Blender or Godot on your own machine. Wiro is built for recurring business work: each agent gets a private cloud computer for your company, starts from a ready-made job like running ads or answering reviews, and keeps going on its schedule while you're offline.",
+     "kr": "@thomas_wazza Wazza OS는 개인 PC에서 Blender나 Godot 같은 데스크톱 앱 내부에서 작업하는 에이전트에 잘 어울리는 것 같습니다. 반면 Wiro는 반복적인 비즈니스 업무를 위해 설계되어, 각 에이전트가 회사 전용 프라이빗 클라우드 컴퓨터를 할당받아 광고 집행이나 리뷰 답변 같은 사전 구성된 업무로 바로 시작하고, 사용자가 오프라인일 때도 일정에 따라 계속 실행됩니다."
+    }
+   ],
+   "slug": "wiro-ai"
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
