@@ -1,0 +1,449 @@
+{
+ "date": "2026-12-08",
+ "collected_at": "2026-12-08 12:30 KST",
+ "summary": "오늘 Product Hunt Top 5는 고객 지원(Featurebase), 디자인 툴(OpenPencil), 세일즈 CRM(Socialprofiler), 코딩 오케스트레이션(axel.md), 인력 계획(Gemini) 등 B2B·개발 워크플로 도구로 채워졌습니다. 다섯 제품 중 네 곳이 기존 작업 환경에 AI 에이전트나 MCP를 직접 통합하는 방향을 내세우며 실무 자동화 경쟁이 두드러졌습니다. 댓글에서는 단순한 기능 호기심보다 AI 핸드오프의 매끄러움, 파일 왕복 호환성, 인사이트 출처 검증, 에이전트 변경분 롤백 안전성처럼 실전 도입 시 신뢰성과 제어권을 따지는 질문이 공통으로 집중되었습니다.",
+ "notable": [
+  {
+   "slug": "openpencil-2",
+   "why": "기존 Figma의 에이전트 연동 제약을 정면으로 겨냥해 코딩 에이전트가 MCP로 캔버스를 직접 다루는 오픈소스 워크스페이스를 제시했습니다. 댓글에서도 .fig 양방향 호환 시 오토 레이아웃·배리언트·변수 보존 여부와 React 내보내기의 시맨틱·Radix 컴포넌트 지원, MIT/Apache 2.0 장기 유지 계획에 질문이 집중되며 메이커의 투명한 답변이 높은 신뢰를 얻었습니다."
+  },
+  {
+   "slug": "featurebase",
+   "why": "피드백 보드에서 출발해 8개 이상 채널을 아우르는 AI 고객 지원 플랫폼으로 확장하며 오늘 1위(237표)에 올랐습니다. 댓글에서는 llms.txt 기반 헬프 센터의 AI 봇 크롤링 추적 여부와 AI에서 사람 상담원으로 넘어갈 때 고객이 내용을 반복하지 않는 동일 스레드 핸드오프 방식 등 실무 운영 디테일에 관심이 쏠렸습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Featurebase",
+   "tagline_en": "AI support across every channel, built for software teams.",
+   "tagline_kr": "소프트웨어 팀을 위해 설계된 전 채널 AI 고객 지원 플랫폼.",
+   "image": "https://ph-files.imgix.net/24d110ef-3a61-4027-8e14-a75a1d418bd8.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://featurebase.app/&utm_source=producthunt",
+   "categories": [
+    "Knowledge base software",
+    "Customer support tools",
+    "Survey and form builders"
+   ],
+   "upvotes": 237,
+   "comments_count": 82,
+   "maker": [
+    "Bruno Hiis",
+    "Markus Palm",
+    "Robi Rohumaa"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Featurebase는 현대적인 소프트웨어 팀을 위해 팀원과 AI가 함께 활용할 수 있도록 설계된 올인원 고객 지원 스위트입니다. 핵심 기능인 Fibi AI 에이전트는 채팅, 이메일, Slack, WhatsApp 등 8개 이상의 채널에서 발생하는 고객 지원 문의의 최대 80%를 자동으로 해결합니다. 또한 헬프 센터, 제품 투어, API 문서, 자동 피드백 수집 등 분산되어 있던 5개 이상의 고객 대응 도구를 하나로 통합해 데이터 단절 없이 관리할 수 있습니다. 2021년 피드백 보드로 첫 런칭한 이후 5년여에 걸쳐 재구축되었으며, 현재 Polymarket, n8n, Raycast 등 1,700개 이상의 기업이 사용하고 있습니다. 이번 출시는 Featurebase의 다섯 번째 Product Hunt 런칭으로, 사람과 LLM 모두를 위한 마크다운 및 llms.txt 기반 문서 지원까지 아우릅니다.",
+   "launch_url_used": "https://www.producthunt.com/products/featurebase",
+   "comment_summary": "공동 창업자 Bruno Hiis가 피드백 보드에서 통합 AI 고객 지원 플랫폼으로 확장한 배경을 공유하자, 커뮤니티에서 축하와 함께 실무적인 기술 질문이 이어졌습니다. 주요 질문은 AI 봇의 헬프 센터 크롤링 추적 여부, AI에서 상담원으로 넘어가는 핸드오프 경험, Fibi 답변의 출처 확인 및 문서 개선 방식, Intercom·Canny 데이터 마이그레이션 난이도에 집중되었습니다. 메이커 팀은 llms.txt와 마크다운 문서 제공, 동일 스레드 내 매끄러운 상담원 인계, 출처 표기 및 'Improve Answer'를 통한 문서 수정 제안 기능을 상세히 안내하며 적극적으로 소통했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Bruno Hiis",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋 Bruno here, co-founder of Featurebase. We first launched here in 2021 as a feedback board. Since then, we’ve rebuilt Featurebase into one place for all your customer-facing tools, with support at the center. Software teams usually run a separate tool for each of these jobs, and the tools don’t share data. Featurebase is one tool for: * **AI customer support** with a modern inbox and an AI agent that answers across 8+ channels (replaces Intercom/Crisp) * **Help center and AP",
+     "kr": "📌 안녕하세요 Product Hunt! 👋 Featurebase 공동 창업자 Bruno입니다. 2021년에 피드백 보드로 이곳에 처음 런칭한 이후, 고객 지원을 중심으로 모든 고객 대응 도구를 하나로 모은 형태로 Featurebase를 새롭게 구축했습니다. 소프트웨어 팀은 보통 각 업무마다 별도 도구를 쓰느라 데이터가 서로 공유되지 않곤 합니다. Featurebase는 다음 기능을 하나로 제공합니다: * 최신 인박스와 8개 이상 채널에서 응답하는 AI 에이전트를 갖춘 **AI 고객 지원**(Intercom/Crisp 대체) * **헬프 센터 및 API..."
+    },
+    {
+     "author": "Adam Przywarty",
+     "is_maker": false,
+     "text": "@bruno\\_hiis Really great product Bruno, keep it up!",
+     "kr": "@bruno_hiis 정말 훌륭한 제품이네요 Bruno, 계속 멋진 행보 이어가세요!"
+    },
+    {
+     "author": "Bruno Hiis",
+     "is_maker": true,
+     "text": "@adam\\_przywarty Thanks Adam! Has taken years of long nights to pull this off 😆",
+     "kr": "@adam_przywarty 고마워요 Adam! 이걸 완성하기까지 몇 년 동안 밤을 새웠네요 😆"
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "@bruno\\_hiis the help center for humans and LLMs bit is what id try first. can you see which articles AI bots actually crawl, like bot visits per article?",
+     "kr": "@bruno_hiis 사람과 LLM을 위한 헬프 센터 기능을 가장 먼저 써보고 싶네요. 문서별 봇 방문 수처럼 AI 봇이 실제로 어떤 문서를 크롤링하는지도 확인할 수 있나요?"
+    },
+    {
+     "author": "Markus Palm",
+     "is_maker": true,
+     "text": "@bruno\\_hiis @artem\\_fedorovich not per bot yet. right now you see views and reactions per article, and every article is also served as clean markdown with an llms.txt index, so AI tools can read it easily. bot visits per article would be a nice addition though. would you mostly use it to see what ChatGPT picks up?",
+     "kr": "@bruno_hiis @artem_fedorovich 봇별 통계는 아직 지원하지 않습니다. 현재는 문서별 조회수와 반응을 확인할 수 있으며, 모든 문서는 AI 도구가 쉽게 읽을 수 있도록 llms.txt 인덱스와 깔끔한 마크다운으로 제공됩니다. 문서별 봇 방문 추적도 좋은 기능 같네요. 주로 ChatGPT가 어떤 문서를 가져가는지 확인하는 용도로 쓰실 계획인가요?"
+    },
+    {
+     "author": "Joosep",
+     "is_maker": false,
+     "text": "How does the handoff look from the customer side? Do they have to explain everything again to the human? Congrats on the launch btw 🙌",
+     "kr": "고객 입장에서 상담원 인계(핸드오프)는 어떻게 진행되나요? 사람 상담원에게 처음부터 다시 다 설명해야 하나요? 런칭 축하드립니다 🙌"
+    },
+    {
+     "author": "Bruno Hiis",
+     "is_maker": true,
+     "text": "@mokic Hey Joosep, thanks! 🙌 No, they don't have to repeat anything. The handoff happens inside the same conversation, so the customer stays in the same thread on the channel they wrote in (chat, email, Slack, WhatsApp) and a teammate just picks it up from there. On our side the teammate sees the full conversation, including everything the AI agent already answered, so they can continue where it left off. How does it work in your current setup, does the customer get moved to a different thread o",
+     "kr": "@mokic 안녕하세요 Joosep, 감사합니다! 🙌 아니요, 고객이 내용을 반복할 필요가 전혀 없습니다. 인계는 동일한 대화 안에서 이루어지므로 고객은 문의했던 채널(채팅, 이메일, Slack, WhatsApp)의 같은 스레드에 그대로 머무르고 팀원이 이어서 응대합니다. 내부에서도 팀원이 AI 에이전트가 이미 답변한 내용을 포함한 전체 대화 내역을 볼 수 있어 끊김 없이 이어갈 수 있습니다. 현재 사용 중인 환경에서는 어떻게 동작하나요? 고객이 다른 스레드로 이동되나요..."
+    },
+    {
+     "author": "Robin Kauler",
+     "is_maker": false,
+     "text": "@bruno\\_hiis @rohukas How long did it take to build all of this and what was the most difficult part? Congrats on the launch!",
+     "kr": "@bruno_hiis @rohukas 이 모든 걸 만드는 데 얼마나 걸렸고, 가장 어려웠던 점은 무엇이었나요? 런칭 축하합니다!"
+    },
+    {
+     "author": "Bruno Hiis",
+     "is_maker": true,
+     "text": "@rohukas @robin\\_kauler Thanks a lot! 🙏 Roughly 5 years from the initial version 🤯, most difficult part was getting the first customers and building something people actually want.",
+     "kr": "@rohukas @robin_kauler 정말 감사합니다! 🙏 초기 버전부터 대략 5년 정도 걸렸고 🤯, 가장 어려웠던 점은 첫 고객을 확보하고 사람들이 실제로 원하는 제품을 만들어내는 것이었습니다."
+    },
+    {
+     "author": "Mihkel H",
+     "is_maker": false,
+     "text": "Can I see why Fibi gave a certain answer? Like which article it pulled from. I'd need that to fix the docs when it gets something wrong. Love the look of the website!",
+     "kr": "Fibi가 특정 답변을 한 이유, 예를 들어 어떤 문서에서 가져왔는지 볼 수 있나요? 잘못 답했을 때 문서를 고치려면 그 정보가 필요해서요. 웹사이트 디자인도 정말 멋지네요!"
+    },
+    {
+     "author": "Robi Rohumaa",
+     "is_maker": true,
+     "text": "@mhobemagi Thanks! Every Fibi answer lists the sources it used. In the inbox, you can hit \"Improve Answer\" on any Fibi reply, say what was wrong, and it points you to the article for you to fix it with a suggested edit.",
+     "kr": "@mhobemagi 감사합니다! 모든 Fibi 답변에는 참조한 출처가 함께 표시됩니다. 인박스에서 Fibi 답변에 있는 'Improve Answer'를 누르고 무엇이 잘못됐는지 입력하면, 수정 제안과 함께 해당 문서로 바로 안내해 줍니다."
+    },
+    {
+     "author": "Agshin Rajabov",
+     "is_maker": false,
+     "text": "congrats on the launch bruno. for a small saas like mine the hard part of moving to one tool is not the price, its the old stuff. help articles, past conversations, who asked for which feature. how painful is the import from intercom and canny today?",
+     "kr": "런칭 축하해요 Bruno. 저 같은 소규모 SaaS 입장에서 올인원 도구로 옮길 때 어려운 건 가격이 아니라 기존 데이터입니다. 헬프 문서, 과거 대화, 누가 어떤 기능을 요청했는지 등등이요. 현재 Intercom과 Canny에서 데이터를 가져오는 과정은 얼마나 번거로운가요?"
+    }
+   ],
+   "slug": "featurebase"
+  },
+  {
+   "rank": 2,
+   "name": "Gemini",
+   "tagline_en": "Workforce planning & analytics reimagined",
+   "tagline_kr": "인력 계획 및 분석의 새로운 기준",
+   "image": "https://ph-files.imgix.net/755b8fdb-7b6b-40f6-9b74-77c994b813b2.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=309",
+   "website": "https://gogemini.com/&utm_source=producthunt",
+   "categories": [],
+   "upvotes": 207,
+   "comments_count": 7,
+   "maker": [
+    "Josh Ettwein"
+   ],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Gemini는 기업의 가장 중요한 자산인 인력에 대한 계획 수립과 분석을 혁신하는 웹 기반 인력 계획·애널리틱스 플랫폼입니다. 여러 시스템에 분산된 인사 데이터를 통합 연동해, 관리자들이 조직도를 중심으로 실시간·협업형 드래그 앤 드롭 시나리오 플래닝을 수행할 수 있도록 지원합니다. Workday, ADP, UKG, Greenhouse, Adaptive Insights 등 HRIS부터 급여 시스템까지 수백 개의 API 커넥터를 제공해 기존 사내 시스템과 유연하게 결합됩니다. 별도의 기록 시스템(System of Record)으로 쓰거나 기존 인사 데이터 위에서 동작하는 참여 시스템(System of Engagement)으로 도입할 수 있으며, 유료 모델로 제공됩니다.",
+   "launch_url_used": "https://www.producthunt.com/products/gemini-6",
+   "comment_summary": "창업팀 멤버 Josh Ettwein이 조직도 중심 인력 계획의 반복적 비효율을 해결하기 위해 약 2년간 플랫폼을 개발했다고 소개하며 논의를 시작했습니다. 사용자는 예측 방식과 외부 플랫폼 연동 범위를 물었고, 메이커는 Workday·ADP 등 수백 개 HRIS·급여 API 커넥터 지원과 참여 시스템(System of Engagement) 활용 방식을 설명했으며, 전반적으로 직관적인 UI와 문제 해결 방향에 대한 호평이 이어졌습니다.",
+   "warnings": [
+    "top5.json의 제품명('Gemini 4 Live & Live Translate')과 compact 파일의 제품 정보('Gemini', gogemini.com 인력 계획·분석 플랫폼)가 불일치함",
+    "compact 파일의 categories가 비어 있음"
+   ],
+   "comments": [
+    {
+     "author": "Josh Ettwein",
+     "is_maker": true,
+     "text": "Hi Product Hunters! We’re Josh, Rob, Ryan, and Sav, members of the founding team at Gemini! A little less than two years ago, we set out to build a new kind of workforce planning and analytics platform. After long careers in companies both large and small, we realized that as managers, we were constantly being asked to do the same things over and over again when it came to workforce planning, and most of it revolved around org charts. There was simply no good way to visualize the organization an",
+     "kr": "안녕하세요 Product Hunt 여러분! 저희는 Gemini 창업팀 멤버 Josh, Rob, Ryan, Sav입니다! 약 2년 전, 새로운 형태의 인력 계획 및 분석 플랫폼을 만들기 시작했습니다. 크고 작은 기업에서 오랜 경력을 쌓으며 관리자로서 인력 계획과 관련해 매번 똑같은 작업을 반복해서 요구받는다는 사실을 깨달았고, 그 대부분이 조직도를 중심으로 이루어지고 있었습니다. 조직을 제대로 시각화하고..."
+    },
+    {
+     "author": "Sebastián López",
+     "is_maker": false,
+     "text": "I love this! it's actually live working in the distance! I had a couple questions though, for example, how do you do your predictions? and with who do you integrate? Meaning what platforms can be unified with Gemini",
+     "kr": "정말 마음에 들어요! 원격 환경에서도 실제로 매끄럽게 동작하네요! 몇 가지 질문이 있는데, 예측 기능은 어떤 방식으로 동작하나요? 그리고 어떤 플랫폼들과 연동해서 Gemini로 통합할 수 있는지 궁금합니다."
+    },
+    {
+     "author": "Josh Ettwein",
+     "is_maker": true,
+     "text": "@sebaslop12 thanks for the praise! We're pretty proud of what the team has built. As far as integration options, we have literally hundreds of API connectors available - everything from HRIS to payroll systems. We've done integrations with source systems like Workday, ADP, UKG/Ultimate, Greenhouse, Adaptive Insights, and many more. In some cases, customers use Gemini as their people data system of record, and that's just fine, but in most cases, Gemini acts as a \"system of engagement\", with one ",
+     "kr": "@sebaslop12 칭찬 감사합니다! 저희 팀이 만든 결과물에 꽤 자부심을 느끼고 있습니다. 연동 옵션의 경우 HRIS부터 급여 시스템까지 문자 그대로 수백 개의 API 커넥터를 지원합니다. Workday, ADP, UKG/Ultimate, Greenhouse, Adaptive Insights 등 다양한 원천 시스템과 연동해 왔습니다. 일부 고객은 Gemini를 인사 데이터의 기록 시스템(system of record)으로 직접 사용하기도 하지만, 대부분은 하나의 '참여 시스템(system of engagement)'으로 활용하며..."
+    },
+    {
+     "author": "Adam Stonehocker",
+     "is_maker": false,
+     "text": "Amazing UI, simple to use for everyone",
+     "kr": "멋진 UI네요, 누구나 쉽게 사용할 수 있겠어요."
+    },
+    {
+     "author": "Kevin Baker",
+     "is_maker": false,
+     "text": "Amazing team and such an important problem to solve. Looks great!",
+     "kr": "훌륭한 팀이고 정말 중요한 문제를 해결하고 있네요. 멋져 보입니다!"
+    },
+    {
+     "author": "Tarni",
+     "is_maker": false,
+     "text": "it good",
+     "kr": "좋네요"
+    },
+    {
+     "author": "amal jose",
+     "is_maker": false,
+     "text": "Nice 🔥",
+     "kr": "멋지네요 🔥"
+    }
+   ],
+   "slug": "gemini-6"
+  },
+  {
+   "rank": 3,
+   "name": "OpenPencil",
+   "tagline_en": "Open-source, self-hostable Figma-compatible design workspace",
+   "tagline_kr": "오픈소스·셀프호스팅이 가능한 Figma 호환 디자인 워크스페이스",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/7f41556f-bab9-4f21-bc5f-966f67facb10.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://openpencil.dev/&utm_source=producthunt",
+   "categories": [
+    "Interface design tools"
+   ],
+   "upvotes": 202,
+   "comments_count": 11,
+   "maker": [
+    "Danila Poyarkov"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "OpenPencil은 오픈소스이자 셀프호스팅을 지원하는 Figma 호환 디자인 워크스페이스로, macOS·Windows·Linux 데스크톱 환경을 모두 지원합니다. .fig 파일을 직접 열고 저장할 수 있을 뿐 아니라 Figma와 양방향 복사·붙여넣기를 지원해 기존 디자인 자산과의 왕복 호환성을 확보했습니다. Motion 타임라인에서 프레임을 애니메이션화해 CSS 또는 Tailwind 기반의 인터랙티브 React·Vue 컴포넌트로 내보낼 수 있으며, 마크다운 스펙 작성과 웹페이지의 편집 가능한 레이어 변환도 제공합니다. 또한 Claude Code, Codex 같은 코딩 에이전트가 각자의 커서로 캔버스에서 직접 작업하거나 MCP를 통해 연동할 수 있고, 계정 없이 P2P 음성 협업 편집도 가능합니다. 에디터는 MIT, 클라우드는 Apache 2.0 라이선스로 공개되어 있으며, 로컬 작업과 셀프호스팅을 영구적으로 지원하는 오픈소스 생태계를 지향합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/openpencil-2",
+   "comment_summary": "메이커 Danila Poyarkov가 기존 figma-use 개발 경험과 Figma MCP의 제약을 계기로 OpenPencil을 만든 배경을 밝히자, 디자이너와 개발자들의 깊이 있는 기술 질문이 이어졌습니다. 댓글에서는 React 내보내기의 시맨틱 마크업 지원 범위, 장기 오픈소스 유지 계획, .fig 양방향 호환 시 오토 레이아웃·배리언트·변수 보존 여부, AI 에이전트가 생성한 레이어의 편집 가능 여부가 핵심 쟁점으로 다뤄졌습니다. 메이커는 Radix 컴포넌트 및 시맨틱 태그 출력 방식, MIT/Apache 2.0 라이선스 정책, CSS 키프레임 기반의 실제 모션 코드 내보내기, 에이전트 레이어의 일반 편집 가능성 등을 투명하게 답변하며 높은 신뢰를 얻었습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Danila Poyarkov",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, I'm Danila. Before OpenPencil I wrote **figma-use**, which let coding agents drive Figma before anyone called that a design harness. I built it to hand off the routine every designer knows: turning frames into components, bulk edits, exporting assets. Figma's own MCP could only read the canvas back then. It's still pretty bad, and charging you for MCP calls so you can code with your own agent is laughable. Then Figma shipped an update that blocked the interface figma-use relie",
+     "kr": "📌 안녕하세요 Product Hunt, Danila입니다. OpenPencil을 만들기 전에 저는 아무도 '디자인 하네스'라고 부르기 전부터 코딩 에이전트가 Figma를 제어할 수 있게 해주는 **figma-use**를 개발했습니다. 프레임을 컴포넌트로 바꾸고, 대량 편집하고, 에셋을 내보내는 등 모든 디자이너가 겪는 반복 작업을 맡기기 위해서였죠. 당시 Figma 자체 MCP는 캔버스 읽기만 가능했고, 지금도 썩 좋지 않은 데다 자기 에이전트로 코딩하는 데 MCP 호출 요금을 받는다는 건 웃기는 일입니다. 그러다 Figma가 figma-use가 의존하던 인터페이스를 막는 업데이트를 배포하면서..."
+    },
+    {
+     "author": "Sagar Ludhiyani",
+     "is_maker": false,
+     "text": "Some of the websites we build are on Next.js, so I'm curious about the React export. Does it keep semantic markup like real button elements and heading levels, or does it come out mostly as divs?",
+     "kr": "저희가 만드는 웹사이트 중 일부가 Next.js 기반이라 React 내보내기 기능이 궁금합니다. 실제 button 요소나 제목(heading) 레벨 같은 시맨틱 마크업을 유지해 주나요, 아니면 대부분 div로 출력되나요?"
+    },
+    {
+     "author": "Danila Poyarkov",
+     "is_maker": true,
+     "text": "@sludhiyani Buttons, yes. Any component you give a Button behaviour exports as a real button element, and switches, tabs, dialogs, accordions and the rest export as Radix components, so roles and keyboard handling come with them. Text keeps its structure too: paragraphs, lists and links come out as p, ul/ol and a elements. Heading levels, not yet. A text layer exports as a p element regardless of its style, and plain frames are divs, so you'd set h1 to h3 and landmarks like nav by hand today. It",
+     "kr": "@sludhiyani 버튼은 지원합니다. Button 동작을 부여한 컴포넌트는 실제 button 요소로 내보내지며, 스위치·탭·다이얼로그·아코디언 등은 Radix 컴포넌트로 출력되어 ARIA 역할과 키보드 조작이 함께 포함됩니다. 텍스트 역시 구조를 유지해 문단, 목록, 링크가 각각 p, ul/ol, a 요소로 나옵니다. 다만 제목(heading) 레벨은 아직 지원하지 않아 스타일과 무관하게 텍스트 레이어가 p 요소로, 일반 프레임은 div로 출력되므로 h1~h3나 nav 같은 랜드마크는 현재 직접 지정해야 합니다."
+    },
+    {
+     "author": "Peter Freeby",
+     "is_maker": false,
+     "text": "I tried using open pencil when it was first clear that figma was getting behind the times on agentic product development. the fact that openpencil was open source was incredible for the kind of changes that i needed for my setup. Are you planning on staying open source long term?",
+     "kr": "Figma가 에이전트 기반 제품 개발 흐름에 뒤처지고 있다는 게 분명해졌을 때 처음 OpenPencil을 써봤습니다. 제 환경에 맞게 커스터마이징하는 데 오픈소스라는 점이 정말 대단했어요. 장기적으로도 계속 오픈소스를 유지할 계획이신가요?"
+    },
+    {
+     "author": "Danila Poyarkov",
+     "is_maker": true,
+     "text": "@peterfreeby Thank you! Yes. Making it less open is not an option: the whole project is about building an open-source ecosystem. The editor is MIT and Cloud is Apache 2.0. To fund development we plan to build services around it, but you will never be forced to use them. Working entirely locally and self-hosting will always be options.",
+     "kr": "@peterfreeby 감사합니다! 네, 물론입니다. 개방성을 축소하는 것은 선택지에 없으며, 이 프로젝트 전체가 오픈소스 생태계를 구축하는 데 목적이 있습니다. 에디터는 MIT, 클라우드는 Apache 2.0 라이선스입니다. 개발 자금 마련을 위해 주변 부가 서비스를 만들 계획이지만 사용을 강제하는 일은 결코 없을 것이며, 완전한 로컬 작업과 셀프호스팅은 항상 지원할 것입니다."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The two-way .fig compatibility is the part that would actually get me to try it — most Figma alternatives fail at the round trip, not the editor. How much of a file survives it in practice: do auto layout, variants, and variables come back intact, or is it mostly frames and basic layers for now? And on the React export, does the Motion timeline export as something usable, or is that still a visual-only preview?",
+     "kr": "양방향 .fig 호환성이 실제로 써보고 싶게 만드는 핵심 포인트네요. 대부분의 Figma 대안들은 에디터 자체보다 왕복 호환성에서 무너지곤 하니까요. 실제로 파일 내용이 얼마나 유지되나요? 오토 레이아웃, 배리언트, 변수까지 온전히 돌아오나요, 아니면 아직 프레임과 기본 레이어 수준인가요? 그리고 React 내보내기에서 Motion 타임라인이 실제로 쓸 수 있는 코드로 나오는지, 아니면 시각적 미리보기 수준인지도 궁금합니다."
+    },
+    {
+     "author": "Danila Poyarkov",
+     "is_maker": true,
+     "text": "@jcbuilds Well past frames and basic layers. Auto layout, components with variants and properties, instances with overrides, variables with modes, and styles all come back intact. The things Figma has no equivalent for degrade on purpose: a shader or mesh gradient opens there as a still image. It isn't perfect on every large production file yet, so if something breaks on yours, send it over and we'll fix it. Motion exports real code, not a preview: CSS keyframes in HTML and Tailwind, and the Mot",
+     "kr": "@jcbuilds 단순 프레임과 기본 레이어 수준을 훨씬 넘어섭니다. 오토 레이아웃, 배리언트와 속성이 포함된 컴포넌트, 오버라이드가 적용된 인스턴스, 모드가 있는 변수, 스타일 모두 온전히 유지됩니다. 셰이더나 메시 그라데이션처럼 Figma에 대응 기능이 없는 요소는 의도적으로 정적 이미지로 변환되어 열립니다. 모든 대규모 프로덕션 파일에서 아직 완벽하진 않으므로 깨지는 파일이 있으면 보내주시면 수정하겠습니다. Motion도 미리보기가 아닌 실제 코드로 내보내지며, HTML과 Tailwind에서는 CSS 키프레임으로, 그리고 Mot..."
+    },
+    {
+     "author": "Zawati Abd Rahman",
+     "is_maker": false,
+     "text": "Congrats on the launch. I'm not a designer and mostly use Canva for my thumbnails and product images. Would OpenPencil be friendly for a beginner, or is it mainly aimed at people already comfortable with Figma?",
+     "kr": "런칭 축하합니다. 저는 디자이너가 아니라 주로 Canva로 썸네일이나 제품 이미지를 만드는데요. OpenPencil은 초보자에게도 친숙한 편인가요, 아니면 이미 Figma에 익숙한 사람들을 주로 겨냥한 도구인가요?"
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Likely AI Copying and pasting layouts both ways with Figma is what makes switching worth trying, since the first thing I would do is move my current file over and back. When Claude Code draws on the canvas, do its layers land as normal frames I can edit, or are they locked to the agent?",
+     "kr": "(AI 작성 추정) Figma와 레이아웃을 양방향으로 복사·붙여넣기할 수 있다는 점이 전환을 시도해 볼 만하게 만드네요. 기존 파일을 옮겼다가 다시 가져와 보는 게 제일 먼저 할 일이니까요. Claude Code가 캔버스에 그릴 때 생성된 레이어는 직접 편집 가능한 일반 프레임으로 들어가나요, 아니면 에이전트에 잠겨 있나요?"
+    },
+    {
+     "author": "Danila Poyarkov",
+     "is_maker": true,
+     "text": "@karimbenkeroum They land as normal layers: frames, text, auto layout, components and variables, the same as if you had drawn them. Nothing is locked to the agent.",
+     "kr": "@karimbenkeroum 직접 그리신 것과 똑같이 프레임, 텍스트, 오토 레이아웃, 컴포넌트, 변수 등 일반 레이어로 생성됩니다. 에이전트에 잠기는 요소는 전혀 없습니다."
+    },
+    {
+     "author": "Kamal Bothra",
+     "is_maker": false,
+     "text": "Likely AI Opening every layer as a normal editable frame instead of locking it to the agent is what makes me want to try this. The round trip with Figma is usually where alternatives fall over, so copy and paste both ways is a strong point. For a team with a big existing Figma library, what have you seen break first when they move files over, components with variants or variables and modes?",
+     "kr": "(AI 작성 추정) 모든 레이어가 에이전트에 잠기지 않고 편집 가능한 일반 프레임으로 열린다는 점이 써보고 싶게 만드네요. 대안 도구들이 주로 왕복 호환성에서 무너지는데 양방향 복사·붙여넣기는 큰 강점입니다. 기존에 큰 Figma 라이브러리를 가진 팀이 파일을 옮길 때, 배리언트가 있는 컴포넌트와 변수·모드 중 보통 어느 쪽에서 가장 먼저 문제가 생기나요?"
+    }
+   ],
+   "slug": "openpencil-2"
+  },
+  {
+   "rank": 4,
+   "name": "Socialprofiler",
+   "tagline_en": "Find out what people are into based on their social media",
+   "tagline_kr": "소셜 미디어를 바탕으로 상대방의 관심사를 파악하는 도구",
+   "image": "https://ph-files.imgix.net/f90a7d28-9ba3-4ef8-871c-c80f04d6bb07.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://mcp.socialprofiler.com/&utm_source=producthunt",
+   "categories": [
+    "CRM software",
+    "AI sales tools",
+    "AI Agents"
+   ],
+   "upvotes": 163,
+   "comments_count": 40,
+   "maker": [
+    "Tony Noskov",
+    "Artem Korolev"
+   ],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Socialprofiler는 공개 소셜 미디어 데이터를 분석해 온라인과 오프라인에서 만나는 상대방의 관심사와 성향을 빠르고 명확하게 파악할 수 있도록 돕는 서비스입니다. 데이트, 인력 채용, 자녀 안전 확인 등 일상적 활용은 물론, 이번 두 번째 런칭에서는 ChatGPT와 AI 에이전트·CRM에 바로 연결해 쓰는 'Human Context MCP'로 확장되었습니다. 60억 개의 공개 소셜 프로필과 35만 개 이상의 관심사, 그리고 이들 간의 방대한 관계 그래프를 기반으로 인간 맥락 레이어를 제공합니다. 사용자는 긴 리포트를 별도 탭에서 읽는 대신 기존에 작업 중인 AI 에이전트나 CRM 환경에서 맞춤형 아이스브레이커, 후속 대화 주제, 피해야 할 주제 등의 인사이트를 즉시 받아볼 수 있습니다. 공개 게시물이 거의 없는 인물이라도 공개 팔로우 목록 등 작은 단서를 연결해 브리프를 생성하며, 각 인사이트의 근거 계정까지 함께 확인할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/socialprofiler",
+   "comment_summary": "메이커 Tony Noskov가 기존 리포트 중심에서 AI 에이전트·ChatGPT용 'Human Context MCP'로 확장한 배경을 소개했고, 헌터 Chris Messina가 60억 프로필 그래프의 B2B·CRM 활용 가치를 강조했습니다. 커뮤니티에서는 웹사이트·블로그 데이터 연동 여부, 소셜 활동이 적은 B2B 창업자 대상 정확도, 그리고 '피해야 할 주제' 같은 민감한 인사이트의 출처 검증 가능성에 대해 활발히 질문했습니다. 메이커 팀은 게시물이 전혀 없어도 공개 팔로우 그래프만으로 충분한 단서를 얻을 수 있으며, 모든 인사이트의 근거 계정과 좋아요 기록을 MCP나 GUI 리포트에서 직접 검증할 수 있다고 답했습니다.",
+   "warnings": [
+    "top5.json의 런칭명('Human Context MCP')과 compact 파일의 제품명('Socialprofiler') 및 기본 설명이 상위 제품 페이지 기준으로 표기됨"
+   ],
+   "comments": [
+    {
+     "author": "Tony Noskov",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! Tony here 👋 In June 2025, you made us #1 Product of the Day for a simple idea: understand what someone is into from their public social media. Thank you! Since then, three things became clear: 1. People don’t want to read long reports. They want answers. 2. They want those answers where they already work e.g. ChatGPT, not in another tab. 3. It's increasingly AI agents, not humans, that need those answers. So today we’re launching **human context layer MCP for** @ChatGPT by Op",
+     "kr": "📌 안녕하세요 Product Hunt! Tony입니다 👋 2025년 6월, 공개 소셜 미디어를 통해 상대방의 관심사를 파악한다는 단순한 아이디어로 저희를 오늘의 제품 1위로 만들어 주셔서 감사합니다! 그 이후 세 가지가 분명해졌습니다. 1. 사람들은 긴 리포트를 읽고 싶어 하지 않고 즉각적인 답을 원합니다. 2. 다른 탭이 아니라 ChatGPT처럼 이미 일하고 있는 공간에서 그 답을 원합니다. 3. 점점 사람보다 AI 에이전트가 그 답을 필요로 합니다. 그래서 오늘 OpenAI의 @ChatGPT를 위한 **인간 맥락 레이어 MCP**를 런칭합니다..."
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "Likely AI @aenoskov we send a lot of first emails to site owners and the ones that get answered mention something from their own page, not their instagram. for b2b outreach do you pull anything from someones company site or blog too, or only social?",
+     "kr": "(AI 작성 추정) @aenoskov 저희는 사이트 운영자들에게 첫 콜드 이메일을 많이 보내는데, 답장이 오는 메일은 인스타그램이 아니라 본인 웹사이트 내용을 언급한 경우입니다. B2B 아웃리치용으로 상대방 회사 사이트나 블로그 정보도 가져오나요, 아니면 소셜 데이터만 보나요?"
+    },
+    {
+     "author": "Tony Noskov",
+     "is_maker": true,
+     "text": "@artem\\_fedorovich it's completely different approach, those can be complimentary",
+     "kr": "@artem_fedorovich 완전히 다른 접근 방식이며, 두 가지는 서로 보완적으로 활용할 수 있습니다."
+    },
+    {
+     "author": "Chris Messina",
+     "is_maker": false,
+     "text": "Hunter Socialprofiler's **Human Context MCP** is built on an extensive data platform comprising six billion public social profiles and 350K+ interests — and a graph of trillions of edges between them. Bringing this kind of context into your CRM or agent means that you not only get cutting and clear icebreakers, but you can also produce creative and personally relevant follow-ups to help the conversation unfold. You wouldn't believe the number of stupid inbound messages that I get that start with",
+     "kr": "(헌터) Socialprofiler의 **Human Context MCP**는 60억 개의 공개 소셜 프로필과 35만 개 이상의 관심사, 그리고 이들 사이의 수조 개 연결로 구성된 방대한 데이터 플랫폼 위에 구축되었습니다. 이런 맥락을 CRM이나 에이전트에 가져오면 날카롭고 명확한 아이스브레이커뿐 아니라 대화를 자연스럽게 이어갈 창의적이고 개인화된 후속 메시지도 만들 수 있습니다. 제가 받는 어이없는 인바운드 메시지가 얼마나 많은지 믿기 어려우실 텐데..."
+    },
+    {
+     "author": "Tony Noskov",
+     "is_maker": true,
+     "text": "@chrismessina thank you, Chris! I really appreciate how well you grasped the bigger vision. I'm excited to see what this additional layer of human context can help AI agents achieve well beyond CRM enrichment. We'll see )",
+     "kr": "@chrismessina 고마워요, Chris! 큰 비전을 이렇게 정확히 이해해 주셔서 정말 감사드립니다. 이 인간 맥락 레이어가 CRM 보강을 넘어 AI 에이전트가 무엇을 해낼 수 있게 해줄지 저도 기대되네요. 지켜보죠 :)"
+    },
+    {
+     "author": "Eldar Miensutov",
+     "is_maker": false,
+     "text": "half our clients would run this on their own sales guys first lol. does it work for people with almost no public social, thats most of the b2b founders we pitch",
+     "kr": "우리 고객 절반은 이걸 자기네 영업사원들한테 제일 먼저 돌려볼 것 같네요 ㅋㅋ 저희가 영업하는 B2B 창업자 대부분처럼 공개 소셜 활동이 거의 없는 사람에게도 작동하나요?"
+    },
+    {
+     "author": "Artem Korolev",
+     "is_maker": true,
+     "text": "@eldarmiensutov Haha, the sales team sounds like a good first test 😄 That’s exactly why we built Socialprofiler to follow public breadcrumbs. A founder might rarely post or use a different handle. We often connect those small clues and find public profiles that a regular social search or a manual lookup would miss. If there’s very little public activity, the report will be light. But even a few breadcrumbs can be enough to find the right person.",
+     "kr": "@eldarmiensutov 하하, 영업팀을 첫 테스트 대상으로 삼는 것도 좋겠네요 😄 바로 그런 이유 때문에 공개된 작은 단서들을 추적하도록 Socialprofiler를 만들었습니다. 창업자가 글을 거의 안 올리거나 다른 아이디를 쓸 수도 있는데, 저희는 이런 작은 실마리들을 연결해 일반 검색이나 수동 조회로는 놓치는 공개 프로필을 찾아냅니다. 공개 활동이 매우 적다면 리포트가 간략해지긴 하지만, 몇 가지 단서만으로도 해당 인물을 찾아내는 데 충분한 경우가 많습니다."
+    },
+    {
+     "author": "Agshin Rajabov",
+     "is_maker": false,
+     "text": "congrats on the launch tony. as a ux person the topics to avoid part is the most interesting for me but also where i would be most careful. if the person feels i know too much about them it gets creepy very fast. do you show where each insight came from so i can decide if its ok to use?",
+     "kr": "런칭 축하해요 Tony. UX 담당자로서 '피해야 할 주제' 부분이 가장 흥미로우면서도 가장 조심스러워지네요. 상대방이 내가 본인에 대해 너무 많이 안다고 느끼면 순식간에 불쾌해질 수 있으니까요. 써도 괜찮을지 판단할 수 있도록 각 인사이트의 출처도 보여주나요?"
+    },
+    {
+     "author": "Tony Noskov",
+     "is_maker": true,
+     "text": "@agshin\\_rajabov thank you! Yeah, every insight is grounded in particular accounts someone follows or have liked in the past, it's available via MCP or in the full report if you prefer GUI version for manual review. So, when in doubt you can always double check and if steaks are hight it's always smart to do so! Aside of that, you can always avoid some topics without prior announcement )",
+     "kr": "@agshin_rajabov 감사합니다! 네, 모든 인사이트는 상대방이 팔로우하거나 과거에 좋아요를 누른 특정 계정을 근거로 하며, MCP 또는 수동 검토용 GUI 전체 리포트에서 확인하실 수 있습니다. 따라서 의심스러울 때는 언제든 재확인할 수 있고, 중요한 자리일수록 그렇게 하시는 게 현명합니다! 게다가 굳이 티 내지 않고 특정 주제를 자연스럽게 피하는 것도 가능하죠 :)"
+    },
+    {
+     "author": "Priya K",
+     "is_maker": false,
+     "text": "qq If someone barely posts publicly what kind of breadcrumbs actually give you enough signal to pull a brief? nice ship",
+     "kr": "짧은 질문 하나 드릴게요. 공개 게시물을 거의 올리지 않는 사람이라면 실제로 어떤 종류의 단서가 브리프를 뽑을 만큼 충분한 신호가 되나요? 멋진 출시네요."
+    },
+    {
+     "author": "Artem Korolev",
+     "is_maker": true,
+     "text": "@priya\\_kushwaha1 Good question! A lot of those breadcrumbs come from who someone publicly follows. Someone might never post but follow several niche newsletters, podcasts, and accounts that all cover the same topic. That pattern can give us enough to suggest a conversation starter. We’re also working on analyzing posts, but the follow graph alone can give us enough for a short brief.",
+     "kr": "@priya_kushwaha1 좋은 질문입니다! 그런 단서의 상당수는 공개적으로 누구를 팔로우하는지에서 나옵니다. 글을 전혀 안 올려도 같은 주제를 다루는 여러 니치 뉴스레터, 팟캐스트, 계정을 팔로우하고 있을 수 있고, 그 패턴만으로도 대화 주제를 제안하기에 충분합니다. 게시물 분석 기능도 개발 중이지만 팔로우 그래프만으로도 짧은 브리프를 만들기에 충분한 신호를 얻을 수 있습니다."
+    },
+    {
+     "author": "Tony Noskov",
+     "is_maker": true,
+     "text": "@priya\\_kushwaha1 we look at what people follow first, so even zero posts are not a problem at all (given an account is public)",
+     "kr": "@priya_kushwaha1 저희는 상대방이 무엇을 팔로우하는지부터 먼저 살펴보기 때문에, 계정이 공개 상태라면 게시물이 0개여도 전혀 문제가 되지 않습니다."
+    }
+   ],
+   "slug": "socialprofiler"
+  },
+  {
+   "rank": 5,
+   "name": "axel.md",
+   "tagline_en": "Agent orchestration, designed for Rex",
+   "tagline_kr": "Rex를 위해 설계된 터미널 기반 에이전트 오케스트레이션 도구",
+   "image": "https://ph-files.imgix.net/40ecc540-fab2-49a2-8032-a8f2dc53de49.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://axel.md/&utm_source=producthunt",
+   "categories": [
+    "AI Coding Agents",
+    "AI Workflow Automation"
+   ],
+   "upvotes": 141,
+   "comments_count": 10,
+   "maker": [
+    "Ludo Galabru"
+   ],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "axel.md는 터미널 환경에서 스레드와 이름 붙인(named) 에이전트를 활용해 여러 AI 코딩 에이전트를 지휘할 수 있는 오케스트레이션 도구입니다. Mitchell Hashimoto의 신제품 Rex 위에서 Claude Code, Codex, OpenCode 에이전트를 통합 실행할 수 있도록 처음부터 재설계된 두 번째 런칭 버전입니다. 지속성 있는 세션 관리, 터미널이 이해하는 상태 표시, Tailscale을 통한 원격 머신 에이전트 디스패치 등 실무 개발 워크플로에 맞춘 기능을 제공합니다. 또한 git worktree를 이용해 에이전트 턴별 변경 사항을 추적하고 되돌릴 수 있으며, 토큰 모니터링과 diff 뷰 등 병렬 에이전트 운영에 필요한 관리 기능을 갖추고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/axel-3",
+   "comment_summary": "헌터의 추천과 함께 메이커 Ludo Galabru가 지난 2월 첫 출시 이후 Rex 베타에서 영감을 받아 스레드·네임드 에이전트·원격 디스패치·토큰 모니터링 등을 통합해 처음부터 재구축한 과정을 공유했습니다. 사용자들은 수동 편집과 에이전트 턴 되돌리기(revert)의 충돌 여부, 셸 실행 명령의 롤백 범위, 네임드 에이전트의 이전 스레드 기억력, 병렬 에이전트 토큰 모니터링 방식 등을 질문했고, 메이커는 worktree 기반으로 각 턴을 분리 추적한다고 답변했습니다.",
+   "warnings": [
+    "compact 파일의 price_model 정보가 null임"
+   ],
+   "comments": [
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Hunter 📌 absolute fan of @ludovic's work. anyone here using @Rex by Superlogical, @mitchellh's latest product? install axel.md.",
+     "kr": "(헌터) 📌 @ludovic의 작업을 정말 좋아합니다. @mitchellh의 최신 제품인 Superlogical의 @Rex를 쓰고 계신 분이라면 axel.md를 꼭 설치해 보세요."
+    },
+    {
+     "author": "Artem Korchunov",
+     "is_maker": false,
+     "text": "If I edit a file by hand and then revert an agent turn that went south, what happens to my edit? Does axel only roll back what that turn touched?",
+     "kr": "제가 파일을 직접 수정한 뒤에 잘못된 에이전트 턴을 되돌리면(revert) 제 수정 사항은 어떻게 되나요? axel은 해당 턴이 건드린 부분만 롤백하나요?"
+    },
+    {
+     "author": "Ludo Galabru",
+     "is_maker": true,
+     "text": "@artemkorchunov yep! axel keeps track of each turns using worktrees.",
+     "kr": "@artemkorchunov 네 맞습니다! axel은 worktree를 사용해 각 턴을 개별적으로 추적합니다."
+    },
+    {
+     "author": "Ludo Galabru",
+     "is_maker": true,
+     "text": "thanks so much @fmerian! I launched Axel back in February and I've been exploring a ton of different flows since then - different coding harnesses, skills, Buzz, T3Code, Tailscale, etc. I recently got my hands on Rex Beta from @mitchellh the Great, it inspired me to rethink my flow from first principles, incorporating all the concepts and features I enjoyed from all the different flows I've tried: threads, named agents you can summon anytime, remote dispatch, token monitoring, diff views, abilit",
+     "kr": "정말 고마워요 @fmerian! 지난 2월에 Axel을 처음 출시한 이후 다양한 코딩 하네스, 스킬, Buzz, T3Code, Tailscale 등 수많은 워크플로를 실험해 왔습니다. 최근 @mitchellh의 Rex 베타를 사용해 보면서 영감을 받아 제 워크플로를 근본부터 다시 설계했고, 그동안 시도하며 마음에 들었던 모든 개념과 기능(스레드, 언제든 호출할 수 있는 네임드 에이전트, 원격 디스패치, 토큰 모니터링, diff 뷰 등)을 하나로 녹여냈습니다..."
+    },
+    {
+     "author": "Majid Fekri",
+     "is_maker": false,
+     "text": "Congrats on the relaunch, Ludo! Rebuilding it from first principles around Rex really shows. Named agents you can summon anytime is such a nice idea. When you come back to a named agent a few days later, how much of its earlier threads does it pick up? I'd love to hear how you've been thinking about that.",
+     "kr": "재출시 축하해요, Ludo! Rex를 중심으로 근본부터 다시 만든 티가 확 나네요. 언제든 호출할 수 있는 네임드 에이전트는 정말 좋은 아이디어입니다. 며칠 뒤에 네임드 에이전트로 돌아왔을 때 이전 스레드 맥락을 어느 정도까지 이어받나요? 이 부분을 어떻게 설계하셨는지 궁금합니다."
+    },
+    {
+     "author": "Leo Heo",
+     "is_maker": false,
+     "text": "does a revert also undo stuff it ran in the shell during that turn?",
+     "kr": "되돌리기(revert)를 하면 해당 턴 동안 셸에서 실행한 작업들도 같이 취소되나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Named agents you can summon is the part that stuck with me — I run a couple agents in parallel and keeping track of which one is doing what is half the job. Curious how the token monitoring works when a few agents are running at once — is it per thread, or do you get a combined view?",
+     "kr": "언제든 호출할 수 있는 네임드 에이전트 개념이 가장 인상적이네요. 에이전트 몇 개를 병렬로 돌리다 보면 누가 무슨 일을 하는지 파악하는 것만 해도 일의 절반이니까요. 여러 에이전트가 동시에 돌아갈 때 토큰 모니터링이 스레드별로 표시되는지, 아니면 통합 뷰를 제공하는지 궁금합니다."
+    }
+   ],
+   "slug": "axel-3"
+  }
+ ]
+}
