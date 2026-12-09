@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-09",
+    "url": "2026-12-09/",
+    "top_product": "Freebuff",
+    "count": 5,
+    "upvotes_total": 1336,
+    "comments_total": 60
+  },
+  {
     "date": "2026-12-08",
     "url": "2026-12-08/",
     "top_product": "Featurebase",
