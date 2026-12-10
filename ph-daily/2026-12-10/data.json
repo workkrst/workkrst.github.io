@@ -1,0 +1,398 @@
+{
+ "date": "2026-12-10",
+ "collected_at": "2026-12-10 12:31 KST",
+ "summary": "오늘 Top 5는 자율 AI 에이전트(Solid, Viktor Jobs), AI 팩트체크(Lenz), 물리 파운데이션 모델(Mistral Crash Dynamics) 등 실무용 AI 제품 4종과 Shopify 가격 A/B 테스트 앱(Switch) 1종으로 구성되었습니다. 댓글 전반에서는 단순 챗봇이나 실험 수준을 넘어 실제 비즈니스 현장에 투입했을 때의 신뢰성과 통제 장치에 관심이 집중되었습니다. 구체적으로 예외 상황의 사람 개입·승인 경계(Solid·Viktor), 1차 원출처 추적과 다중 모델 교차 검증(Lenz), 전체 시뮬레이션 대체 범위(Mistral), 가격 노출 일관성(Switch) 등 실무 도입 시 마주할 현실적 리스크를 묻고 답하는 논의가 주를 이뤘습니다.",
+ "notable": [
+  {
+   "slug": "lenz-2",
+   "why": "단순 시각화 심사 프롬프트인지, 블로그 재인용을 넘어 최초 원출처까지 추적하는지 묻는 사용자들의 기술적 질문이 댓글에서 활발히 이어졌습니다. 이에 메이커 팀이 초안을 개별 주장으로 분해해 독립 리서치 후 3~5개 이종 AI 모델 패널로 교차 채점하고, 인용 검증과 별도로 원본 연구·데이터셋을 추적하는 다단계 아키텍처를 구체적으로 공개해 신뢰도를 높였습니다."
+  },
+  {
+   "slug": "viktor",
+   "why": "목표 결과와 승인 경계만 지정해 업무를 위임하는 'Viktor Jobs' 업데이트에 대해, 댓글에서 초기 사용자들이 72시간 YouTube 광고 예산 테스트, 100개 이상 웹사이트 디자인 유지보수, OKR·CRM 파이프라인 분석 등 구체적인 실무 성과를 공유했습니다. 특히 한 사용자가 단순 작업 지시에서 지속적 책임 영역(Steward) 관리로 관점이 바뀌고 Job이 다른 Job을 모니터링하는 경험을 전했으며, 메이커 역시 내부 엔지니어링 배포량 5배 증가를 밝혀 팀 단위 에이전트의 실효성을 뒷받침했습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Solid",
+   "tagline_en": "Agents with their own computers, accounts, and budgets.",
+   "tagline_kr": "자체 컴퓨터, 계정, 예산을 갖춘 AI 에이전트.",
+   "image": "https://ph-files.imgix.net/edccf45e-99ee-4a26-95d4-4ccccda6431e.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://solid.tech/&utm_source=producthunt",
+   "categories": [
+    "Website builders",
+    "Vibe Coding Tools",
+    "No-Code Website Builder"
+   ],
+   "upvotes": 291,
+   "comments_count": 31,
+   "maker": [
+    "Trevor Keith",
+    "Riley S"
+   ],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Solid는 자체 컴퓨터, 계정, 예산을 갖추고 복잡한 장기 업무를 처음부터 끝까지 대신 처리하는 자율 AI 에이전트 플랫폼입니다. 에이전트가 직접 실제 머신을 설정하고 계정을 만들며 서비스 결제까지 수행해, 앱 개발과 워크플로 자동화처럼 시간이나 전문성이 부족한 작업을 맡길 수 있습니다. 기존 앱과 API로 연동하거나 사람처럼 직접 로그인해 Slack, iMessage, 이메일 등 다양한 도구를 자유롭게 다룹니다. 또한 단순 프론트엔드가 아니라 Node.js, React, PostgreSQL, Docker 기반의 프로덕션급 풀스택 코드 생성과 고객 지원·운영 자동화까지 지원합니다. MIT와 버클리 출신 팀이 600만 달러를 투자받아 선보인 세 번째 Product Hunt 런치로, 노트북을 닫아두어도 업무를 끝까지 책임지는 자율 실행에 초점을 맞췄습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/solid-3",
+   "comment_summary": "메이커 팀은 600만 달러 투자 유치와 함께 소상공인·팀의 실제 운영 업무를 대신 처리하는 자율 에이전트의 방향성을 소개했습니다. 사용자들은 시작하기 좋은 운영 업무, 고객 지원 자동화와 예외 처리, 커스텀 셋업 소요 시간, 노트북 종료 후 백그라운드 실행 및 계정 접근 권한 등에 대해 구체적으로 질문했습니다. 메이커는 초기 20~30분 온보딩 후 최소 2배 이상의 생산성 향상을 보이며, 이메일·지원 모니터링과 보안이 갖춰진 즉시 사용 가능한 환경을 제공한다고 적극적으로 답변했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "EddeLan",
+     "is_maker": false,
+     "text": "Hi James, thanks for the feedback. Just to clarify for others — the free tier (30 daily credits) is designed for quick trials or iterations over many days, not for completing in 1 day a full app with iteration and debugging. Solid always generates real, production-grade code (Node.js, React, PostgreSQL, Docker). Because you’re not just spinning up a simple frontend but a real full-stack project, it requires a bit more effort but that’s exactly why it’s worth it if you’re serious about building s",
+     "kr": "안녕하세요 James, 피드백 감사합니다. 다른 분들을 위해 명확히 하자면, 무료 티어(일일 30크레딧)는 빠른 체험이나 여러 날에 걸친 반복 작업을 위한 것이지, 하루 만에 반복 수정과 디버깅까지 포함한 완전한 앱을 완성하기 위한 용도는 아닙니다. Solid는 항상 실제 프로덕션급 코드(Node.js, React, PostgreSQL, Docker)를 생성합니다. 단순한 프론트엔드가 아니라 실제 풀스택 프로젝트를 구축하는 것이기 때문에 약간의 노력이 더 들지만, 진지하게 개발하려는 분들에게 그만큼 가치가 있습니다…"
+    },
+    {
+     "author": "Trevor Keith",
+     "is_maker": true,
+     "text": "📌 We're a team from MIT and Berkeley, and we've raised $6M to give AI agents real autonomy, so they take work off your plate instead of just answering questions. When we launched here in September, Solid was a tool: give an agent a job, and it gets its own computer, accounts and budget to finish it. Thank you for making it #1 Product of the Day. Then I noticed more and more small business owners using it. They could see what agents could do for them, but I kept hearing the same questions: * How ",
+     "kr": "📌 저희는 MIT와 버클리 출신 팀으로, AI 에이전트가 단순히 질문에 답하는 수준을 넘어 실제 업무를 덜어줄 수 있도록 진정한 자율성을 부여하고자 600만 달러를 투자받았습니다. 지난 9월 이곳에 런치했을 때 Solid는 에이전트에게 업무를 주면 자체 컴퓨터, 계정, 예산을 받아 끝까지 완수하는 도구였고, 오늘의 제품 1위로 만들어 주셔서 감사했습니다. 이후 점점 더 많은 소상공인들이 사용하는 것을 보았는데, 에이전트의 가능성은 체감하면서도 늘 같은 질문이 돌아왔습니다: * 어떻게…"
+    },
+    {
+     "author": "sieen he",
+     "is_maker": false,
+     "text": "@tkeith hii",
+     "kr": "@tkeith 안녕하세요"
+    },
+    {
+     "author": "Shirley Mou",
+     "is_maker": false,
+     "text": "What would be a good operations task to start with? I'd like something with a result I can check.",
+     "kr": "처음 시작하기 좋은 운영 업무에는 어떤 것이 있을까요? 결과를 직접 확인할 수 있는 작업이면 좋겠습니다."
+    },
+    {
+     "author": "Riley S",
+     "is_maker": true,
+     "text": "@shirley\\_mou operating on linkedin, build internal dashboard, monitor your email and channels for customer support. Solid can be integrated with any tool - because it uses any tool just like a human. If you can use slack, imessage, Solid can too. So it really depends what the business needs.",
+     "kr": "@shirley\\_mou 링크드인 운영, 내부 대시보드 구축, 고객 지원을 위한 이메일 및 채널 모니터링 등이 좋습니다. Solid는 사람처럼 모든 도구를 직접 사용하기 때문에 어떤 도구와도 연동할 수 있습니다. Slack이나 iMessage를 쓰실 수 있다면 Solid도 마찬가지로 쓸 수 있으므로 비즈니스 필요에 따라 다양하게 적용 가능합니다."
+    },
+    {
+     "author": "Alexia Li",
+     "is_maker": false,
+     "text": "Could we have routine support requests handled automatically and send policy exceptions to a person?",
+     "kr": "반복적인 고객 지원 요청은 자동으로 처리하고, 정책상 예외 상황만 사람에게 전달하도록 설정할 수 있나요?"
+    },
+    {
+     "author": "Riley S",
+     "is_maker": true,
+     "text": "@alexia\\_li Yes. All the support requests in Solid are handled by Solid. Humans are just reviewing and checking the result. We have Solid monitor all our emails and internal support and draft replies. When a new support ticket came in, Solid would text the staff.",
+     "kr": "@alexia\\_li 네, 가능합니다. 실제로 Solid의 모든 고객 지원 요청은 Solid가 처리하고 있으며, 사람은 결과를 검토하고 확인하기만 합니다. 저희는 Solid가 모든 이메일과 내부 지원 채널을 모니터링하고 답변 초안을 작성하게 하며, 새 지원 티켓이 들어오면 담당자에게 문자로 알리도록 운영하고 있습니다."
+    },
+    {
+     "author": "Miles Avery",
+     "is_maker": false,
+     "text": "@tkeith how long does setup custom usually take on a call? Sharing a few customer case studies would make the ROI undeniable.",
+     "kr": "@tkeith 통화로 진행하는 커스텀 셋업은 보통 얼마나 걸리나요? 고객 사례를 몇 가지 공유해 주시면 ROI가 훨씬 확실해질 것 같습니다."
+    },
+    {
+     "author": "Riley S",
+     "is_maker": true,
+     "text": "@tkeith @miles\\_avery Yes. The initial call is usually 20-30 minutes, and then depending on the case, we will set up more. Each customer's case is different. But most of the time, once set up correctly, we see at least 2X productivity increased for the clients.",
+     "kr": "@tkeith @miles\\_avery 네. 초기 통화는 보통 20~30분 정도 걸리며, 이후 상황에 따라 추가 설정을 진행합니다. 고객마다 사례는 다르지만, 제대로 설정되고 나면 대부분 최소 2배 이상의 생산성 향상을 확인하고 있습니다."
+    },
+    {
+     "author": "Andy2026",
+     "is_maker": false,
+     "text": "Can I set a job going and close the laptop?",
+     "kr": "작업을 시작해 두고 노트북을 닫아도 되나요?"
+    },
+    {
+     "author": "Riley S",
+     "is_maker": true,
+     "text": "@andy2026 Of course, that's the entire point of Solid. It's like an out-of-box OpenClaw or Hermes agent, just with everything else set up for you so you don't have to do any technical work, and you can start using AI agents and rest assured that it's secure.",
+     "kr": "@andy2026 물론입니다. 그게 바로 Solid의 핵심입니다. OpenClaw나 Hermes 에이전트를 별도의 기술적 설정 없이 바로 쓸 수 있도록 모든 환경이 미리 구축된 형태라, 보안 걱정을 덜고 즉시 AI 에이전트를 활용하실 수 있습니다."
+    },
+    {
+     "author": "wangys",
+     "is_maker": false,
+     "text": "Do the agents use their own accounts? I'd want to decide what they can access before a team trial.",
+     "kr": "에이전트들이 자체 계정을 사용하나요? 팀 체험을 시작하기 전에 접근할 수 있는 범위를 직접 정하고 싶습니다."
+    }
+   ],
+   "slug": "solid-3"
+  },
+  {
+   "rank": 2,
+   "name": "Switch",
+   "tagline_en": "Price A/B split testing for Shopify",
+   "tagline_kr": "Shopify 스토어를 위한 가격 A/B 분할 테스트 도구",
+   "image": "https://ph-files.imgix.net/8f7bea45-2741-4608-a6b7-33fd2a44994b.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://apps.shopify.com/switch&utm_source=producthunt",
+   "categories": [
+    "Shopify Apps",
+    "A/B testing tools"
+   ],
+   "upvotes": 275,
+   "comments_count": 40,
+   "maker": [
+    "Prateek"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Switch는 Shopify 스토어 운영자가 상품 가격을 A/B 분할 테스트해 최대 매출을 끌어낼 수 있는 적정 가격을 찾도록 돕는 앱입니다. 아마존 같은 대형 이커머스 기업들이 매일 자체 상품에 적용하는 가격 실험 기법을 중소 Shopify 머천트도 손쉽게 활용할 수 있도록 설계되었습니다. 신상품이나 신규 옵션·번들 출시 시 적절한 가격대를 가늠하기 어려울 때 유용하며, 쿠키를 활용해 동일 방문자에게는 항상 일관된 가격만 노출함으로써 고객 혼란을 줄입니다. 현재는 Shopify 내 상품 가격 성과 비교에 특화되어 있으며, 향후 가격 외 다른 상품 속성 테스트로도 기능을 확장할 계획입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/switch-11",
+   "comment_summary": "메이커는 Shopify 머천트에게 대형 이커머스에 맞설 성장 도구를 제공하겠다는 비전과 함께 앱을 소개했습니다. 사용자들은 동일 상품에 서로 다른 가격을 노출할 때 발생할 수 있는 고객 반발 우려와 특정 도메인 특화 여부를 질문했고, 메이커는 쿠키 기반 가격 일관성 유지 및 신상품 테스트 활용 방식, 향후 속성 확장 계획을 설명하며 응답했습니다.",
+   "warnings": [
+    "top5.json의 제품명('Switch AI', 댓글 40개)과 수집된 compact 페이지('Switch', Shopify 가격 A/B 테스트 앱, 댓글 5개) 간 불일치 가능성이 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "Alice Barker",
+     "is_maker": false,
+     "text": "Aren't there some problematic pitfalls especially when offering the same product at two different prices? Like angering your customers?",
+     "kr": "같은 상품을 두 가지 다른 가격으로 제시할 때 고객들의 반감을 사는 등 문제가 될 만한 함정은 없나요?"
+    },
+    {
+     "author": "Prateek",
+     "is_maker": true,
+     "text": "@puppycodes that's a great question! Couple of things we've done to mitigate something like this: 1. From our initial adopters we've learnt that merchants need something like this while introducing a new product on the website (a new product can be a variant or a combo - anything) - since they're not sure what to price it. 2. We maintain cookies - which makes sure a particular user is seeing only a particular price 3. Since, the merchant is already figuring out the correct price they don't put t",
+     "kr": "@puppycodes 정말 좋은 질문입니다! 이런 문제를 완화하기 위해 몇 가지 장치를 마련했습니다. 1. 초기 사용자들을 통해 머천트들이 웹사이트에 신상품(옵션이나 번들 등 어떤 형태든)을 선보일 때 가격 책정이 불확실해 이런 도구를 주로 필요로 한다는 점을 파악했습니다. 2. 쿠키를 유지해 특정 사용자에게는 항상 하나의 동일한 가격만 보이도록 합니다. 3. 머천트 스스로도 적정 가격을 찾아가는 단계이기 때문에 과도한…"
+    },
+    {
+     "author": "Prateek",
+     "is_maker": true,
+     "text": "Hello hunters, We have been building this Shopify app for some time - iterating it according to feedback from early customers. Users can now enable and test prices for their Shopify products. Our vision is to arm eCommerce stores with the right tools in their path towards growth and help them fend off big companies like Amazon along the way. As Tobi Lütke (Shopify Founder and CEO) puts it “Amazon is building an empire, and Shopify is trying to arm the rebels. So maybe some of our customers might",
+     "kr": "안녕하세요 헌터 여러분, 저희는 초기 고객들의 피드백을 반영하며 꽤 오랜 시간 이 Shopify 앱을 개발해 왔습니다. 이제 사용자들이 Shopify 상품의 가격 테스트를 손쉽게 켜고 진행할 수 있습니다. 저희의 비전은 이커머스 스토어들이 성장 과정에서 올바른 도구를 갖추고 아마존 같은 거대 기업에 맞설 수 있도록 돕는 것입니다. Shopify 창립자 겸 CEO인 Tobi Lütke가 말했듯, \"아마존은 제국을 건설하고 있고 Shopify는 반란군에게 무기를 쥐여주려 한다\"는 말처럼 저희 고객 중 일부가…"
+    },
+    {
+     "author": "David Dutt",
+     "is_maker": false,
+     "text": "Is it tailored for specific domain?",
+     "kr": "특정 산업 분야에 특화되어 있나요?"
+    },
+    {
+     "author": "Prateek",
+     "is_maker": true,
+     "text": "@david\\_dutt Currently, it's for testing your product prices within Shopify and determining which one is performing better. We have plans on including other product attributes in the future. @david\\_dutt please let me know about your use case - so I can check if this will be useful to you. Thank you!",
+     "kr": "@david\\_dutt 현재는 Shopify 내에서 상품 가격을 테스트하고 어느 쪽 성과가 더 좋은지 파악하는 데 초점을 두고 있습니다. 앞으로 다른 상품 속성도 포함할 계획입니다. @david\\_dutt 사용 사례를 알려주시면 도움이 될지 확인해 드리겠습니다. 감사합니다!"
+    }
+   ],
+   "slug": "switch-11"
+  },
+  {
+   "rank": 3,
+   "name": "Lenz",
+   "tagline_en": "Check the facts, figures, and citations in your documents",
+   "tagline_kr": "문서 속 사실, 수치, 인용 출처를 검증하는 도구",
+   "image": "https://ph-files.imgix.net/6f1eb86c-4a66-4f2d-9876-c5e6f354aa49.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://lenz.io/&utm_source=producthunt",
+   "categories": [
+    "Productivity",
+    "Writing assistants"
+   ],
+   "upvotes": 272,
+   "comments_count": 64,
+   "maker": [
+    "Pavel Jordanov",
+    "Kosta Jordanov",
+    "Vicky Dodeva"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Lenz는 보고서, 논문, 메모 등 문서에 담긴 사실 진술과 수치, 인용 출처를 1차·권위 있는 자료나 사용자 참고 문서와 대조해 검증해 주는 팩트체크 서비스입니다. ChatGPT 및 Claude 공식 앱 디렉터리 커넥터로 연동해 대화 중 약 15초 만에 각 진술의 정확도, 신뢰도, 근거를 카드 형태로 확인할 수 있습니다. 내부적으로는 초안을 개별 주장으로 분해한 뒤 출처 검색과 분석을 분리해 다수의 검색 제공자와 서로 다른 프런티어 AI 모델 패널이 다단계로 교차 검증합니다. 인용 페이지가 문장을 뒷받침하는지 확인하는 인용 검증과 별개로, 팩트체크는 블로그 간 재인용을 넘어 원본 연구나 데이터셋을 독립적으로 추적하며 인용 발언 진위와 문서 내 수치 계산(수학)·논리·시각 요소까지 점검합니다. API와 n8n·Zapier 연동도 지원해 콘텐츠 발행 전 자동 게이트로 활용할 수 있는 세 번째 런치입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/lenz-2",
+   "comment_summary": "메이커 팀은 ChatGPT·Claude 커넥터 출시를 알리며 문서와 AI 답변을 즉시 검증하는 활용법을 소개했습니다. 댓글에서는 단순 프롬프트 기반 판별기인지, 블로그 재인용을 넘어 원본 연구까지 추적하는지, API 응답 구조와 n8n/Zapier 발행 보류 연동, 인용문 및 수치 검증 가능 여부 등 기술적 질문이 활발히 이어졌습니다. 메이커들은 다중 모델 교차 검증과 다단계 리서치 아키텍처, API 필터링 설정 방법을 구체적으로 설명하며 신뢰도를 높였습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Pavel Jordanov",
+     "is_maker": true,
+     "text": "📌 Hey everyone, I'm Pavel, I built the Lenz connectors for ChatGPT and Claude. Connect Lenz from the official ChatGPT or Claude app directory. Then just ask Lenz to check what you wrote or what the AI told you. Something like: \"Check this text with Lenz before I send it\" \"Double-check that last number with Lenz\" In about 15 seconds you get a card in the chat with each statement from your text, how factually accurate it is, how confident Lenz is, and a short reason. If something is contradicted, ",
+     "kr": "📌 안녕하세요 여러분, ChatGPT와 Claude용 Lenz 커넥터를 개발한 Pavel입니다. 공식 ChatGPT 또는 Claude 앱 디렉터리에서 Lenz를 연결한 뒤, 직접 작성한 글이나 AI가 답한 내용을 검토해 달라고 요청하기만 하면 됩니다. 예를 들어 \"보내기 전에 이 텍스트를 Lenz로 확인해 줘\"나 \"방금 나온 마지막 숫자를 Lenz로 다시 검증해 줘\"처럼요. 약 15초 안에 채팅창에 카드로 각 진술의 사실 정확도, Lenz의 신뢰도, 짧은 근거가 표시되며, 모순되는 내용이 있으면…"
+    },
+    {
+     "author": "Rick Russie",
+     "is_maker": false,
+     "text": "@pavel\\_j so is it basically a visual judge prompt?",
+     "kr": "@pavel\\_j 그럼 기본적으로 시각화한 심사 프롬프트(judge prompt) 형태인가요?"
+    },
+    {
+     "author": "Pavel Jordanov",
+     "is_maker": true,
+     "text": "@rick\\_russie Fair question. The card is the last step. First Lenz splits your draft into claims, researches, and pulls relevant passages. Three AI models from different providers independently score the claim against those passages and if the reviewers disagree, two more weigh in. A deep check does another round of research and has the panel review the evidence again. If you’ve cited a source, Lenz also opens it and checks whether it backs up your sentence. You can see the sources and reasoning",
+     "kr": "@rick\\_russie 충분히 나올 수 있는 질문입니다. 카드는 마지막 단계일 뿐입니다. 먼저 Lenz가 초안을 개별 주장으로 나눈 뒤 리서치를 수행해 관련 구절을 추출합니다. 이어 서로 다른 제공사의 AI 모델 3개가 해당 구절을 근거로 주장을 독립 채점하고, 의견이 엇갈리면 2개 모델이 추가로 참여합니다. 심층 검증(deep check)에서는 한 차례 더 리서치를 진행하고 패널이 근거를 재검토합니다. 출처를 인용했다면 Lenz가 해당 페이지도 직접 열어 문장을 뒷받침하는지 확인하며, 출처와 추론 과정을 확인할 수 있습니다…"
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "@pavel\\_j we put out roundups of AI search stats and the worst case is a number that got copied blog to blog until nobody remembers the study. does Lenz walk back to the first source or stop at the page that was cited?",
+     "kr": "@pavel\\_j 저희는 AI 검색 통계 요약 기사를 발행하는데, 최악의 경우는 어떤 숫자가 블로그에서 블로그로 옮겨지면서 아무도 원래 연구를 기억 못 하는 상황입니다. Lenz는 최초 원출처까지 거슬러 올라가나요, 아니면 인용된 페이지에서만 멈추나요?"
+    },
+    {
+     "author": "Pavel Jordanov",
+     "is_maker": true,
+     "text": "@artem\\_fedorovich Good question. The citation check stops at the page you cited and tells you whether it supports what you wrote, the fact check however runs a separate search for the original study or dataset. It searches independently of the links between the blogs, and you can see which sources it actually found.",
+     "kr": "@artem\\_fedorovich 좋은 질문입니다. 인용 검증은 사용자가 인용한 페이지에서 멈춰 해당 페이지가 작성 내용을 뒷받침하는지 알려주지만, 팩트체크는 원본 연구나 데이터셋을 찾기 위해 별도의 검색을 수행합니다. 블로그 간 링크에 의존하지 않고 독립적으로 검색하며, 실제로 찾아낸 출처들을 직접 확인하실 수 있습니다."
+    },
+    {
+     "author": "Bogomil Shopov - Бого",
+     "is_maker": false,
+     "text": "I am always using at least 3 different models/providers to check my statements when important. I'll be happy to compare my approach wit Lenz at some point and see the differences.",
+     "kr": "저는 중요한 진술을 확인할 때 항상 최소 3개의 서로 다른 모델/제공사를 사용합니다. 언젠가 제 방식과 Lenz를 비교해 보고 어떤 차이가 있는지 확인해 보고 싶네요."
+    },
+    {
+     "author": "Kosta Jordanov",
+     "is_maker": true,
+     "text": "@bogomep Yup, in our experience and evals, checking with multiple models helps a lot when accuracy matters. It's also helpful to decouple research (finding sources) from analysis and not rely on the models' memory or retrieval capabilities. In our fact-checking verifier (one of the 5 on Lenz alongside citation, math, logic, and visual), we run a multistage process and automatically escalate to a deeper and deeper research and analysis (up to 3 parallel search providers and 5 parallel frontier mo",
+     "kr": "@bogomep 맞습니다. 저희 경험과 평가 결과에서도 정확도가 중요할 때 여러 모델로 교차 확인하는 것이 큰 도움이 됩니다. 또한 리서치(출처 탐색)와 분석을 분리해 모델의 기억이나 단순 검색 능력에 의존하지 않는 것도 중요합니다. Lenz의 5가지 검증기(인용, 수학, 논리, 시각, 팩트체크) 중 팩트체크 검증기에서는 다단계 프로세스를 실행하며 필요 시 점점 더 깊은 리서치와 분석으로 자동 확장(최대 3개 병렬 검색 제공사와 5개 병렬 프런티어 모델…"
+    },
+    {
+     "author": "Kate Ramakaieva",
+     "is_maker": false,
+     "text": "Congrats, team! I know a lot of founders running an AI content product. What does the API actually return? And can n8n or Zapier hold a piece before we publish if the check fails?",
+     "kr": "팀 여러분 축하합니다! AI 콘텐츠 제품을 운영하는 창업자들을 많이 알고 있는데요. API는 실제로 어떤 값을 반환하나요? 그리고 검증에 실패하면 발행 전에 n8n이나 Zapier에서 글을 보류할 수 있나요?"
+    },
+    {
+     "author": "Vicky Dodeva",
+     "is_maker": true,
+     "text": "@kate\\_ramakaieva Thank you so much, Kate! 🙌 It means a lot that you're open to share this with founders and AI builders - really appreciated The answer to your n8n/zapier question is yes but I'll leave the details to our tech team 😄 @kostaj @stefanlilov and @david19782 who did the integration with n8n and Zapier",
+     "kr": "@kate\\_ramakaieva 정말 감사합니다, Kate! 🙌 창업자들과 AI 빌더들에게 공유해 주신다니 큰 의미가 있네요. n8n/Zapier 질문에 대한 답은 '네'이지만, 자세한 내용은 n8n과 Zapier 연동을 맡은 저희 기술팀 😄 @kostaj, @stefanlilov, @david19782에게 넘기겠습니다."
+    },
+    {
+     "author": "Pavel Jordanov",
+     "is_maker": true,
+     "text": "@kate\\_ramakaieva Thanks! The API returns each claim, where it appears in the draft, a verdict, a confidence level, a short explanation, and the sources. You can also ask for suggested edits. Yes, you can hold a draft before publishing. In n8n, add an IF step that publishes only when passed is true. In Zapier, add a Filter that publishes only when clean is true. Anything else can go to a human for review. API docs",
+     "kr": "@kate\\_ramakaieva 감사합니다! API는 각 주장, 초안 내 위치, 판정 결과, 신뢰도, 짧은 설명, 출처를 반환하며 수정 제안도 요청할 수 있습니다. 발행 전 초안 보류도 가능합니다. n8n에서는 `passed`가 true일 때만 발행하는 IF 단계를, Zapier에서는 `clean`이 true일 때만 통과하는 Filter를 추가하면 되며, 나머지는 사람 검토로 넘길 수 있습니다. API 문서"
+    },
+    {
+     "author": "Aleksandar Blazhev",
+     "is_maker": false,
+     "text": "Congrats on the re-launch @vicky\\_dodeva @kostaj ! Great hunt @fmerian Can it Lenz check whether someone really said that quote? And whether the figures in the same doc even add up?",
+     "kr": "재런치 축하합니다 @vicky\\_dodeva @kostaj ! 멋진 헌트네요 @fmerian. Lenz가 어떤 인용문을 해당 인물이 정말 말했는지 확인할 수 있나요? 그리고 같은 문서 안의 수치들 합계가 맞는지까지 점검해 주나요?"
+    },
+    {
+     "author": "Vicky Dodeva",
+     "is_maker": true,
+     "text": "@byalexai Alexander, getting your feedback and questions on launch day is really special. Thank you! 🙌 Yes to both. Lenz checks whether a quote was really said and by whom, and it also checks the math inside the same text. Would love to hear what you think if you give it a try.",
+     "kr": "@byalexai Alexander, 런치 당일에 피드백과 질문을 주셔서 정말 특별하네요. 감사합니다! 🙌 두 가지 모두 가능합니다. Lenz는 인용문이 실제로 누가 말한 것이 맞는지 확인해 주며, 같은 텍스트 내의 수학적 계산도 검증합니다. 한번 사용해 보시고 소감 들려주시면 좋겠습니다."
+    }
+   ],
+   "slug": "lenz-2"
+  },
+  {
+   "rank": 4,
+   "name": "viktor.com",
+   "tagline_en": "The AI employee your whole company shares",
+   "tagline_kr": "회사 전체가 함께 공유하는 AI 직원",
+   "image": "https://ph-files.imgix.net/2baa35e4-ee22-4a0f-b67d-8fdb263abb8b.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://ref.viktor.com/ph_product_page&utm_source=producthunt",
+   "categories": [
+    "Slack apps",
+    "AI Workflow Automation",
+    "AI Agents"
+   ],
+   "upvotes": 241,
+   "comments_count": 33,
+   "maker": [
+    "Matt Swulinski",
+    "Peter Albert"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Viktor는 직원 각자가 별도의 AI 챗봇을 쓰는 대신 회사 전체가 하나의 AI 직원을 공유하도록 설계된 팀용 AI 에이전트 플랫폼입니다. Slack이나 Microsoft Teams 및 9,800개 이상의 연동 앱에서 회사 업무 방식을 학습해 모든 구성원이 기여하는 단일 '회사 브레인'을 구축합니다. 이번 여섯 번째 런치인 'Viktor Jobs'에서는 단발성 작업 대신 목표 결과와 마감 기한, 승인 없이 넘어서는 안 될 경계만 지정해 주면 Viktor가 스스로 계획을 세우고 끝까지 완수합니다. 캠페인, 리포트, 앱, 코드, 영상 제작은 물론 대규모 디자인 유지보수, YouTube 광고 예산 테스트, 내부 CRM 관리 등 지속적인 영역 단위 업무도 멀티 에이전트 협업으로 처리합니다. 필요한 정보가 있을 때는 담당 팀원을 직접 불러 확인하고, 하나의 Job이 다른 Job을 모니터링·관리하는 자동화까지 지원합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/viktor",
+   "comment_summary": "메이커들은 결과물 단위로 업무를 위임하고 승인 경계를 설정할 수 있는 'Viktor Jobs'의 출시와 내부 엔지니어링 팀 생산성 5배 향상 효과를 강조했습니다. 초기 사용자들은 YouTube 광고 예산 테스트, 100개 이상 웹사이트 디자인 유지보수, OKR·CRM 파이프라인 분석, 내부 CRM 관리 등 실제 업무 적용 후기를 긍정적으로 공유했습니다. 댓글 전반이 단순 챗봇을 넘어 지속적인 책임 영역(Steward)을 맡기는 팀 단위 에이전트 활용 경험에 대한 호평으로 이어졌습니다.",
+   "warnings": [
+    "top5.json의 런치명은 'Viktor Jobs'이나, compact 페이지는 상위 제품 페이지('viktor.com', 6th launch)로 수집되었습니다."
+   ],
+   "comments": [
+    {
+     "author": "Matt Swulinski",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, Most AI hands you more to do. Viktor takes work off your plate. With Viktor Jobs, you hand Viktor, your AI employee, a job. He’ll do all the work until it’s done. A job is an outcome you hand over once: what you want, by when, and the limits he can’t cross without asking. For example: “Get every October invoice paid by Friday. Show me before you email a customer.” Viktor plans, does the work and pulls in the people. When he needs something only a teammate knows, he asks them i",
+     "kr": "📌 안녕하세요 Product Hunt, 대부분의 AI는 오히려 할 일을 늘려주지만 Viktor는 여러분의 일감을 덜어줍니다. Viktor Jobs를 사용하면 AI 직원 Viktor에게 'Job'을 맡길 수 있고, 끝날 때까지 모든 작업을 스스로 해냅니다. Job이란 원하는 결과, 마감 시한, 그리고 묻지 않고 넘어서는 안 될 한계선만 한 번 지정해 넘기는 결과물 단위입니다. 예를 들어 \"금요일까지 10월 인보이스를 모두 결제 완료해 줘. 고객에게 이메일을 보내기 전에는 내게 먼저 보여줘\"처럼요. Viktor는 계획을 세우고 일을 진행하며, 특정 팀원만 아는 내용이 필요하면 직접 물어봅니다…"
+    },
+    {
+     "author": "Ryan Anderson",
+     "is_maker": false,
+     "text": "Super impressed with viktor so far. I’ve got it running a few jobs at once. I wanted to try a YouTube video ad. I’ve never run a youtube ad before! He developed a plan to test part of my budget in the first 72 hours and depending on the results would use the rest or stop so we didn’t waste any money. Would have never thought to do that. Saved a bunch of money on a low performing ad. I didn’t have to do almost anything, just connect him to YouTube and Google ads and agree to his plan and confirm ",
+     "kr": "지금까지 Viktor에 정말 깊은 인상을 받았습니다. 여러 개의 Job을 동시에 돌리고 있는데요, YouTube 동영상 광고를 한 번도 집행해 본 적이 없어서 시도해 보려 했습니다. 그랬더니 첫 72시간 동안 예산 일부만 테스트해 보고 결과에 따라 나머지를 집행하거나 중단해 돈을 낭비하지 않는 계획을 직접 세워주더군요. 저는 생각지도 못했을 방식이었고 저조한 광고에서 큰돈을 아꼈습니다. YouTube와 Google Ads에 연결하고 계획에 동의·확인만 했을 뿐 거의 아무것도 할 필요가 없었습니다…"
+    },
+    {
+     "author": "Bartłomiej Pierzchała",
+     "is_maker": false,
+     "text": "Viktor Jobs is a life saver to me. If anything is large in volume, like redoing our entire iconography for web/mobile/desktop, or updating style of our 100+ marketing websites, a Viktor Job just helps keeping it organized, ongoing. Many of these design tasks go way past a finished design, sometimes it's the upkeep or QA that's needed and Viktor Job is exactly that: a responsibility of driving things end to end, until they're done (whatever your definition of done is!).",
+     "kr": "Viktor Jobs는 저에게 구세주 같습니다. 웹/모바일/데스크톱 전체 아이콘 체계를 새로 정비하거나 100개가 넘는 마케팅 웹사이트의 스타일을 업데이트하는 것처럼 물량이 큰 작업도 Viktor Job으로 체계적이고 지속적으로 관리할 수 있습니다. 이런 디자인 업무는 시안 완성 이후의 유지보수나 QA가 더 중요한 경우가 많은데, Viktor Job은 바로 그 완료 기준에 도달할 때까지 처음부터 끝까지 책임지고 밀어붙여 주는 역할을 합니다."
+    },
+    {
+     "author": "Ivan Charapanau",
+     "is_maker": false,
+     "text": "I've been using Viktor Jobs for my work for the past month. My focus shifted a lot from \"here's a task to be done\" to \"here's an area I want you to take control over\", I now have Stewards that are actively looking over parts of the product where I'm involved, suggesting things on their own, work on delivery, monitor how they land. And of course, Jobs are automatable with Jobs too, so one Job can monitor and maintain many others for me, further reducing cognitive load. I do feel a lot more like a",
+     "kr": "지난 한 달간 업무에 Viktor Jobs를 써 왔습니다. 제 관점이 \"이 작업을 해 줘\"에서 \"이 영역을 맡아 관리해 줘\"로 크게 바뀌었습니다. 이제 제가 관여하는 제품 영역을 능동적으로 살피고 스스로 개선안을 제안하며 실행과 결과 모니터링까지 맡는 담당자(Steward)들을 둔 셈입니다. 게다가 Job으로 다른 Job도 자동화할 수 있어, 하나의 Job이 여러 다른 Job을 감시·유지보수해 주니 인지 부하가 훨씬 줄었습니다. 이제 정말 한층 더…"
+    },
+    {
+     "author": "Peter Albert",
+     "is_maker": true,
+     "text": "Viktor Jobs is the next evolution of our company harness. Viktor can now own entire functions and outcomes in an organization. It’s a multi-agent system where your agents coordinate with other team members’ agents to get work done autonomously. Of all our releases so far, Viktor Jobs has had the biggest impact on our internal productivity. Our engineering team alone was able to ship five times as much after we started using it.",
+     "kr": "Viktor Jobs는 저희 회사 하네스의 다음 진화 단계입니다. 이제 Viktor는 조직 내 전체 기능과 결과물을 책임질 수 있습니다. 사용자의 에이전트가 다른 팀원들의 에이전트와 협업해 자율적으로 일을 완수하는 멀티 에이전트 시스템이죠. 지금까지의 모든 릴리스 중 Viktor Jobs가 내부 생산성에 가장 큰 영향을 미쳤으며, 저희 엔지니어링 팀만 해도 도입 이후 배포량이 5배로 늘었습니다."
+    },
+    {
+     "author": "Maja Voje",
+     "is_maker": false,
+     "text": "Love the jobs update. Well done, team! It is like GrokBot but for teams and with a robust harness Tested it yesterday. First, I tried using it for Q1 OKRs, and it went well, but the wow factor for me was accessing my social media stats directly from my computer, analysis of best-performing patterns and Q1 pipeline projections from my CRM data- love how the product is evolving.",
+     "kr": "Jobs 업데이트 정말 마음에 듭니다. 팀 여러분 훌륭해요! 탄탄한 하네스를 갖춘 팀용 GrokBot 같은 느낌이네요. 어제 테스트해 봤는데 처음에 Q1 OKR에 써 보니 잘 작동했고, 특히 놀랐던 점은 제 컴퓨터에서 소셜 미디어 통계에 직접 접근해 최고 성과 패턴을 분석하고 CRM 데이터로 Q1 파이프라인 전망까지 뽑아낸 것이었습니다. 제품이 발전하는 방향이 정말 좋습니다."
+    },
+    {
+     "author": "Matt Swulinski",
+     "is_maker": true,
+     "text": "@maja\\_voje1 having all the context in one place and then taking action based on that not only allows you to do more but it gives you consistently better outcomes. Amazing to hear how you're using it Maja!",
+     "kr": "@maja\\_voje1 모든 컨텍스트를 한곳에 모아두고 이를 바탕으로 실행까지 이어가면 더 많은 일을 할 수 있을 뿐 아니라 일관되게 더 나은 결과를 얻을 수 있습니다. Maja님의 활용 사례를 들으니 정말 반갑네요!"
+    },
+    {
+     "author": "Maja Voje",
+     "is_maker": false,
+     "text": "@mswulinski Thanks so much. It feels like I'm just getting started. Those were the safe use cases. Any ideas what I should do next for GTM? Good luck today.",
+     "kr": "@mswulinski 정말 감사합니다. 이제 막 시작한 기분이네요. 방금 말씀드린 건 비교적 안전한 활용 사례였는데, GTM(시장 진출 전략) 쪽으로 다음에 시도해 볼 만한 아이디어가 있을까요? 오늘 런치 행운을 빕니다."
+    },
+    {
+     "author": "Gary McMorrow",
+     "is_maker": false,
+     "text": "My most used Viktor Job is our internal CRM. Every change and improvement still goes through that Job. What's the first internal tool you'd want to build with it?",
+     "kr": "제가 가장 자주 쓰는 Viktor Job은 사내 CRM입니다. 모든 변경과 개선 작업이 여전히 그 Job을 통해 이루어지고 있어요. 여러분이라면 이것으로 가장 먼저 만들고 싶은 내부 도구가 무엇인가요?"
+    }
+   ],
+   "slug": "viktor"
+  },
+  {
+   "rank": 5,
+   "name": "Mistral AI",
+   "tagline_en": "Open and portable generative AI for devs and businesses",
+   "tagline_kr": "개발자와 기업을 위한 개방적이고 이식성 높은 생성형 AI",
+   "image": "https://ph-files.imgix.net/d919d905-dfb4-40aa-b873-98c364387b9e.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://mistral.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Infrastructure Tools",
+    "Foundation Models"
+   ],
+   "upvotes": 163,
+   "comments_count": 2,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Mistral AI는 완전 개방형 라이선스의 고효율 오픈 모델과 유연한 배포 옵션을 갖춘 상용 모델을 통해 개발자와 기업에 이식성 높은 생성형 AI를 제공하는 파운데이션 모델 기업입니다. 이번 27번째 런치에서는 차량 정면 충돌 시 거동을 예측하는 물리 파운데이션 모델 'Mistral Crash Dynamics(일명 Crashtral)'의 얼리 프리뷰가 소개되었습니다. Crashtral은 Mistral의 Forged 제품군에서 처음 선보이는 물리 모델로, 부품과 커넥터가 포함된 차량 메시, 충돌 속도, 초기 장벽 거리, 조회 시점을 입력값으로 받습니다. 이를 바탕으로 변형 가능한 모든 쉘 요소에 대해 노드 변위, 폰 미제스(von Mises) 응력, 소성 변형률을 예측해 충돌 시뮬레이션 워크플로를 가속하는 것을 목표로 합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/mistral-7b",
+   "comment_summary": "헌터가 Mistral의 첫 물리 파운데이션 모델인 Mistral Crash Dynamics(Crashtral)의 입출력 구조와 얼리 프리뷰 출시 내용을 소개했습니다. 이에 한 사용자가 실제 현업에서 전체 물리 시뮬레이션을 대체할 수 있을지, 아니면 실행할 시뮬레이션 후보를 선별하는 용도로 쓰일지 질문하며 실무 활용 가능성에 관심을 보였습니다.",
+   "warnings": [
+    "top5.json의 런치명은 'Mistral Crashtral'이나, compact 페이지는 상위 제품 페이지('Mistral AI', 27th launch)로 수집되었습니다.",
+    "댓글 중 is_maker=true인 작성자가 없어 maker 목록이 비어 있습니다."
+   ],
+   "comments": [
+    {
+     "author": "Kumar Abhishek",
+     "is_maker": false,
+     "text": "Hunter 📌 Mistral just introduced **Mistral Crash Dynamics**, also called **Crashtral**. It's a physics foundation model that predicts how a vehicle behaves in a frontal crash, and the first physics model in Mistral's Forged family. It's an early preview. **What it does:** * **Inputs:** a vehicle mesh with parts and connectors, impact speed, initial barrier distance and query time * **Outputs:** node displacement, plus von Mises stress and plastic strain for every deformable shell element, at 5 m",
+     "kr": "헌터 📌 Mistral이 **Crashtral**이라고도 불리는 **Mistral Crash Dynamics**를 방금 공개했습니다. 차량이 정면 충돌할 때의 거동을 예측하는 물리 파운데이션 모델이며, Mistral의 Forged 제품군에서 선보이는 첫 번째 물리 모델이자 얼리 프리뷰입니다. **기능 요약:** * **입력:** 부품과 커넥터가 포함된 차량 메시, 충돌 속도, 초기 장벽 거리, 조회 시점 * **출력:** 변형 가능한 모든 쉘 요소에 대한 노드 변위, 폰 미제스(von Mises) 응력 및 소성 변형률을 5m…"
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "cool launch!! would ppl actually skip a full sim with it or just use it to pick which ones to run",
+     "kr": "멋진 런치네요!! 실제로 이것만 보고 전체 시뮬레이션을 생략할 수 있을까요, 아니면 어떤 시뮬레이션을 돌릴지 선별하는 용도로만 쓰게 될까요?"
+    }
+   ],
+   "slug": "mistral-7b"
+  }
+ ]
+}
