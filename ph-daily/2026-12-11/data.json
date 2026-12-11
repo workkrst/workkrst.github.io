@@ -1,0 +1,413 @@
+{
+ "date": "2026-12-11",
+ "collected_at": "2026-12-11 12:30 KST",
+ "summary": "오늘 Product Hunt Top 5는 AI 코딩 에이전트(Kilo Code), AI 비서실장(Bond), AI 검색 가시성·GEO 분석(Writesonic), 오프라인 AI 키오스크(Tavus) 등 개발·업무·마케팅·현장 응대 전반의 실무형 AI 제품이 주를 이뤘습니다. 댓글에서는 공통적으로 실제 운영 환경에서의 통제력과 성과 증명에 질문이 집중되며, 다중 에이전트 파일 충돌 방지, FYI·민감 스레드 필터링, 소음 환경 응대와 직원 인계 같은 현장 예외 처리가 핵심 논점으로 떠올랐습니다. 특히 Writesonic의 ChatGPT Business Hub·GA4 연동 사례처럼 이제는 단순 생성·노출을 넘어 측정 가능한 ROI와 안전한 실행 구조를 입증하는 흐름이 뚜렷합니다.",
+ "notable": [
+  {
+   "slug": "kilocode",
+   "why": "Kilo Desktop은 코드 생성 능력보다 다중 에이전트 추적·관리가 병목이 된 개발 흐름을 겨냥해 세션별 독립 git worktree로 파일 충돌 없는 병렬 작업을 구현했습니다. 댓글에서 동일 저장소 내 버그 수정과 기능 개발의 동시 실행 여부를 묻는 질문에 메이커가 worktree 격리 및 상태 표시 방식을 구체적으로 답했고, Cursor 대신 Kilo로 프로젝트를 빠르게 검증했다는 1인 창업자의 호평과 보안 가드레일·MCP 확장성 논의가 활발히 이어졌습니다."
+  },
+  {
+   "slug": "writesonic-2",
+   "why": "Writesonic은 ChatGPT Business Hub 데이터를 GA4 전환 퍼널과 직접 연결해 기존 인용 횟수 집계만으로는 설득하기 어려웠던 AI 검색 최적화(GEO)의 비즈니스 ROI 증명 공백을 메웠습니다. 댓글에서도 일반 SEO와 달리 AI 답변 영역의 전후 변화를 확인하기 어려웠다는 사용자 공감과 데이터 반영 시차 질문이 이어졌으며, 메이커가 매일 동기화·약 3일 지연과 GA4 결제 이벤트 연동 방식을 직접 안내하며 실무 수요를 입증했습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "slug": "kilocode",
+   "name": "Kilo Code",
+   "tagline_en": "The open-source agentic engineering platform",
+   "tagline_kr": "오픈소스 에이전틱 엔지니어링 플랫폼",
+   "image": "https://ph-files.imgix.net/7466b864-4496-4946-bad4-02b59a64a39d.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://kilo.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Coding Agents",
+    "AI Code Editors"
+   ],
+   "upvotes": 355,
+   "comments_count": 73,
+   "maker": [
+    "Job Rietbergen",
+    "fmerian",
+    "Arkadiy Kondrashov",
+    "Owen Price",
+    "Federico Rubiano"
+   ],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Kilo Code는 500만 명 이상의 개발자가 사용하고 월 10조 개 이상의 토큰을 처리하는 대표적인 오픈소스 AI 코딩 에이전트 플랫폼입니다. 이번 7번째 런칭으로 공개된 Kilo Desktop은 macOS, Windows, Linux를 지원하는 코드 및 데이터용 통합 AI 워크스페이스입니다. 모든 에이전트 세션, 코드 변경 사항(diff), 터미널, 노트북을 한 창에서 통합 관리할 수 있어 여러 작업을 동시에 추적하기 편리합니다. 각 에이전트 세션에 독립적인 git worktree를 할당해 버그 수정과 신규 기능 개발을 파일 충돌 없이 병렬로 진행할 수 있습니다. 마크업 없이 500개 이상의 모델을 지원하며 로컬 모델 서버와 Anaconda Enkrypt 기반 보안 가드레일·샌드박싱 기능까지 갖췄습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/kilocode",
+   "comment_summary": "메이커 팀은 Kilo Desktop이 여러 코딩 에이전트를 병렬로 관리하는 커맨드 센터이며, 세션별 git worktree 분리로 파일 충돌을 방지한다고 소개했습니다. 사용자들은 간편한 UI와 빠른 프로젝트 검증 경험을 호평하면서, 동일 저장소 내 병렬 작업 가능 여부와 사이버보안 가드레일 지원에 대해 질문했습니다. 이에 팀은 MCP 서버·스킬 마켓플레이스 확장성, Anaconda Enkrypt 플러그인을 통한 시크릿 유출·프롬프트 인젝션 차단, 로컬 모델 실행 및 승인 기반 실행(Review first) 기능을 상세히 답변했습니다.",
+   "warnings": [
+    "compact name(Kilo Code)과 top5 런칭명(Kilo Desktop) 차이",
+    "price_model 정보 없음",
+    "일부 댓글 원문이 compact 단계에서 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Germán Merlo",
+     "is_maker": false,
+     "text": "used Kilo Code to build Build Check instead of Cursor •13 reviews easy to use (13)easy integration (9)AI assistant (33) I love how simple it is to build with Kilo Code. It makes my life easier than ever. easy integration (3) Have a couple of custom integration that I'd love to cover through Kilo. Hope the team can face it It's simpler and user friendly. It's exactly what a solofounder needs when building a new project that needs to be validated as fast as possible. Love the UI Helpful 51 views14",
+     "kr": "Cursor 대신 Kilo Code로 Build Check를 만들었습니다. Kilo Code로 개발하는 게 정말 간단해서 마음에 들고, 예전보다 작업이 훨씬 수월해졌습니다. Kilo로 처리하고 싶은 커스텀 연동 몇 가지가 있어 팀이 지원해 주길 기대합니다. 더 단순하고 사용자 친화적이어서 새 프로젝트를 최대한 빠르게 검증해야 하는 1인 창업자에게 딱 맞습니다. UI도 마음에 듭니다."
+    },
+    {
+     "author": "Federico Rubiano",
+     "is_maker": false,
+     "text": "Which integrations do you need? If an MCP server or a skill can cover it, you can add both from the Kilo Marketplace.",
+     "kr": "어떤 연동이 필요하신가요? MCP 서버나 스킬로 해결할 수 있는 부분이라면 둘 다 Kilo Marketplace에서 바로 추가하실 수 있습니다."
+    },
+    {
+     "author": "Job Rietbergen",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋 Job from Kilo here, Head of Growth. Today we're launching **Kilo Desktop**, the AI workspace for code and data, now available on macOS, Windows and Linux. Coding agents got good enough that writing code is no longer the slow part. Keeping track of it is. Kilo Desktop is the command center for all of it: every agent, diff, terminal and notebook in one window. **What's inside:** * **Parallel agents, one board:** every session gets its own git worktree, so agents never touch e",
+     "kr": "안녕하세요 Product Hunt 여러분! Kilo의 그로스 총괄 Job입니다. 오늘 macOS, Windows, Linux에서 사용할 수 있는 코드와 데이터용 AI 워크스페이스 Kilo Desktop을 출시합니다. 코딩 에이전트가 충분히 발전하면서 이제 코드를 작성하는 것보다 이를 추적·관리하는 것이 병목이 되었고, Kilo Desktop은 모든 에이전트, diff, 터미널, 노트북을 한 창에 모은 커맨드 센터입니다. 주요 기능으로 하나의 보드에서 병렬 에이전트를 운영하며 각 세션에 자체 git worktree를 부여해 에이전트끼리 서로 간섭하지 않도록 했습니다."
+    },
+    {
+     "author": "fmerian",
+     "is_maker": true,
+     "text": "@jobrietbergen yesss! lookin' forward to seeing what the community will build with it 👀",
+     "kr": "@jobrietbergen 좋아요! 커뮤니티가 이걸로 어떤 것들을 만들어낼지 정말 기대됩니다 👀"
+    },
+    {
+     "author": "fmerian",
+     "is_maker": true,
+     "text": "The agent behind 10T+ tokens/mo is now a desktop app for code and data. 500+ models, 0 markup. 100% open source. * View source code: github.com/kilo-org/kilo-desktop * Download here: kilo.ai/desktop Let's go!",
+     "kr": "월 10조 개 이상의 토큰을 처리하는 에이전트가 이제 코드와 데이터용 데스크톱 앱으로 나왔습니다. 500개 이상의 모델, 마크업 0%, 100% 오픈소스입니다. 소스 코드는 github.com/kilo-org/kilo-desktop에서 확인하고, kilo.ai/desktop에서 다운로드하세요!"
+    },
+    {
+     "author": "Hamza Afzal Butt",
+     "is_maker": false,
+     "text": "Can I have one agent fixing bugs while another build a new feature in the same repository? Congrats @jobrietbergen & team! Thanks for sharing @fmerian 🙌🏽",
+     "kr": "같은 저장소에서 한 에이전트는 버그를 수정하고 다른 에이전트는 새 기능을 개발하도록 동시에 돌릴 수 있나요? @jobrietbergen과 팀의 출시를 축하하며, 공유해 준 @fmerian께도 감사드립니다 🙌🏽"
+    },
+    {
+     "author": "Arkadiy Kondrashov",
+     "is_maker": true,
+     "text": "@jobrietbergen @fmerian @hamza\\_afzal\\_butt Yes, that's what worktrees are for. When you start a session in Kilo Desktop, you can give it its own git worktree, so the bug-fix agent and the feature agent each get their own copy of the repo and never edit each other's files. Both sessions show in the sidebar with their status (working, needs approval, needs input), and one keystroke takes you to whichever one is waiting on you. When an agent finishes, Commit, push & PR in the session header opens ",
+     "kr": "@jobrietbergen @fmerian @hamza_afzal_butt 네, 바로 그 용도가 worktree입니다. Kilo Desktop에서 세션을 시작할 때 독립된 git worktree를 할당하면 버그 수정 에이전트와 기능 개발 에이전트가 각자 저장소 사본을 받아 서로의 파일을 건드리지 않습니다. 두 세션 모두 사이드바에 작업 중·승인 필요·입력 대기 상태가 표시되며 단축키 한 번으로 대기 중인 세션으로 이동할 수 있고, 작업이 끝나면 세션 헤더의 커밋·푸시 및 PR 버튼으로 바로 이어갈 수 있습니다."
+    },
+    {
+     "author": "fmerian",
+     "is_maker": true,
+     "text": "you can learn more about git worktrees in the docs btw: kilo.ai/docs/desktop/features/git",
+     "kr": "참고로 git worktree에 대한 자세한 내용은 문서(kilo.ai/docs/desktop/features/git)에서 확인하실 수 있습니다."
+    },
+    {
+     "author": "Julien Zammit",
+     "is_maker": false,
+     "text": "Congrats on the launch! Been following Kilo for a while now love it. As I work in cybersecurity I would love you view on that part, is it integrated some guardrails or other security layer ?",
+     "kr": "출시 축하드립니다! 예전부터 Kilo를 지켜봐 왔고 정말 좋아합니다. 사이버보안 분야 종사자로서 보안 측면에 대한 팀의 견해가 궁금한데, 가드레일이나 별도의 보안 레이어가 통합되어 있나요?"
+    },
+    {
+     "author": "Owen Price",
+     "is_maker": true,
+     "text": "@julien\\_zammit Kilo supports native guardrails integration with Anaconda's Enkrypt plugin and we will be surfacing more UX on that front soon. Kilo also supports sandboxing (of course) and cloud agents, where you define the environment. And of course, Kilo Desktop has a built in local model server and Anaconda's curated model catalog so users can download models and work entirely on their local device.",
+     "kr": "@julien_zammit Kilo는 Anaconda의 Enkrypt 플러그인을 통한 네이티브 가드레일 연동을 지원하며 조만간 관련 UX도 더 확충할 예정입니다. 또한 샌드박싱과 사용자가 환경을 직접 정의하는 클라우드 에이전트도 지원합니다. 더불어 Kilo Desktop에는 내장 로컬 모델 서버와 Anaconda의 엄선된 모델 카탈로그가 포함되어 있어 모델을 다운로드해 완전히 로컬 기기에서만 작업할 수도 있습니다."
+    },
+    {
+     "author": "Federico Rubiano",
+     "is_maker": true,
+     "text": "@julien\\_zammit Brian wrote up how the Enkrypt integration blocks pasted secrets and prompt injections in the CLI and the VS Code extension: https://blog.kilo.ai/p/kilo-and-.... In Desktop, Review first asks before editing files or running commands. Which risk matters most to you: secrets leaving a session, injected instructions, or commands the agent runs?",
+     "kr": "@julien_zammit Brian이 CLI와 VS Code 확장 프로그램에서 Enkrypt 연동이 붙여넣은 시크릿과 프롬프트 인젝션을 어떻게 차단하는지 블로그에 정리해 두었습니다. Desktop에서는 'Review first' 모드가 파일 수정이나 명령 실행 전에 먼저 승인을 요청합니다. 세션 외부로의 시크릿 유출, 주입된 지시(인젝션), 에이전트가 실행하는 명령어 중 어떤 리스크를 가장 중요하게 보시나요?"
+    },
+    {
+     "author": "fmerian",
+     "is_maker": true,
+     "text": "watch the demo here - hope it helps",
+     "kr": "여기서 데모 영상을 확인해 보세요. 도움이 되길 바랍니다."
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "slug": "bond-12",
+   "name": "Bond",
+   "tagline_en": "The AI to-do list that does itself",
+   "tagline_kr": "스스로 처리되는 AI 투두 리스트",
+   "image": "https://ph-files.imgix.net/9549c2a7-a9ae-4f01-aca2-0d295601434b.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://www.bondapp.io/&utm_source=producthunt",
+   "categories": [
+    "AI Chief Of Staff"
+   ],
+   "upvotes": 320,
+   "comments_count": 29,
+   "maker": [
+    "Teagan Yuen",
+    "Flor Sanders"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Bond는 경영진과 창업자를 위해 설계된 AI 비서실장(AI Chief of Staff) 플랫폼입니다. 이메일, Slack, Teams 등 업무 도구에 연결해 회사의 업무 방식을 학습하고, 흩어진 업무를 스스로 관리되는 투두 리스트로 정리해 줍니다. 사용자는 Bond에게 다음 회의 준비, 팔로업 초안 작성, 이메일 발송, 액션 아이템 생성, 팀원 업무 위임 등을 직접 요청할 수 있습니다. 단순한 범용 실행 에이전트를 넘어 사용자가 해야 할 일과 약속 사항을 파악하고 우선순위를 정리해 다른 AI 에이전트에도 풍부한 맥락을 제공합니다. 무료 옵션을 제공하며, 이번 Product Hunt 2번째 런칭에서는 초기 사용자들의 채용 리스크 감지 및 핵심 미팅 알림 사례를 함께 공유했습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/bond-12",
+   "comment_summary": "사용자들은 이메일 스레드에 묻힌 팔로업을 찾아주는 가치에 공감하며, 실제 업무와 단순 참고(FYI) 이메일의 구분 기준 및 민감한 스레드 제외 가능 여부를 질문했습니다. 또한 기존 Slack 에이전트인 Viktor와의 차별점, Telegram 연동 계획, 민감한 회사 맥락을 다루는 데 따른 프라이버시 및 보안 정책에 관심이 집중되었습니다. 메이커 측은 Bond가 업무 우선순위와 약속 추적에 특화되어 있으며 현재 Slack·Teams·Gmail·Outlook을 지원하고 Telegram은 로드맵에 있다고 밝히며, 데이터 소유권과 보안을 최우선으로 다룬다고 설명했습니다.",
+   "warnings": [
+    "일부 댓글 원문이 compact 단계에서 잘림",
+    "일부 답글의 author가 멘션 핸들(@thamibenjelloun, @alex\\_berlyand)로 수집되어 is_maker=false 처리됨"
+   ],
+   "comments": [
+    {
+     "author": "Linus Talacko",
+     "is_maker": false,
+     "text": "used Bond to build Agent Commune •1 review Helpful 405 views6mo ago",
+     "kr": "Agent Commune을 만드는 데 Bond를 사용했습니다."
+    },
+    {
+     "author": "Chloe Samaha",
+     "is_maker": false,
+     "text": "Thank you for the review Linus!!",
+     "kr": "리뷰 남겨주셔서 감사합니다, Linus님!!"
+    },
+    {
+     "author": "Chloe Samaha",
+     "is_maker": false,
+     "text": "Thank you for the review! Happy to have you as an early user!",
+     "kr": "리뷰 감사합니다! 초기 사용자로 함께해 주셔서 기쁩니다!"
+    },
+    {
+     "author": "Teagan Yuen",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋 I'm Teagan, founding growth at Bond. The first time we launched Bond on Product Hunt, our goal was to give people one place to keep track of everything happening across their work. Since then, I've had the privilege of speaking to dozens of founders and executives who use Bond. **A few awesome things Bond has already done for early users:** ✅ Flagged concerns about a candidate before a founder made a hiring decision. ✅ Alerted a founder about a meeting with the CEO of a $10",
+     "kr": "안녕하세요 Product Hunt 여러분! Bond의 초기 그로스 담당 Teagan입니다. 첫 Product Hunt 런칭 때 우리의 목표는 업무 전반에서 일어나는 모든 일을 한곳에서 파악할 수 있게 하는 것이었고, 이후 Bond를 쓰는 수십 명의 창업자와 경영진을 만났습니다. 초기 사용자들을 위해 Bond가 이미 해낸 멋진 일들로는 창업자가 채용 결정을 내리기 전 후보자에 대한 우려 사항을 사전에 포착해 알려준 사례와, 대형 기업 CEO와의 미팅을 미리 챙겨준 사례 등이 있습니다."
+    },
+    {
+     "author": "Thami Benjelloun",
+     "is_maker": false,
+     "text": "the follow-up forgotten for two weeks that ended up closing the deal is the example that hits, that stuff always slips when it's buried in an email thread how does Bond decide somthing is a real task vs just an FYI email??? and can i tell it to stay away from certain threads, like investor stuff???",
+     "kr": "2주 동안 잊고 있던 팔로업을 챙겨서 결국 계약을 성사시켰다는 사례가 정말 와닿네요. 이메일 스레드에 묻히면 늘 그런 걸 놓치기 마련이니까요. Bond는 실제 해야 할 업무와 단순 참고(FYI) 이메일을 어떻게 구분하나요? 그리고 투자자 관련 대화처럼 특정 스레드는 건드리지 말라고 지정할 수도 있나요?"
+    },
+    {
+     "author": "@thamibenjelloun",
+     "is_maker": false,
+     "text": "Excellent questions! We have taken a lot of time to really understand the nuances on when something in an email / a slack message / a meeting is a real task or whether something is said in passing. We see that people's mailboxes are by far the worst, definitely with all the AI generated cold outreach out there nowadays. Without proper turning this quickly gets interpreted as something you need to reply to. Specifically, we use the following signals to determine whether an email is worth your tim",
+     "kr": "정말 좋은 질문입니다! 저희는 이메일, Slack 메시지, 회의 내용 중 무엇이 실제 업무이고 무엇이 지나가는 말인지 뉘앙스를 파악하는 데 많은 시간을 쏟았습니다. 요즘 AI로 생성된 콜드 아웃리치가 넘쳐나는 받은편지함이 가장 혼잡한데, 제대로 튜닝하지 않으면 이런 메일도 회신이 필요한 일로 오인되기 쉽습니다. 구체적으로는 이메일이 사용자의 시간을 쓸 가치가 있는지 판단하기 위해 여러 신호를 활용하고 있습니다."
+    },
+    {
+     "author": "Alex Pan",
+     "is_maker": false,
+     "text": "This is super cool!! How does it compare to Viktor?",
+     "kr": "정말 멋지네요!! Viktor와 비교하면 어떤 차이가 있나요?"
+    },
+    {
+     "author": "Flor Sanders",
+     "is_maker": true,
+     "text": "Hi Alex! Good question, we get it a lot. While Viktor is a generalist agent to get work done in Slack, Bond hyperfocuses on the problem of figuring out what is on your plate, which promises you made and how you prioritize your tasks. This gives all of your agents (including Viktor, Claude Cowork, ...) a lot more context when actually starting the work and gives you peace of mind you're not forgetting anything. Hope this helps. Lmk if you have any follow-ups!",
+     "kr": "안녕하세요 Alex님! 자주 받는 좋은 질문입니다. Viktor가 Slack에서 업무를 처리하는 범용 에이전트라면, Bond는 내가 맡은 일이 무엇인지, 어떤 약속을 했는지, 업무 우선순위를 어떻게 정해야 하는지 파악하는 문제에 철저히 집중합니다. 덕분에 Viktor나 Claude Cowork 등 다른 모든 에이전트가 실제 작업을 시작할 때 훨씬 풍부한 맥락을 얻을 수 있고, 사용자 입장에서도 놓치는 일이 없다는 안도감을 얻을 수 있습니다. 도움이 되었길 바라며 추가 질문이 있으면 언제든 알려주세요!"
+    },
+    {
+     "author": "Eldar Miensutov",
+     "is_maker": false,
+     "text": "half my work chats are in telegram, does bond read those or only email and slack",
+     "kr": "제 업무 대화의 절반이 텔레그램에서 이루어지는데, Bond가 텔레그램도 읽을 수 있나요 아니면 이메일과 Slack만 지원하나요?"
+    },
+    {
+     "author": "Flor Sanders",
+     "is_maker": true,
+     "text": "@eldarmiensutov Hi Eldar Right now we support Slack, Teams, Gmail and Outlook as messaging platforms, with Google Chat in the works. So, sadly no Telegram yet, but it is on the roadmap. If you would like I can keep you posted and reach out when we have Telegram support?",
+     "kr": "@eldarmiensutov 안녕하세요 Eldar님. 현재 메시징 플랫폼은 Slack, Teams, Gmail, Outlook을 지원하며 Google Chat을 개발 중입니다. 아쉽게도 아직 Telegram은 지원하지 않지만 로드맵에 포함되어 있습니다. 원하시면 Telegram 지원이 추가될 때 소식을 전해드릴까요?"
+    },
+    {
+     "author": "Alex Berlyand",
+     "is_maker": false,
+     "text": "Given how much sensitive company context Bond has access to, how are you approaching privacy and security?",
+     "kr": "Bond가 매우 민감한 회사 맥락에 많이 접근하는 만큼, 프라이버시와 보안에는 어떻게 접근하고 계신가요?"
+    },
+    {
+     "author": "@alex\\_berlyand",
+     "is_maker": false,
+     "text": "Hi Alex Flor here, Co-Founder and CTO of Bond. Considering the overall security environment and the risks involved with the recent supply chain attacks, AI-agent hackings and general security malpractice in many young (vibe coded) products, I think you are right to ask this question! Privacy and security are two topics we take extremely seriously and I want to take some time to dive into both of them. We hold a firm belief that your data is yours alone. As such, we have worked hard to get agreem",
+     "kr": "안녕하세요 Alex님, Bond의 공동 창업자 겸 CTO Flor입니다. 최근 공급망 공격과 AI 에이전트 해킹, 그리고 급조된 초기 제품들에서 흔히 나타나는 보안 소홀 문제를 고려하면 아주 타당한 질문입니다. 저희는 프라이버시와 보안을 매우 심각하게 여기고 있으며 두 가지 모두 깊이 있게 다루고 싶습니다. 사용자의 데이터는 오직 사용자만의 것이라는 확고한 신념을 바탕으로 관련 데이터 보호 협약과 체계를 갖추기 위해 노력해 왔습니다."
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "slug": "writesonic-2",
+   "name": "Writesonic",
+   "tagline_en": "AI search visibility platform: track, fix and prove it",
+   "tagline_kr": "추적부터 개선, 성과 증명까지 지원하는 AI 검색 가시성 플랫폼",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/162de898-53e7-4e27-b436-3842fe7c3c50/dbe43130bba97c099eed0157cbd2d45ba63c29201f5b7d97158b661ac61dc966.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://bit.ly/3d4lSpN&utm_source=producthunt",
+   "categories": [
+    "SEO tools",
+    "Website analytics",
+    "GEO Tools"
+   ],
+   "upvotes": 196,
+   "comments_count": 41,
+   "maker": [
+    "Samanyou Garg",
+    "Himanshu"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Writesonic은 생성형 엔진 최적화(GEO)와 답변 엔진 최적화(AEO)를 위한 AI 검색 가시성 플랫폼으로, Amazon·Unilever·Acer를 포함한 1만 개 이상의 브랜드와 에이전시가 사용하고 있습니다. ChatGPT, Gemini, Claude, Perplexity, Google AI Overviews에서 브랜드가 어떻게 노출되는지 추적하고 우선 수정 과제를 도출해 콘텐츠·외부 인용·기술 개선을 지원합니다. 이번 12번째 런칭으로 선보인 AI Search Console은 11월 10일 공개된 ChatGPT Business Hub 데이터를 Writesonic에 직접 연동한 최초의 AI 검색 분석 기능입니다. 이를 통해 AI 검색 가시성에서 클릭, 사이트 유입, GA4 기반 실제 전환까지 이어지는 전체 퍼널을 한눈에 확인할 수 있습니다. 기존 인용 횟수만으로는 설명하기 어려웠던 AI 검색 최적화의 비즈니스 ROI를 정량적으로 입증할 수 있도록 설계되었으며 무료 옵션도 제공합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/writesonic-2",
+   "comment_summary": "창업자 Samanyou Garg와 팀은 AI 검색 최적화의 가장 큰 공백이었던 ROI 증명을 해결하기 위해 ChatGPT Business Hub와 GA4 전환 데이터를 연결한 배경을 소개했습니다. 사용자들은 일반 SEO와 달리 변화 추적이 어려웠던 AI 답변 영역에서 전후 비교와 실제 GA4 전환 확인이 가능해진 점을 높게 평가하며 데이터 반영 속도를 질문했습니다. 메이커는 Business Hub가 매일 동기화되며 약 3일의 시차로 퍼널 변화를 날짜별로 확인할 수 있고, 원하는 GA4 결제·전환 이벤트를 직접 선택해 연결할 수 있다고 안내했습니다.",
+   "warnings": [
+    "compact name(Writesonic)과 top5 런칭명(AI Search Console by Writesonic) 차이",
+    "메이커 소개 댓글 원문이 compact 단계에서 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt, Sam here, founder of Writesonic. You spend a month fixing pages and getting your brand cited. Then your CEO asks, \"What's all this AI search work doing for the business?\" On Nov 10, ChatGPT Business Hub started giving brands their own numbers. We built AI Search Console to put them next to what you already track in Writesonic, and to follow them all the way to your site. We're the first AI search platform to connect Business Hub this way. It reads left to right: 1. AI visibil",
+     "kr": "안녕하세요 Product Hunt 여러분, Writesonic 창업자 Sam입니다. 한 달 동안 페이지를 개선하고 브랜드 인용을 늘려놓으면 CEO가 '이 AI 검색 작업이 실제로 비즈니스에 어떤 성과를 내고 있나요?'라고 묻곤 합니다. 11월 10일 ChatGPT Business Hub가 브랜드에 자체 수치를 제공하기 시작했고, 저희는 이를 Writesonic의 기존 추적 지표 옆에 나란히 배치해 웹사이트 유입까지 끝까지 추적할 수 있는 AI Search Console을 만들었습니다. Business Hub를 이처럼 연동한 최초의 AI 검색 플랫폼으로, 왼쪽에서 오른쪽으로 AI 가시성부터 이어지는 흐름을 한눈에 보여줍니다."
+    },
+    {
+     "author": "Jay Godara",
+     "is_maker": false,
+     "text": "@samanyou\\_garg Great work. This makes it easy to track ROI on ai visibility.",
+     "kr": "@samanyou_garg 멋진 작업이네요. AI 가시성에 대한 ROI를 추적하기 훨씬 쉬워졌습니다."
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@jay\\_godara thanks jay. clicks were the missing bit for us too, citations alone never won a budget meeting",
+     "kr": "@jay_godara 감사합니다, Jay님. 클릭 지표는 저희에게도 늘 빠져 있던 조각이었습니다. 인용 횟수만으로는 예산 회의를 설득하기 어려웠으니까요."
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@0xnotfounder i'd look at paid orders too. if you track the payment in ga4, you can use that event in the funnel.",
+     "kr": "@0xnotfounder 유료 주문까지 함께 보시는 걸 추천합니다. GA4에서 결제 이벤트를 추적하고 있다면 해당 이벤트를 퍼널에 그대로 활용할 수 있습니다."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "This is the piece I've been missing as search shifts to AI answers. With regular SEO I can watch my ranking move, but with AI answers I mostly have no idea if I'm even mentioned. Being able to see the before and after when I fix something — and actually show that it moved — is what makes this useful to me. Curious how fast the tracking picks up a change: is it days, or more like weeks?",
+     "kr": "검색이 AI 답변 중심으로 옮겨가는 가운데 제가 딱 찾고 있던 기능입니다. 일반 SEO에서는 순위 변동을 볼 수 있지만 AI 답변에서는 언급되는지조차 알기 어려웠거든요. 무언가를 개선했을 때 전후 변화를 확인하고 실제로 수치가 움직였다는 걸 보여줄 수 있다는 점이 정말 유용합니다. 변경 사항이 추적에 반영되는 속도가 며칠 단위인지, 아니면 몇 주 단위인지 궁금합니다."
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@jcbuilds business hub syncs daily, and the numbers are about three days behind. the funnel shows what moved and on which day.",
+     "kr": "@jcbuilds Business Hub는 매일 동기화되며 수치는 약 3일 정도 지연되어 반영됩니다. 퍼널에서 어떤 지표가 어느 날짜에 움직였는지 확인할 수 있습니다."
+    },
+    {
+     "author": "Shreyam Maity",
+     "is_maker": false,
+     "text": "Proud of the team behind this one! I got to watch it come together from the sidelines, and connecting ChatGPT mentions to real GA4 conversions is something our customers have been asking for. Congrats on shipping it 🚀",
+     "kr": "이 기능을 만들어낸 팀이 정말 자랑스럽습니다! 옆에서 완성되는 과정을 지켜봤는데, ChatGPT 언급을 실제 GA4 전환과 연결하는 것은 고객들이 계속 요청해 오던 기능이었습니다. 출시 축하드립니다 🚀"
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@reym thanks shreyam 🙏 most of this came straight out of customer calls tbh, so it's nice to finally show it to them",
+     "kr": "@reym 고마워요 Shreyam 🙏 솔직히 대부분 고객 미팅에서 나온 요구에서 비롯된 기능이라 드디어 고객들에게 보여줄 수 있게 되어 기쁩니다."
+    },
+    {
+     "author": "Gopal Bansal",
+     "is_maker": false,
+     "text": "This is really awesome team!! Now we can close the biggest gap in ai search right now by seeing the actual GA4 conversions coming from chatgpt clicks",
+     "kr": "정말 대단해요 팀!! 이제 ChatGPT 클릭에서 발생하는 실제 GA4 전환을 확인함으로써 현재 AI 검색에서 가장 큰 공백을 메울 수 있게 되었네요."
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@gopal\\_\\_gb gopal, you can pick which ga4 conversions show up next to those chatgpt clicks.",
+     "kr": "@gopal__gb Gopal님, 해당 ChatGPT 클릭 옆에 어떤 GA4 전환 지표를 표시할지도 직접 선택하실 수 있습니다."
+    },
+    {
+     "author": "Himanshu",
+     "is_maker": true,
+     "text": "Hey everyone, happy to share what i've been workinhg on since past sometime, its literally coming full circles and complete the story. users can now see the whole \\`funnel\\` of inbound AI traffic, how much of it helped to convert, covering the missing RoI part folks find difficult to explain. Future improvememnts will follow, but the core idea being overall connectivity of ai discovery to brand perception to how much it actually helped. Glad to be part of this project.",
+     "kr": "안녕하세요 여러분, 그동안 작업해 온 결과물을 공유하게 되어 기쁩니다. 드디어 전체 그림이 하나로 완성되었습니다. 이제 사용자는 인바운드 AI 트래픽의 전체 퍼널과 실제 전환 기여도를 확인해 그동안 설명하기 어려웠던 ROI 공백을 채울 수 있습니다. 앞으로도 계속 개선해 나갈 예정이며, 핵심은 AI 탐색부터 브랜드 인식, 실제 성과 기여까지 하나로 연결하는 것입니다. 이 프로젝트에 참여할 수 있어 기쁩니다."
+    },
+    {
+     "author": "Samanyou Garg",
+     "is_maker": true,
+     "text": "@himanshu512 you carried a big chunk of this himanshu. the roi part was always the missing piece, glad it's finally out",
+     "kr": "@himanshu512 Himanshu, 이번 작업에서 정말 큰 비중을 맡아줬어요. ROI 영역이 늘 빠져 있던 조각이었는데 드디어 출시되어 기쁩니다."
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "slug": "ideogram",
+   "name": "Ideogram 4.6 Dev",
+   "tagline_en": null,
+   "tagline_kr": null,
+   "image": null,
+   "website": null,
+   "categories": null,
+   "upvotes": 162,
+   "comments_count": 3,
+   "maker": null,
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": null,
+   "launch_url_used": null,
+   "comment_summary": null,
+   "warnings": null,
+   "comments": []
+  },
+  {
+   "rank": 5,
+   "slug": "tavus",
+   "name": "Tavus",
+   "tagline_en": "Teaching machines to be human",
+   "tagline_kr": "기계에게 인간다움을 가르치는 휴먼 컴퓨팅",
+   "image": "https://ph-files.imgix.net/c2bb18a4-f587-45b8-b785-84a113beeb3f.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://tavus.io/&utm_source=producthunt",
+   "categories": [
+    "AI Chatbots",
+    "Avatar generators",
+    "AI Infrastructure Tools"
+   ],
+   "upvotes": 133,
+   "comments_count": 6,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Tavus는 보고 듣고 실시간으로 대면 소통하는 AI 휴먼을 개발하는 휴먼 컴퓨팅 연구소입니다. 인간의 감성 지능과 기계의 속도·확장성·안정성을 결합해 모든 언어로 24시간 응대할 수 있는 지각형 AI 에이전트를 구축하고 있습니다. 이번 5번째 런칭으로 공개된 Tavus PAL Portal은 30인치 투명 OLED 터치스크린 위에 대화형 AI 캐릭터(PAL)를 구현한 오프라인 대면 AI 키오스크입니다. 복잡한 메뉴와 폼을 직접 찾아야 하는 기존 셀프서비스 키오스크의 한계를 넘어, 방문객이 자연스럽게 대화하거나 화면을 터치하며 상호작용할 수 있습니다. 공항, 호텔, 매장 등 다양한 오프라인 공간에서 다국어 안내와 고객 응대를 지원해 현장 직원의 부담을 덜어줄 것으로 기대됩니다.",
+   "launch_url_used": "https://www.producthunt.com/products/tavus",
+   "comment_summary": "헌터가 기존 메뉴형 키오스크의 불편을 해결하는 30인치 투명 OLED 기반 대화형 AI 키오스크 PAL Portal을 소개하자, 사용자들은 공항·쇼핑몰·호텔·매장 등에서의 다국어 활용 가능성에 높은 기대감을 보였습니다. 실무적 관점에서는 시끄러운 카페 환경에서의 6~8초 발화 멈춤(생각하는 시간) 처리 방식과 환불처럼 AI가 처리할 수 없는 요청 발생 시 직원 호출 및 대화 맥락 인계 여부에 대한 질문이 이어졌습니다.",
+   "warnings": [
+    "compact name(Tavus)과 top5 런칭명(Tavus PAL Portal) 차이",
+    "price_model 정보 없음",
+    "수집된 댓글 중 is_maker=true 작성자 없음",
+    "헌터 소개 댓글 원문이 compact 단계에서 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Tavus just put out PAL Portal, an in-person AI kiosk. An AI character (Tavus calls it a PAL) appears on a transparent touchscreen, and guests can talk to it or tap what they see. **Problem** Self-service kiosks are usually menus and forms. A guest has to find the right screen, and the kiosk can't hold a conversation, handle an interruption or tell who is talking in a busy room. **Solution** PAL Portal puts a conversational AI character on a 30-inch transparent OLED touchscreen. Per Tavu",
+     "kr": "헌터 소개: Tavus가 오프라인 대면 AI 키오스크 PAL Portal을 출시했습니다. 투명 터치스크린 위에 AI 캐릭터(Tavus에서는 PAL이라 부름)가 나타나며, 방문객은 말을 걸거나 화면을 터치해 소통할 수 있습니다. 기존 셀프서비스 키오스크는 메뉴와 입력 폼 위주여서 고객이 직접 화면을 찾아야 했고, 대화를 이어가거나 끼어들기를 처리하거나 붐비는 공간에서 누가 말하는지 구분하지 못했습니다. PAL Portal은 30인치 투명 OLED 터치스크린에 대화형 AI 캐릭터를 올려 이 문제를 해결합니다."
+    },
+    {
+     "author": "André J",
+     "is_maker": false,
+     "text": "@rohanrecommends So cool! We are definitely living in the future! I wonder which public spots this gets accepted at first. Airports? Shopping malls? Library?",
+     "kr": "@rohanrecommends 정말 멋지네요! 확실히 미래에 살고 있다는 느낌이 듭니다. 공항, 쇼핑몰, 도서관 중 어느 공공장소에서 가장 먼저 도입될지 궁금하네요."
+    },
+    {
+     "author": "Jeff Mentch",
+     "is_maker": false,
+     "text": "feel like tolerating pauses of 6 to 8 seconds is a smart choice for a kiosk. People pause a lot when they're deciding what to order at least i do :\\]. Does it deal well with thinking pause from someone who has finished talking, especially in a noisy cafe?",
+     "kr": "키오스크에서 6~8초 정도의 멈춤을 허용하는 건 정말 영리한 선택 같습니다. 적어도 저를 포함해 사람들은 주문 메뉴를 고를 때 자주 말을 멈추거든요. 특히 시끄러운 카페 환경에서 말을 마친 상태와 생각하는 중의 멈춤을 잘 구분해 처리하나요?"
+    },
+    {
+     "author": "Alexandra Terzinova",
+     "is_maker": false,
+     "text": "This could be really useful in busy hotels or stores! A multilingual AI assistant could really take some pressure off the staff. 🙌",
+     "kr": "붐비는 호텔이나 매장에서 정말 유용하겠네요! 다국어 AI 어시스턴트가 직원들의 업무 부담을 크게 덜어줄 수 있을 것 같습니다. 🙌"
+    },
+    {
+     "author": "Ian Spektor",
+     "is_maker": false,
+     "text": "when a guest asks for something it can't do, like a refund, how does it get a staff member over? and do they see what was already said or does the guest start again",
+     "kr": "방문객이 환불처럼 AI가 처리할 수 없는 요청을 했을 때 직원을 어떻게 호출하나요? 그리고 직원이 이미 나눈 대화 내용을 볼 수 있는지, 아니면 고객이 처음부터 다시 설명해야 하는지 궁금합니다."
+    },
+    {
+     "author": "Dara Ladjevardian",
+     "is_maker": false,
+     "text": "used Tavus to build Delphi •1 review Tavus ships product fast & they are extremely customer centric. We've loved working with them. fast product development (1)customer centric (1) Helpful 53 views2yr ago",
+     "kr": "Delphi를 만드는 데 Tavus를 사용했습니다. Tavus는 제품 출시 속도가 빠르고 매우 고객 중심적입니다. 함께 일하면서 정말 만족스러웠습니다."
+    }
+   ]
+  }
+ ]
+}
