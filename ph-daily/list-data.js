@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-13",
+    "url": "2026-12-13/",
+    "top_product": "Weaver",
+    "count": 5,
+    "upvotes_total": 890,
+    "comments_total": 47
+  },
+  {
     "date": "2026-12-12",
     "url": "2026-12-12/",
     "top_product": "Altertable.ai",
