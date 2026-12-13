@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@yeon8079 - Threads 아카이브</title>
+    <style>
+        :root {
+            --bg-color: #0c0d0e;
+            --card-bg: #18191b;
+            --border-color: #2a2b2e;
+            --text-color: #f3f5f7;
+            --subtext-color: #9ba1a6;
+            --accent-color: #0095f6;
+            --hover-bg: #222427;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .author-main {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .display-name { font-weight: 700; font-size: 17px; }
+        .username {
+            color: var(--subtext-color);
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .username:hover { text-decoration: underline; }
+        .verified-badge {
+            color: #0095f6;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .folder-tag {
+            background: #1e2a24;
+            color: #8fd3a8;
+            border-radius: 10px;
+            padding: 1px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .post-date {
+            color: var(--subtext-color);
+            font-size: 13px;
+        }
+        .post-text {
+            font-size: 16px;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-bottom: 20px;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .media-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+        .post-stats {
+            display: flex;
+            gap: 16px;
+        }
+        .orig-link {
+            color: var(--subtext-color);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .orig-link:hover { color: var(--text-color); text-decoration: underline; }
+        .author-comments-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-comments-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .author-badge {
+            background: rgba(0, 149, 246, 0.15);
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 149, 246, 0.3);
+        }
+        .author-comment-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .author-comment-item:last-child {
+            border-bottom: none;
+        }
+        .replies-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .replies-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .reply-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .reply-item:last-child { border-bottom: none; }
+        .reply-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .reply-author { font-weight: 600; color: var(--text-color); }
+        .reply-date, .reply-likes { color: var(--subtext-color); }
+        .reply-text {
+            font-size: 14px;
+            color: #e1e3e6;
+            word-break: break-word;
+        }
+        .nested-replies {
+            margin-top: 8px;
+            border-left: 2px solid var(--border-color);
+            padding-left: 12px;
+        }
+        .empty-replies {
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+        <div class="post-card">
+            <div class="author-box">
+                <div class="author-main">
+                    <span class="display-name">nova.coder ai</span>
+                    
+                    <a href="https://www.threads.net/@yeon8079" target="_blank" rel="noopener" class="username">@yeon8079</a>
+                    <span class="folder-tag">📁 AI</span>
+                </div>
+                <span class="post-date">2026-12-13 12:02</span>
+            </div>
+            <div class="post-text">Astra 6.3 에다가 요즘 에이전트들 다 모아서 진행중인 일과 협업을 위한 도구를 만들어 달라고 했다. 디자인은 나왔고 기능은 하나씩 넣으면 된느데,,, 이걸 그냥 한번에 만들어주네.. 비록 외형이긴 해도 사용자가 뭘 만들고 싶어하는지 의도를 정확하게 파악하는 능력이 좋아진것 같다. 예전엔 설명하는것만 해도 손가락이 아팠는데, 이제 진짜 대충 말해도 잘 알아듣네.. 사람 기준에서는 Astra 6.3 은 많이 똑똑해진것 같다.</div>
+            <div class="media-grid"><div class="media-item"><img src="https://scontent-nrt1-1.cdninstagram.com/v/t51.82787-15/954732414_17959136937301725_4640137518018431890_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=106&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MDk1MDYxNzg5MTQyNTc4Mg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjY0OC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&amp;_nc_ohc=CZjzQAOFgz4Q7kNvwGBZiNm&amp;_nc_oc=Adrp9LoAbMFuVbC4rbjau98r4XxN81fpFCHRxx8PVw_XGW3cwLpDXFsRgXawGfmqsscIOEDDsd-5PZ5qPkh7UBPA&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt1-1.cdninstagram.com&amp;_nc_gid=MY_Gguar3tJ_Uhx0csWSKQ&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQWncfGhyJ2KyQRT-tThrp5eVYFL-kA5SWX7H3L2_dy-UA&amp;oe=6B247A57" alt="Post media" loading="lazy"></div><div class="media-item"><img src="https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/958182828_17959137174301725_3244930250286188123_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=111&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1MDk1MDYxNzg5MTQ2OTkzMg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMjYzNC5zZHIucmVndWxhcl9waG90by5DMy5CTSJ9&amp;_nc_ohc=RZui1DUGqeQQ7kNvwH0tYZN&amp;_nc_oc=AdrDvYNC3ZOYkm2Q316kvpV1jKxF0_C553zjQnFuTBdcDIQ6JxpV3sNUfbD7SE-rOY_4EWncAeCSprbA2pGWZJJ5&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt6-1.cdninstagram.com&amp;_nc_gid=MY_Gguar3tJ_Uhx0csWSKQ&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQX6dnIewtdQnoUaAdFL5CBVTBH3ebNM4ES6MkdVvuIxPw&amp;oe=6B249E4A" alt="Post media" loading="lazy"></div></div>
+            <div class="post-footer">
+                <div class="post-stats">
+                    <span>❤️ 54</span>
+                    <span>💬 4</span>
+                    <span class="source-tag">출처: direct</span>
+                </div>
+                <a href="https://www.threads.net/@yeon8079/post/Dg33iCtEbpQ" target="_blank" rel="noopener" class="orig-link">Threads에서 보기 ↗</a>
+            </div>
+        </div>
+        
+        
+        <div class="replies-section">
+            <h3>댓글 (4개)</h3>
+            <div class="replies-list">
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@hansooworld</span>
+            <span class="reply-date">2026-12-13 18:30</span>
+            <span class="reply-likes">❤️ 2</span>
+        </div>
+        <div class="reply-text">Details are the problem</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@jiyunvanessa</span>
+            <span class="reply-date">2026-12-13 20:40</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">오 이게뭐야??</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@yeon8079</span>
+            <span class="reply-date">2026-12-13 21:00</span>
+            
+        </div>
+        <div class="reply-text">요즘 에이전트가 많아지고 무료도 많아서 야무지게 부려먹는 방법을 연구중이야. 그걸 해내는 앱을 만들고 있어.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@hee___sunshine</span>
+            <span class="reply-date">2026-12-13 21:36</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">머리를 탁 치고 갑니다! 대단쓰</div>
+        
+    </div>
+    </div>
+        </div>
+        
+    </div>
+</body>
+</html>
