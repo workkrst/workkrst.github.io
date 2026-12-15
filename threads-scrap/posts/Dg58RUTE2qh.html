@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@successbooks11 - Threads 아카이브</title>
+    <style>
+        :root {
+            --bg-color: #0c0d0e;
+            --card-bg: #18191b;
+            --border-color: #2a2b2e;
+            --text-color: #f3f5f7;
+            --subtext-color: #9ba1a6;
+            --accent-color: #0095f6;
+            --hover-bg: #222427;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .author-main {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .display-name { font-weight: 700; font-size: 17px; }
+        .username {
+            color: var(--subtext-color);
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .username:hover { text-decoration: underline; }
+        .verified-badge {
+            color: #0095f6;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .folder-tag {
+            background: #1e2a24;
+            color: #8fd3a8;
+            border-radius: 10px;
+            padding: 1px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .post-date {
+            color: var(--subtext-color);
+            font-size: 13px;
+        }
+        .post-text {
+            font-size: 16px;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-bottom: 20px;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .media-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+        .post-stats {
+            display: flex;
+            gap: 16px;
+        }
+        .orig-link {
+            color: var(--subtext-color);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .orig-link:hover { color: var(--text-color); text-decoration: underline; }
+        .author-comments-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-comments-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .author-badge {
+            background: rgba(0, 149, 246, 0.15);
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 149, 246, 0.3);
+        }
+        .author-comment-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .author-comment-item:last-child {
+            border-bottom: none;
+        }
+        .replies-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .replies-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .reply-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .reply-item:last-child { border-bottom: none; }
+        .reply-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .reply-author { font-weight: 600; color: var(--text-color); }
+        .reply-date, .reply-likes { color: var(--subtext-color); }
+        .reply-text {
+            font-size: 14px;
+            color: #e1e3e6;
+            word-break: break-word;
+        }
+        .nested-replies {
+            margin-top: 8px;
+            border-left: 2px solid var(--border-color);
+            padding-left: 12px;
+        }
+        .empty-replies {
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+        <div class="post-card">
+            <div class="author-box">
+                <div class="author-main">
+                    <span class="display-name">성공북스</span>
+                    
+                    <a href="https://www.threads.net/@successbooks11" target="_blank" rel="noopener" class="username">@successbooks11</a>
+                    <span class="folder-tag">📁 AI</span>
+                </div>
+                <span class="post-date">2026-12-14 07:22</span>
+            </div>
+            <div class="post-text">2년 동안 상페 AI 수십개<br>써본 것 같은데<br>그냥 너가 1등해라,,,<br>Creazy,,,,<br>이거 ㅁㅊ 놈이네</div>
+            
+            <div class="post-footer">
+                <div class="post-stats">
+                    <span>❤️ 272</span>
+                    <span>💬 26</span>
+                    <span class="source-tag">출처: direct</span>
+                </div>
+                <a href="https://www.threads.net/@successbooks11/post/Dg58RUTE2qh" target="_blank" rel="noopener" class="orig-link">Threads에서 보기 ↗</a>
+            </div>
+        </div>
+        
+        
+        <div class="replies-section">
+            <h3>댓글 (26개)</h3>
+            <div class="replies-list">
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@junana187</span>
+            <span class="reply-date">2026-12-14 07:35</span>
+            
+        </div>
+        <div class="reply-text">어떤거야..? 링크도좀ㅠㅠ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-14 08:00</span>
+            <span class="reply-likes">❤️ 10</span>
+        </div>
+        <div class="reply-text">네이버에 크리에이지 검색하면 돼~ 광고 아님 추천인 필요없음!!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@gyodochi</span>
+            <span class="reply-date">2026-12-14 19:31</span>
+            
+        </div>
+        <div class="reply-text">추척인하면 50즌다는디. 좀줘</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@okn_okn10</span>
+            <span class="reply-date">2026-12-14 23:11</span>
+            
+        </div>
+        <div class="reply-text">무료야? 뭐가제일좋아? 상세페이지만드는용말궆?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:03</span>
+            
+        </div>
+        <div class="reply-text">상페전용이야 여기는..!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@more_make_money_method</span>
+            <span class="reply-date">2026-12-14 09:33</span>
+            <span class="reply-likes">❤️ 2</span>
+        </div>
+        <div class="reply-text">그냥 아스트라한테 레퍼란스 주고 해줘~ 랑 달라?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-14 10:49</span>
+            <span class="reply-likes">❤️ 5</span>
+        </div>
+        <div class="reply-text">완전달라~ AI한테주면 그냥 상페 쭉만들어주는데 부분수정같은게 어렵잖아 완전 상페 전문툴이라서 완성되거에 우리가 수동으로 수정하기도 편해 자동으로 해도되구~~</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@more_make_money_method</span>
+            <span class="reply-date">2026-12-14 13:45</span>
+            
+        </div>
+        <div class="reply-text">나노바나나3 쓰면 이제 부분수정도 되는데 . 이거랑 비교하면 어때?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:05</span>
+            
+        </div>
+        <div class="reply-text">일단 상페 전용으로 거의 나온 곳이라 디자인자체가 훨씬 깔끔해!! 기본 초안도</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@cherion_u</span>
+            <span class="reply-date">2026-12-15 00:53</span>
+            
+        </div>
+        <div class="reply-text">나도 상페 만들어야 하는데 추천인 좀 알려줘🫶</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:05</span>
+            
+        </div>
+        <div class="reply-text">업써...</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@sarang2_</span>
+            <span class="reply-date">2026-12-14 20:18</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">나도 이거 핵추천ㄱㄱㄱㄱ 내가 상페만드는 ai에 크레딧 엄청 써봤는데 얘가 젤 잘만듬</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:04</span>
+            
+        </div>
+        <div class="reply-text">맞아ㅎㅎㅎ 찐 내돈내경험산입니다..!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@cheese._.seoul</span>
+            <span class="reply-date">2026-12-15 03:33</span>
+            
+        </div>
+        <div class="reply-text">크리에이지 나도 써봤는데 좋더라!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:05</span>
+            
+        </div>
+        <div class="reply-text">진짜 좋아여기!!1</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@xayadgtebrg</span>
+            <span class="reply-date">2026-12-15 01:48</span>
+            
+        </div>
+        <div class="reply-text">전화번호인증하려는데 앞뒤번호가똑같아서그런가 안해줌...</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:04</span>
+            
+        </div>
+        <div class="reply-text">잉 그건모르겠다ㅠㅠ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@l111l11l1l11l</span>
+            <span class="reply-date">2026-12-14 20:25</span>
+            <span class="reply-likes">❤️ 7</span>
+        </div>
+        <div class="reply-text">상페가 상장페지인가요??</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@katharinasong</span>
+            <span class="reply-date">2026-12-15 01:11</span>
+            
+        </div>
+        <div class="reply-text">클로드코드보다 좋아??</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:05</span>
+            
+        </div>
+        <div class="reply-text">비교가 안돼징ㅠㅠ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@martin__gwon</span>
+            <span class="reply-date">2026-12-14 18:11</span>
+            
+        </div>
+        <div class="reply-text">스하리!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:04</span>
+            
+        </div>
+        <div class="reply-text">고마웡!!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@lucius_rb</span>
+            <span class="reply-date">2026-12-14 21:44</span>
+            
+        </div>
+        <div class="reply-text">크리에이지 정말 편하긴합니다</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:04</span>
+            
+        </div>
+        <div class="reply-text">진짜 찐이야 여기!!</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@yr_cho_</span>
+            <span class="reply-date">2026-12-14 22:55</span>
+            
+        </div>
+        <div class="reply-text">추천인 아이디점</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@successbooks11</span>
+            <span class="reply-date">2026-12-15 12:04</span>
+            
+        </div>
+        <div class="reply-text">없어...그냥하면돼</div>
+        
+    </div>
+    </div>
+        </div>
+        
+    </div>
+</body>
+</html>
