@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-15",
+    "url": "2026-12-15/",
+    "top_product": "own.page",
+    "count": 5,
+    "upvotes_total": 1396,
+    "comments_total": 60
+  },
+  {
     "date": "2026-12-14",
     "url": "2026-12-14/",
     "top_product": "SoftSync",
