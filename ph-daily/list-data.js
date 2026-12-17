@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-17",
+    "url": "2026-12-17/",
+    "top_product": "G-MOS",
+    "count": 5,
+    "upvotes_total": 1116,
+    "comments_total": 60
+  },
+  {
     "date": "2026-12-16",
     "url": "2026-12-16/",
     "top_product": "Karpo Land",
