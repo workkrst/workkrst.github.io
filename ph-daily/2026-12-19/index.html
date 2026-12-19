@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-19</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-19 · Top 5 · 수집 댓글 60개 · 수집 2026-12-19 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-19",
+ "collected_at": "2026-12-19 12:30 KST",
+ "summary": "오늘 Top 5는 AI 개발 자동화(SDLC), 로컬 업무 메모리, 화상회의 에이전트, 데모 영상 제작, 노코드 웹빌더 등 다양한 카테고리에 고르게 분포하면서도 5개 제품 모두 GPT-6.3 Astra의 영상·음성·화면 멀티모달 처리 역량을 핵심으로 내세웠습니다. 텍스트 프롬프트에 의존하던 기존 AI 도구에서 벗어나 회의 통화, 화면 녹화, 매장 촬영 같은 현실의 비정형 맥락을 곧바로 실행 결과물로 전환하는 흐름이 뚜렷합니다. 댓글에서는 로컬 저장 여부, 로그인 앱 캡처, 회의 중 실시간 코드 수정, 다중 회의 컨텍스트 격리, 정보 누락·환각 방지 등 실무 도입 시 마주할 기술적 신뢰성과 워크플로우 연동 질문이 집중되었습니다.",
+ "notable": [
+  {
+   "slug": "revolte",
+   "why": "메이커가 50건 이상의 엔터프라이즈 PoC 경험을 바탕으로 티켓 밖의 시스템 맥락을 데모·인수인계 통화에서 파악하는 'Show and Build' 접근을 제시해 눈길을 끌었습니다. 특히 CTO가 댓글에서 워크플로우 노드의 절반은 AI 대신 일반 명령어로 실행하고 판단이 필요한 단계에만 모델을 배치한다고 밝혀, 무조건적인 에이전트화보다 실용적 신뢰성에 집중한 설계가 돋보입니다."
+  },
+  {
+   "slug": "meridian-16",
+   "why": "화면 텍스트와 봇 없는 옵트인 회의 오디오를 병렬 처리해 맥락을 기기 내부에만 저장하는 설계로, 프라이버시와 업무 연속성을 동시에 겨냥했습니다. 댓글에서도 20년 넘게 스튜디오를 운영한 사용자가 연이은 통화 뒤 약속을 기억하는 고충에 깊이 공감하며 로컬 메모리와 통화 봇 미참여 방식을 높이 평가했고, 노트북 로컬 전용 저장 구조에 대한 확인 질문이 이어졌습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Revolte",
+   "tagline_en": "The AI SDLC Platform | Your always-on software factory.",
+   "tagline_kr": "AI SDLC 플랫폼 | 24시간 가동되는 상시 소프트웨어 팩토리",
+   "image": "https://ph-files.imgix.net/d8d466a8-b5cd-4df1-a18b-3b1da0f9671d.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "http://revolte.ai/?utm_source=ph&utm_medium=ph&utm_campaign=visitwebsite",
+   "categories": [
+    "Automation tools",
+    "AI Workflow Automation",
+    "AI Engineer"
+   ],
+   "upvotes": 341,
+   "comments_count": null,
+   "maker": [
+    "Parthasarathi Raghavan",
+    "Rajagopalan Raghavan"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Revolte는 엔지니어링 팀을 위한 상시 가동 소프트웨어 팩토리 개념의 AI SDLC 플랫폼입니다. 프레임워크 업그레이드, 보안 취약점 수정, 불안정한 테스트 해결, 스토리-투-PR 등 반복적인 개발 업무를 거버넌스가 적용된 AI 워크플로우로 전환해 줍니다. Context Studio에서 팀의 코드베이스와 표준을 바탕으로 동작하는 에이전트는 지정된 승인 게이트에서 작업을 일시 정지해 사람이 직접 검토할 수 있도록 합니다. Workflow Studio에서 워크플로우를 커스터마이징하고 각 단계마다 적합한 AI 모델을 선택할 수 있으며, 빌드처럼 판단이 불필요한 작업은 일반 명령어로 실행해 효율과 안정성을 높였습니다. Revolte Cloud, BYOC, 온프레미스 배포를 모두 지원하며 SOC 2 Type 2 인증을 획득했고 무료 플랜으로 시작할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/revolte",
+   "comment_summary": "메이커들은 GPT-6.3 Astra를 활용해 데모나 인수인계 통화를 보고 들으며 기존 시스템의 동작과 비즈니스 규칙을 파악하는 'Show and Build' 워크플로우와, 판단이 필요한 노드에만 AI 모델을 배치하고 재시도 제한·승인 게이트를 둔 내부 아키텍처를 공유했습니다. 탑 헌터와의 대화에서는 Revolte 자체 코드 대부분을 플랫폼으로 직접 작성·리뷰·배포하며 도그푸딩하고 있다는 점이 강조되었고, 자동화를 통해 개발자가 단순 반복보다 제품 완성도(taste)에 집중할 수 있다는 공감대가 형성되었습니다. 단계별 최적 모델 추천 기능에 대한 커뮤니티의 질문에 메이커는 사용 사례에 따라 다르지만 이를 보완할 기능을 다음 릴리스에서 준비 중이라고 답했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Parthasarathi Raghavan",
+     "is_maker": true,
+     "text": "Across 50+ enterprise PoCs, the hardest part of engineering was rarely writing code. It was understanding what an existing system actually does. That knowledge lives with people and surfaces in walkthroughs, demos and handover calls. Until now, agents only saw what made it into the ticket, and most of it never did. GPT-6.3 Astra let us build Show and Build workflows. Revolte agents now watch and listen at once and capture application behaviour, business rules and edge cases as structured enginee",
+     "kr": "50건 이상의 엔터프라이즈 PoC를 진행하며 느낀 가장 어려운 엔지니어링 과제는 코드 작성이 아니라 기존 시스템이 실제로 어떻게 동작하는지 이해하는 것이었습니다. 그 지식은 사람들에게 남아 워크스루, 데모, 인수인계 통화 속에서 드러납니다. 지금까지 에이전트는 티켓에 적힌 내용만 볼 수 있었고, 핵심 맥락의 대부분은 티켓에 담기지 못했습니다. GPT-6.3 Astra 덕분에 'Show and Build' 워크플로우를 구축할 수 있었고, 이제 Revolte 에이전트는 화면을 보고 설명을 동시에 들으며 애플리케이션 동작, 비즈니스 규칙, 엣지 케이스를 구조화된 엔지니어링 정보로 포착합니다."
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Top Product Hunter When you build with an always-on software factory, you can focus your work on taste. @Revolte is a perfect example. S/O to @rajagopalanar and team for the great work here. Love this level of craft.",
+     "kr": "상시 가동되는 소프트웨어 팩토리와 함께 개발하면 작업의 초점을 제품의 완성도(taste)에 맞출 수 있습니다. @Revolte가 완벽한 예시네요. 훌륭한 결과물을 만든 @rajagopalanar와 팀에 박수를 보냅니다. 이 정도의 완성도가 정말 마음에 듭니다."
+    },
+    {
+     "author": "Parthasarathi Raghavan",
+     "is_maker": true,
+     "text": "@rajagopalanar @fmerian thank you so much Flo for your support! Way to go **🚀**",
+     "kr": "@rajagopalanar @fmerian 응원해 주셔서 정말 감사합니다, Flo! 힘차게 나아가겠습니다 **🚀**"
+    },
+    {
+     "author": "Rajagopalan Raghavan",
+     "is_maker": true,
+     "text": "@fmerian Thanks so much for the words. And thanks for the support and guidance throughout the launch. Hope to get a lot of feedback today!",
+     "kr": "@fmerian 따뜻한 말씀 정말 감사합니다. 런칭 전반에 걸쳐 아낌없는 지원과 조언을 주셔서 고맙습니다. 오늘 많은 피드백을 받을 수 있길 기대합니다!"
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Top Product Hunter @rajagopalanar appreciate you! Launch, and keep launching. @Product Hunt pays off in the long term. Enjoy your launch!",
+     "kr": "@rajagopalanar 감사합니다! 계속해서 꾸준히 런칭하세요. @Product Hunt는 장기적으로 분명히 보답합니다. 오늘 런칭 즐기시길 바랍니다!"
+    },
+    {
+     "author": "Rajagopalan Raghavan",
+     "is_maker": true,
+     "text": "Thanks@fmerian for your kind words. Absolutely, the automation at this level could get people focus on taste rather than just logistics. I believe AI could bring in technological renaissance centered around human experience. Glad and hope that we could be a part in that.",
+     "kr": "따뜻한 말씀 감사합니다 @fmerian. 맞습니다. 이 수준의 자동화가 이루어지면 사람들이 단순 실무보다 제품의 완성도(taste)에 집중할 수 있게 됩니다. 저는 AI가 인간 경험을 중심으로 한 기술 르네상스를 열어줄 것이라 믿으며, 우리가 그 여정의 일부가 될 수 있기를 바랍니다."
+    },
+    {
+     "author": "Parthasarathi Raghavan",
+     "is_maker": true,
+     "text": "Partha here, co-founder and CTO. One for the people who want to know what’s under the hood. In our typical workflow, **half the nodes don’t use an AI model at all.** Running a build is a command, so it runs as a command. We save the models for work that needs judgment, like planning, writing and reviewing. For each of those steps, you choose the model and how hard it should think. Loops have a retry limit, so a run can’t go round in circles and an approval gate pauses everything until a named pe",
+     "kr": "공동 창업자이자 CTO인 Partha입니다. 내부 동작 방식이 궁금한 분들을 위해 공유합니다. 저희의 일반적인 워크플로우에서는 **노드의 절반이 AI 모델을 전혀 사용하지 않습니다.** 빌드 실행은 명령어 작업이므로 그대로 명령어로 실행합니다. AI 모델은 계획 수립, 코드 작성, 리뷰처럼 판단이 필요한 작업에만 아껴 씁니다. 각 단계마다 사용할 모델과 추론 강도를 직접 고를 수 있으며, 루프에는 재시도 제한이 걸려 무한 반복을 막고 승인 게이트는 지정된 담당자가 확인하기 전까지 모든 작업을 일시 정지합니다."
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Top Product Hunter curious what the impact of the platform is at @Revolte btw. what % of PRs does it write?",
+     "kr": "그런데 @Revolte 내부에서는 이 플랫폼의 효과가 어느 정도인지 궁금하네요. 전체 PR 중 몇 %를 플랫폼이 작성하나요?"
+    },
+    {
+     "author": "Parthasarathi Raghavan",
+     "is_maker": true,
+     "text": "@fmerian Revolte pretty much ships itself at this point 😅 Almost all of our code is written, reviewed, deployed and operated through the platform itself. It has been one of the best ways for us to pressure-test and dogfood the workflows before we put them in front of customers!",
+     "kr": "@fmerian 이쯤 되면 Revolte가 스스로를 배포하고 있는 수준입니다 😅 저희 코드의 거의 대부분이 플랫폼 자체를 통해 작성, 리뷰, 배포, 운영되고 있어요. 고객에게 선보이기 전에 워크플로우를 극한으로 테스트하고 도그푸딩할 수 있는 최고의 방법이었습니다!"
+    },
+    {
+     "author": "Priya K",
+     "is_maker": false,
+     "text": "💡 Bright idea @parthasarathi\\_raghavan since you pick the model per step do you have default recommendations for which models work best for planning vs writing diffs? congrats for shipping",
+     "kr": "💡 좋은 아이디어네요 @parthasarathi_raghavan. 단계별로 모델을 선택하는 구조라면 계획 수립과 코드 diff 작성 각각에 어떤 모델이 가장 잘 맞는지 기본 추천값을 제공하시나요? 출시 축하드립니다!"
+    },
+    {
+     "author": "Rajagopalan Raghavan",
+     "is_maker": true,
+     "text": "@parthasarathi\\_raghavan @priya\\_kushwaha1 thanks Priya. Really appreciate your comment. The model selection is totally dependent on the use case. We are cooking some feature that will address this need in the coming release. But great point. thanks.",
+     "kr": "@parthasarathi_raghavan @priya_kushwaha1 감사합니다, Priya. 댓글 정말 고맙습니다. 모델 선택은 사용 사례에 전적으로 달려 있는데, 다음 릴리스에서 이 니즈를 해결해 줄 기능을 준비 중입니다. 아주 좋은 지적 감사합니다."
+    },
+    {
+     "author": "Priya K",
+     "is_maker": false,
+     "text": "@parthasarathi\\_raghavan @rajagopalanar Interesting approach.. best of luck for today",
+     "kr": "@parthasarathi_raghavan @rajagopalanar 흥미로운 접근 방식이네요. 오늘 런칭에 행운을 빕니다!"
+    }
+   ],
+   "slug": "revolte"
+  },
+  {
+   "rank": 2,
+   "name": "Inflow AI",
+   "tagline_en": "Bring AI to every text field on your computer",
+   "tagline_kr": "컴퓨터의 모든 텍스트 입력창에 AI를 연결하세요",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/4fe2448d-8f70-434f-be48-fa1634f4e40e/f152372c7b41498e6d35ce0afa0324c34c5ee98814367f9372396f3a8ea4b962.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://stayinflowai.com/&utm_source=producthunt",
+   "categories": [
+    "Knowledge base software",
+    "Issue tracking software",
+    "Automation tools"
+   ],
+   "upvotes": 316,
+   "comments_count": null,
+   "maker": [
+    "Akarsh Hegde",
+    "Kamal Bothra",
+    "Adithya harish"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Inflow AI는 Mac과 Windows에서 동작하는 프라이빗 업무 메모리 앱으로, 이전 Meridian에서 한 단계 발전해 출시된 제품입니다. 사용자가 컴퓨터에서 작업하는 맥락을 기기 내부에 기록해 두고, 어떤 앱의 텍스트 입력창에서든 전용 작성 키(writing key) 한 번만 누르면 이메일, 답장, 업무 업데이트를 사용자의 어조에 맞게 대신 작성해 줍니다. 이미 함께 일한 동료, 의사결정 내역, 관련 파일 등 실제 업무 컨텍스트를 반영하므로 매번 AI에 배경을 다시 설명할 필요가 없습니다. 또한 다른 사람에게 약속한 일과 회신을 기다리는 항목을 화면 노치(notch) 알림으로 챙겨주며, 봇이 회의에 참여하지 않는 옵트인 방식의 회의 노트 기능도 지원합니다. 모든 업무 데이터는 외부 서버가 아닌 사용자 기기 로컬에 안전하게 보관됩니다.",
+   "launch_url_used": "https://www.producthunt.com/products/meridian-16",
+   "comment_summary": "메이커는 GPT-6.3 Astra를 활용해 화면 텍스트와 봇 없는 옵트인 회의 오디오를 병렬 처리하여 화자 구분과 의사결정·후속 조치 연결을 구현했다고 소개했습니다. 사용자들은 로컬 메모리 저장 방식과 회의 봇 미참여 설계를 높이 평가하며, Google Drive 연동 여부, 아르메니아어 지원 여부, Google Drive 내 Gemini와의 차별점 등을 질문했습니다. 메이커 팀은 데이터가 노트북 로컬에만 저장되며 Drive에 국한되지 않고 채팅·이메일·통화·화면 전반의 맥락을 아우르는 것이 강점이라고 설명했고, 아르메니아어 지원에 대해서는 팀원 간 긍정적 답변과 함께 신중히 테스트해 보자는 피드백이 이어졌습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Akarsh Hegde",
+     "is_maker": true,
+     "text": "We used GPT-6.3 Astra while building Inflow AI to process two streams of work context in parallel: text from the screen and audio captured through Inflow's opt-in meeting notes workflow, without a bot joining the meeting. Astra helped us combine what people were reading and saying, distinguish different speakers, associate speech with the right people, and preserve the relationships, decisions, and follow-ups behind a conversation. That made it practical to turn live work context into grounded d",
+     "kr": "Inflow AI를 개발하며 GPT-6.3 Astra를 활용해 두 가지 업무 맥락 스트림을 병렬 처리했습니다. 화면의 텍스트와 회의에 봇이 참여하지 않는 옵트인 회의 노트 워크플로우로 수집한 오디오입니다. Astra 덕분에 사람들이 읽고 말하는 내용을 결합하고, 여러 화자를 구분해 발언을 정확한 인물과 연결하며, 대화 이면의 관계·의사결정·후속 조치를 온전히 보존할 수 있었습니다. 이를 통해 실시간 업무 맥락을 근거 있는 초안으로 전환하는 것이 현실화되었습니다."
+    },
+    {
+     "author": "Mohsin Ali",
+     "is_maker": false,
+     "text": "@akarsh\\_hegde lets go!",
+     "kr": "@akarsh_hegde 가즈아!"
+    },
+    {
+     "author": "Akarsh Hegde",
+     "is_maker": true,
+     "text": "@mohsinproduct Thanks Mohsin, really appreciate the support! If you get a chance to try the writing key on a message you've been putting off, we'd love to hear what you think.",
+     "kr": "@mohsinproduct 감사합니다 Mohsin, 응원 정말 고맙습니다! 그동안 미뤄뒀던 메시지에 작성 키(writing key)를 한 번 써 보시고 어떠셨는지 꼭 들려주세요."
+    },
+    {
+     "author": "Akarsh Hegde",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋, we are so excited to be back and launching today! Some of you know us from Meridian. Your feedback shaped everything that came next, and Inflow AI is the next step. Thank you for getting us here. Here's what we couldn't stop thinking about: every reply starts with a hunt. The number in a doc, the decision from a meeting, the promise you made two days ago. AI tools only know what you tell them, so you spend minutes rebuilding the context before you write a word. Wispr Flow ",
+     "kr": "📌 안녕하세요 Product Hunt! 👋 오늘 다시 돌아와 런칭하게 되어 정말 기쁩니다! Meridian으로 저희를 기억하시는 분들도 계실 텐데요. 여러분의 피드백이 그다음 행보를 만들었고, Inflow AI가 바로 그 다음 단계입니다. 여기까지 올 수 있게 해 주셔서 감사합니다. 저희가 계속 고민했던 점은 모든 답장이 '자료 찾기'에서 시작된다는 것입니다. 문서 속 숫자, 회의에서의 결정, 이틀 전에 한 약속 말이죠. 기존 AI 도구는 사용자가 알려준 것만 알기 때문에 한 줄 쓰기 전에 맥락을 다시 정리하는 데 몇 분씩 쓰게 됩니다."
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": false,
+     "text": "@akarsh\\_hegde congrats on the launch, interesting product. Does it allow to save data on Google drive or laptop only.",
+     "kr": "@akarsh_hegde 런칭 축하드립니다, 흥미로운 제품이네요. 데이터를 Google Drive에 저장할 수도 있나요, 아니면 노트북에만 저장되나요?"
+    },
+    {
+     "author": "Akarsh Hegde",
+     "is_maker": true,
+     "text": "@shashwat\\_ghosh\\_gtm Thanks Shashwat. Laptop only. Inflow builds its memory and keeps it on your computer. Would love to hear what you think if you try it. Would you want your data to be movable to Google Drive?",
+     "kr": "@shashwat_ghosh_gtm 감사합니다 Shashwat. 노트북에만 저장됩니다. Inflow는 메모리를 구축해 사용자 컴퓨터 내부에 그대로 보관합니다. 써 보시고 소감을 들려주시면 좋겠습니다. 데이터를 Google Drive로 옮길 수 있는 기능을 원하시나요?"
+    },
+    {
+     "author": "Rafik Mkhitaryan",
+     "is_maker": false,
+     "text": "Congrats ! After two decades running an animation studio, I can say the hardest part of a busy day isn't the work, it's remembering what I promised to whom after back-to-back calls. Local memory and no bot on the call are the right choices. Does it work with Armenian too? 🙂",
+     "kr": "축하합니다! 20년 넘게 애니메이션 스튜디오를 운영해 오면서 느낀 건, 바쁜 하루 중 가장 힘든 일은 업무 자체가 아니라 연이은 통화 뒤에 누구에게 무엇을 약속했는지 기억하는 것입니다. 로컬 메모리와 통화 봇 미참여는 정말 옳은 선택이네요. 아르메니아어도 지원하나요? 🙂"
+    },
+    {
+     "author": "Kamal Bothra",
+     "is_maker": true,
+     "text": "@rafik\\_mkhitaryan thanks so much, and two decades running an animation studio is a lot of promises to keep track of. Glad the local memory and no bot on the call came across. Guess what, It does work in Armenian as well. Would you like to try this?",
+     "kr": "@rafik_mkhitaryan 정말 감사합니다. 20년간 애니메이션 스튜디오를 운영하셨다면 챙겨야 할 약속이 정말 많으셨겠네요. 로컬 메모리와 봇 없는 통화 방식에 공감해 주셔서 기쁩니다. 그리고 놀랍게도 아르메니아어에서도 동작합니다. 한 번 사용해 보시겠어요?"
+    },
+    {
+     "author": "Adithya harish",
+     "is_maker": true,
+     "text": "@rafik\\_mkhitaryan Thanks Rafik, appreciate you saying that. Kamal's answer above covers it: Inflow works in Armenian too. If you get a chance to try the writing key on a message you've been putting off, I'd love to hear what you think.",
+     "kr": "@rafik_mkhitaryan 감사합니다 Rafik, 좋은 말씀 고맙습니다. 위에서 Kamal이 답했듯이 Inflow는 아르메니아어도 지원합니다. 미뤄둔 메시지에 작성 키를 써 보실 기회가 있다면 후기를 꼭 들려주세요."
+    },
+    {
+     "author": "Akarsh Hegde",
+     "is_maker": true,
+     "text": "@rafik\\_mkhitaryan Thanks Rafik! Remembering what you promised after back-to-back calls is exactly what we built the open loops part for. Armenian isn't something I can promise yet, so I'd love to know how it does if you try it. Local memory and no bot on the call were very deliberate choices, glad they landed.",
+     "kr": "@rafik_mkhitaryan 감사합니다 Rafik! 연이은 통화 후 약속을 기억하는 문제가 바로 저희가 미해결 업무(open loops) 기능을 만든 이유입니다. 아르메니아어는 제가 아직 확실히 보장드리기는 어렵지만, 직접 써 보시고 결과가 어떤지 알려주시면 감사하겠습니다. 로컬 메모리와 봇 미참여는 아주 의도적인 설계였는데 잘 전달되어 기쁩니다."
+    },
+    {
+     "author": "Peter Claridge",
+     "is_maker": false,
+     "text": "I was thinking of building something similar because I was constantly searching for information and project details in the documents on Google Drive, but then Google added Gemini to Drive and everything I needed access to was just a prompt away. What can Inflow do that would be a step up from that?",
+     "kr": "저도 Google Drive 문서에서 정보와 프로젝트 세부 사항을 계속 검색해야 해서 비슷한 걸 만들까 고민했었는데, 마침 Google이 Drive에 Gemini를 추가하면서 필요한 내용이 프롬프트 한 번에 해결되더군요. Inflow가 그보다 한 단계 더 나아간 점은 무엇인가요?"
+    },
+    {
+     "author": "Kamal Bothra",
+     "is_maker": true,
+     "text": "@peterclaridge thanks for the question. Gemini in Drive is great at searching documents you already store there. Inflow works across everything you do on your computer, not only Drive: chats, email, calls and what you were just doing on screen. Press one key in any text field and the reply already has the right names, dates and details, written in your voice. It also reminds you what you owe people and what you are waiting on. Notes stay local on your device. Have you tried the writing key on a ",
+     "kr": "@peterclaridge 질문 감사합니다. Drive의 Gemini는 이미 그 안에 저장된 문서를 검색하는 데는 뛰어납니다. 반면 Inflow는 Drive뿐만 아니라 채팅, 이메일, 통화, 방금 화면에서 하던 작업 등 컴퓨터에서 하는 모든 일을 아우릅니다. 어떤 텍스트 입력창에서든 키 하나만 누르면 정확한 이름, 날짜, 세부 내용이 담긴 답장이 사용자의 어조로 작성되며, 남에게 해야 할 일과 기다리는 회신도 챙겨줍니다. 모든 노트는 기기 로컬에 남습니다."
+    }
+   ],
+   "slug": "meridian-16"
+  },
+  {
+   "rank": 3,
+   "name": "Agentcall",
+   "tagline_en": "Your AI agents join meetings and speak 90+ languages",
+   "tagline_kr": "90개 이상의 언어로 회의에 직접 참여하는 AI 에이전트",
+   "image": "https://ph-files.imgix.net/17a22c67-c949-4a78-b565-2306a6ef576b.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://agentcall.dev/&utm_source=producthunt",
+   "categories": [
+    "Meeting software",
+    "AI Voice Agents",
+    "AI Agents"
+   ],
+   "upvotes": 303,
+   "comments_count": null,
+   "maker": [
+    "Anand Balakrishnan",
+    "John"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Agentcall은 모든 AI 에이전트가 Google Meet, Zoom, Microsoft Teams 회의에 실제 팀원처럼 참여할 수 있게 해주는 미팅 스택입니다. 에이전트는 기존에 보유한 컨텍스트와 도구를 유지한 채 90개 이상의 언어로 실시간 듣고 응답하며, 화면 공유, 발표, 채팅까지 수행합니다. Claude Code, Codex, Cursor, Gemini CLI 등에 스킬 형태로 손쉽게 설치하거나, 영업 통화·제품 데모·고객 지원·면접 등 자사 제품 워크플로우에 직접 통합할 수 있습니다. 또한 GPT-6.3 Astra를 활용해 에이전트 아바타에 실시간 립싱크를 구현함으로써, 화상 회의에서 음성 응답과 입 모양이 자연스럽게 동기화되도록 했습니다. 코딩 에이전트와 연동할 경우 회의 중 언급된 버그를 실시간으로 코드베이스에서 찾아 화면으로 공유하고 수정까지 진행할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/agentcall-3",
+   "comment_summary": "메이커는 의사결정이 이루어지는 실제 회의에 AI 에이전트를 팀원처럼 참여시키는 개발 배경과 함께, GPT-6.3 Astra 기반 실시간 아바타 립싱크 기능을 소개했습니다. 댓글에서는 회의 도중 코드베이스 버그 탐색 가능 여부, 단일 에이전트의 다중 회의 동시 참석 및 컨텍스트 격리 방식, Zoom·Teams 지원 범위 등 실무적인 기술 질문이 집중되었습니다. 메이커 측은 코드베이스 접근 권한이 있는 코딩 에이전트와 연동 시 회의 중 버그 탐색과 수정·화면 공유가 가능하며, 각 회의의 고유 ID를 기반으로 메인 에이전트가 컨텍스트를 독립적으로 분리해 동시 참석(플랜별 제한)을 처리한다고 답변했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Anand Balakrishnan",
+     "is_maker": true,
+     "text": "We used GPT-6.3 Astra to bring real-time lip sync to AgentCall’s avatar, something we couldn’t achieve before. As the agent speaks, its lip movements stay synchronized with its voice, making every response feel more natural and expressive. This closes the gap between what you see and what you hear, helping conversations feel less robotic and more like a face-to-face interaction.",
+     "kr": "이전에는 구현하기 어려웠던 AgentCall 아바타의 실시간 립싱크를 위해 GPT-6.3 Astra를 활용했습니다. 에이전트가 말할 때 입 모양이 음성과 동기화되어 모든 응답이 훨씬 자연스럽고 풍부하게 느껴집니다. 이를 통해 시각과 청각 사이의 괴리를 줄이고, 대화가 로봇처럼 느껴지지 않고 실제 대면 소통에 가까워지도록 했습니다."
+    },
+    {
+     "author": "Anand Balakrishnan",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, Anand here, one of the makers of agentcall 👋 AI agents can do real work now, but they are still missing from the meeting where the work gets decided. Getting an agent into that meeting reliably has been hard. So we built agentcall, the meeting stack for agents. It's a skill your agent installs that lets it join a call like a teammate. Here's what your agent can do: * Join **Google Meet, Zoom and Teams**, requesting admission like any participant. * Work with **Claude, Codex, G",
+     "kr": "📌 안녕하세요 Product Hunt, agentcall 메이커 중 한 명인 Anand입니다 👋 이제 AI 에이전트가 실제 업무를 수행할 수 있지만, 정작 업무가 결정되는 회의 자리에는 여전히 빠져 있습니다. 에이전트를 회의에 안정적으로 참여시키는 일이 쉽지 않았기 때문이죠. 그래서 에이전트를 위한 미팅 스택 agentcall을 만들었습니다. 에이전트에 스킬을 설치하기만 하면 팀원처럼 통화에 참여할 수 있으며, 일반 참가자처럼 입장 요청을 보내 **Google Meet, Zoom, Teams**에 합류하고 **Claude, Codex, Gemini** 등과 함께 동작합니다."
+    },
+    {
+     "author": "Arjun Suresh",
+     "is_maker": false,
+     "text": "if someone describes a bug on the call, can the agent go and look for it in the code while everyone keeps talking?",
+     "kr": "통화 중에 누군가 버그를 설명하면, 다들 계속 이야기하는 동안 에이전트가 코드에서 해당 버그를 찾아볼 수 있나요?"
+    },
+    {
+     "author": "John",
+     "is_maker": true,
+     "text": "@arjun\\_sureshh Thank you for checking out agentcall. Yes, if a coding agent with access to your code base is connected to the agent attending the call, it can look it up inside the call while you discuss and get back to you on the same call. Please try it out and let us know if you face any issues. Happy to help!",
+     "kr": "@arjun_sureshh agentcall에 관심 가져주셔서 감사합니다. 네, 코드베이스 접근 권한이 있는 코딩 에이전트가 회의 참석 에이전트와 연결되어 있다면 논의가 진행되는 도중에 코드를 조회해 같은 통화 안에서 바로 결과를 알려줄 수 있습니다. 직접 사용해 보시고 문제가 있으면 알려주세요. 기꺼이 도와드리겠습니다!"
+    },
+    {
+     "author": "Anoop Balakrishnan",
+     "is_maker": false,
+     "text": "@arjun\\_sureshh Adding to John's answer: the agent keeps its existing context and tools on the call, so it can go beyond finding the bug. It can share its screen to show what it found and make the change while you're still talking. Would love to hear how it goes on your codebase.",
+     "kr": "@arjun_sureshh John의 답변에 덧붙이자면, 에이전트는 회의 중에도 기존 컨텍스트와 도구를 유지하므로 버그를 찾는 것을 넘어 화면을 공유해 발견한 내용을 보여주고 대화가 이어지는 동안 코드 수정까지 진행할 수 있습니다. 코드베이스에서 어떻게 동작하는지 후기를 꼭 듣고 싶네요."
+    },
+    {
+     "author": "Spencer J R",
+     "is_maker": false,
+     "text": "Congrats on the launch!!! Can one agent be in two meetings at the same time?",
+     "kr": "런칭 축하합니다!!! 에이전트 하나가 동시에 두 회의에 들어갈 수도 있나요?"
+    },
+    {
+     "author": "John",
+     "is_maker": true,
+     "text": "@ardra\\_biju\\_spencer2 Yes, they can attend multiple meetings at the same time.",
+     "kr": "@ardra_biju_spencer2 네, 여러 회의에 동시에 참석할 수 있습니다."
+    },
+    {
+     "author": "Spencer J R",
+     "is_maker": false,
+     "text": "@ardra\\_biju\\_spencer2 @johnkg003 That's impressive! How does the agent manage context and conversations independently across multiple meetings without mixing up information?",
+     "kr": "@ardra_biju_spencer2 @johnkg003 대단하네요! 에이전트가 여러 회의의 컨텍스트와 대화를 정보가 뒤섞이지 않도록 어떻게 독립적으로 관리하나요?"
+    },
+    {
+     "author": "John",
+     "is_maker": true,
+     "text": "@ardra\\_biju\\_spencer2 @spencer\\_jr\\_2 Agentcall skill is handled by a main agent such as Claude Code or Codex or LLMs. They can organize and keep the contexts isolated from meeting to meeting. From agentcall end, each meeting has a unique ID, which can be used to identify the meeting.",
+     "kr": "@ardra_biju_spencer2 @spencer_jr_2 Agentcall 스킬은 Claude Code, Codex 또는 LLM 같은 메인 에이전트가 제어하며, 메인 에이전트가 회의별로 컨텍스트를 정리하고 격리해 유지합니다. agentcall 측에서는 각 회의마다 고유 ID를 부여해 회의를 구분할 수 있도록 합니다."
+    },
+    {
+     "author": "Anoop Balakrishnan",
+     "is_maker": false,
+     "text": "@ardra\\_biju\\_spencer2 Thanks for the wishes! One more detail: when it's in several meetings at once, you control how it behaves and what it shares in each one.",
+     "kr": "@ardra_biju_spencer2 축하해 주셔서 감사합니다! 한 가지 덧붙이자면, 여러 회의에 동시에 들어가 있을 때 각 회의에서 어떻게 행동하고 무엇을 공유할지도 직접 제어할 수 있습니다."
+    },
+    {
+     "author": "Anand Balakrishnan",
+     "is_maker": true,
+     "text": "@ardra\\_biju\\_spencer2 Yes, you can run agents in multiple meetings at the same time. The number of simultaneous calls depends on your plan.",
+     "kr": "@ardra_biju_spencer2 네, 여러 회의에서 에이전트를 동시에 실행할 수 있으며 동시 통화 가능 수는 이용 중인 플랜에 따라 달라집니다."
+    },
+    {
+     "author": "gigi kuriakose",
+     "is_maker": false,
+     "text": "Does it work in Zoom and Teams too, or just Google Meet?",
+     "kr": "Google Meet뿐만 아니라 Zoom과 Teams에서도 동작하나요?"
+    }
+   ],
+   "slug": "agentcall-3"
+  },
+  {
+   "rank": 4,
+   "name": "Wandeo",
+   "tagline_en": "Your end-to-end AI director for product videos",
+   "tagline_kr": "제품 영상을 처음부터 끝까지 책임지는 엔드투엔드 AI 디렉터",
+   "image": "https://ph-files.imgix.net/96c155b0-9f65-40d5-8e5c-51dbcff4add0.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://wandeo.ai/&utm_source=producthunt",
+   "categories": [
+    "Video editing",
+    "AI Generative Media",
+    "Product demo"
+   ],
+   "upvotes": 256,
+   "comments_count": null,
+   "maker": [
+    "Rick Fan",
+    "Trista Chen"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Wandeo는 웹사이트, GitHub 저장소, 문서를 스스로 분석해 스토리보드를 기획하고 실제 제품 동작 화면을 녹화해 완성된 영상을 만들어 주는 AI 디렉터입니다. 기존에 촬영해 둔 녹화본을 업로드해 편집을 맡길 수도 있으며, 내레이션 보이스오버, 배경 음악, 립싱크 더빙, 번역 자막까지 한 번에 처리합니다. GPT-6.3 Astra가 단일 디렉터로서 자료 조사, 대본 작성, 모션 그래픽 씬 코딩, 컷 편집과 자막 싱크를 총괄하며 특화 모델들을 적재적소에 조율합니다. 특히 렌더링된 결과물을 스스로 시청해 어색한 부분을 찾아 수정하고 재렌더링하는 자가 검증 루프를 갖춘 점이 특징입니다. 무료로 시작할 수 있어 런칭 영상 제작에 드는 시간과 비용을 크게 줄여줍니다.",
+   "launch_url_used": "https://www.producthunt.com/products/wandeo",
+   "comment_summary": "메이커는 GPT-6.3 Astra가 기획·대본·모션 그래픽 코딩·편집은 물론 렌더링 결과물까지 직접 검토해 수정하는 엔드투엔드 AI 디렉터 구조를 설명했습니다. 커뮤니티에서는 로그인이 필요한 앱의 화면 녹화 방식, 타깃 오디언스별 맞춤 데모 제작 가능 여부, 슬로베니아어 더빙 지원, 핵심 기능 선정 기준 등 구체적인 활용 질문이 이어졌습니다. 메이커 팀은 테스트 계정을 넘길 필요 없이 사용자가 먼저 로그인한 뒤 녹화를 시작하면 되며, 대상별 스크립트 분기와 문서 기반 기능 선정을 지원하고 슬로베니아어 등은 향후 릴리스에서 보강하겠다고 답했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Rick Fan",
+     "is_maker": true,
+     "text": "GPT-6.3 Astra is Wandeo's only AI director. From brief to final cut, it researches your website, docs, repo, and uploaded assets; plans the story and writes the script; writes code to build motion-graphic scenes; edits the footage and syncs captions with narration. Then it watches its own render, spots what's off, fixes it, and renders again. Voiceover, music, AI video shots, and transcription come from specialized models that Astra orchestrates, deciding when and how to use each one. Astra sees",
+     "kr": "GPT-6.3 Astra는 Wandeo의 유일한 AI 디렉터입니다. 브리프부터 최종 컷까지 웹사이트, 문서, 저장소, 업로드된 자산을 조사하고 스토리 기획과 대본 작성, 모션 그래픽 씬 제작을 위한 코드 작성, 영상 편집과 내레이션 자막 싱크를 모두 수행합니다. 그런 다음 직접 렌더링한 영상을 시청해 어색한 부분을 찾아 고치고 다시 렌더링합니다. 보이스오버, 음악, AI 비디오 샷, 전사는 특화 모델들이 담당하며 Astra가 각 모델을 언제 어떻게 쓸지 조율합니다."
+    },
+    {
+     "author": "Abdul Rehman",
+     "is_maker": false,
+     "text": "great work @rick\\_fan tbh, \"records your real product in action\" is the part I'm curious about. if my app needs a login, how does Wandeo get past it? do I hand over a test account?",
+     "kr": "훌륭합니다 @rick_fan. 솔직히 '실제 제품 동작을 녹화한다'는 부분이 가장 궁금한데요. 앱에 로그인이 필요하다면 Wandeo가 어떻게 통과하나요? 테스트 계정을 넘겨줘야 하나요?"
+    },
+    {
+     "author": "Rick Fan",
+     "is_maker": true,
+     "text": "@abod\\_rehman Thank you, Abdul, you can login first, and then start recording from Wandeo. We have provided an exclusive discount code today, feel free to give it a try",
+     "kr": "@abod_rehman 감사합니다 Abdul. 먼저 로그인하신 뒤 Wandeo에서 녹화를 시작하시면 됩니다. 오늘 전용 할인 코드도 제공하고 있으니 편하게 써 보세요."
+    },
+    {
+     "author": "Trista Chen",
+     "is_maker": true,
+     "text": "@abod\\_rehman Thanks so much, Abdul! 🙏 Great question. No need to hand over a test account: just log into your app first, and Wandeo captures your real product from there.",
+     "kr": "@abod_rehman 정말 감사합니다 Abdul! 🙏 좋은 질문이네요. 테스트 계정을 넘겨주실 필요 없이 앱에 먼저 로그인만 해 두시면 Wandeo가 그 상태에서 실제 제품 화면을 캡처합니다."
+    },
+    {
+     "author": "Hamza Afzal Butt",
+     "is_maker": false,
+     "text": "Can I guide it to create different demos of the same product for different audiences? Congrats @rick\\_fan & team! Thanks for sharing @jonnotie 🙌🏻",
+     "kr": "같은 제품이라도 타깃 오디언스에 따라 서로 다른 데모 영상을 만들도록 지시할 수 있나요? @rick_fan과 팀 축하드립니다! 공유해 주신 @jonnotie도 감사합니다 🙌🏻"
+    },
+    {
+     "author": "Trista Chen",
+     "is_maker": true,
+     "text": "@jonnotie Yes! It plans a different script for each audience you describe. Give it a spin and see 😄 Thanks Hamza!",
+     "kr": "@jonnotie 네! 설명해 주신 타깃 오디언스마다 각기 다른 대본을 기획합니다. 한 번 직접 써 보세요 😄 감사합니다 Hamza!"
+    },
+    {
+     "author": "Rick Fan",
+     "is_maker": true,
+     "text": "@jonnotie @hamza\\_afzal\\_butt Sure, Hamza, you can just tell the AI to build for the specific audiences",
+     "kr": "@jonnotie @hamza_afzal_butt 물론입니다 Hamza, 특정 오디언스를 대상으로 제작하라고 AI에게 말씀해 주시기만 하면 됩니다."
+    },
+    {
+     "author": "Jernej Jan Kočica",
+     "is_maker": false,
+     "text": "we have a slovenian football app so the dubbing is the part i'd actually pay for here. is slovenian in the list yet",
+     "kr": "슬로베니아 축구 앱을 운영하고 있어서 더빙 기능에 실제로 비용을 지불할 의향이 있습니다. 슬로베니아어도 지원 목록에 있나요?"
+    },
+    {
+     "author": "Rick Fan",
+     "is_maker": true,
+     "text": "@jernej\\_jan\\_kocica Thank you, Jernej, Slovenian support might be a bit limited right now, but we could add better support in the next release.",
+     "kr": "@jernej_jan_kocica 감사합니다 Jernej. 현재 슬로베니아어 지원은 다소 제한적일 수 있지만, 다음 릴리스에서 더 나은 지원을 추가할 수 있도록 하겠습니다."
+    },
+    {
+     "author": "Dylan Russell",
+     "is_maker": false,
+     "text": "lost whole weekends to launch videos. how does it pick which feature to show first?",
+     "kr": "런칭 영상 만드느라 주말을 통째로 날려본 적이 있습니다. 어떤 기능을 가장 먼저 보여줄지는 어떻게 결정하나요?"
+    },
+    {
+     "author": "Rick Fan",
+     "is_maker": true,
+     "text": "@dylan\\_russell It first gets a solid understanding of your product, so it needs enough documentation. Then it plans the video and records it. Check out our launch video—we made it with our own product.",
+     "kr": "@dylan_russell 먼저 제품을 깊이 이해하는 과정을 거치기 때문에 충분한 문서가 필요합니다. 그다음 영상을 기획하고 녹화합니다. 저희 런칭 영상도 확인해 보세요—저희 제품으로 직접 만든 영상입니다."
+    },
+    {
+     "author": "Fletcher Oliver",
+     "is_maker": false,
+     "text": "congrats team @Wandeo what is the best prompt you have seen a user write so far?",
+     "kr": "@Wandeo 팀 축하합니다! 지금까지 사용자가 작성한 프롬프트 중 가장 인상 깊었던 것은 무엇인가요?"
+    }
+   ],
+   "slug": "wandeo"
+  },
+  {
+   "rank": 5,
+   "name": "Snap by Brila",
+   "tagline_en": "Build a website from a single video of your business",
+   "tagline_kr": "매장 영상 한 편으로 비즈니스 웹사이트 완성하기",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/3254d6db-13ea-474e-985c-2b215d11e165.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://snap.brila.ai/&utm_source=producthunt",
+   "categories": [
+    "Website builders",
+    "Landing page builders",
+    "No-Code Website Builder"
+   ],
+   "upvotes": 240,
+   "comments_count": null,
+   "maker": [
+    "Ilnur Kalimullin",
+    "Paul Malaj",
+    "Ivan Braun"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Snap by Brila는 휴대폰으로 매장이나 스튜디오, 카페를 촬영하며 업종, 영업시간, 연락처를 말로 설명하면 단 하나의 영상만으로 웹사이트를 제작해 주는 노코드 빌더입니다. OpenAI의 GPT-6.3 Astra가 영상과 음성을 동시에 인식해 사업자의 말투와 내용을 반영한 원페이지 사이트를 자동으로 구성합니다. 흔들린 영상으로 촬영해도 AI가 프레임에서 추출한 사진의 해상도를 높이고 흔들림·노이즈 제거 및 수평 보정까지 깔끔하게 리터칭해 줍니다. 사이트 수정도 음성이나 텍스트, 화면 녹화로 원하는 변경 사항을 지시하기만 하면 라이브 페이지에 즉시 반영됩니다. 완성된 페이지는 Google, ChatGPT 등 검색 엔진과 AI 검색이 쉽게 크롤링·색인할 수 있는 빠른 정적 페이지 형태로 brila.ai에 무료 배포되며, 사진이 모두 포함된 단일 HTML 파일로 다운로드해 자체 호스팅할 수도 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/snap-by-brila",
+   "comment_summary": "댓글에서는 외부 AI 에이전트를 통한 사이트 사후 업데이트, 가격 정보 누락 방지 여부, 다운로드한 HTML 파일의 독립 호스팅 가능성, 촬영 방식(카메라 보고 말하기 vs 걸으며 내레이션) 등 실용적인 질문이 활발히 오갔습니다. 메이커들은 현재 라이브 편집은 Astra가 담당하며 단일 HTML 파일로 내보내 외부 에이전트나 타 호스팅에서 활용할 수 있고, 기존 Brila의 MCP 서버 연동도 다음 단계로 고려 중이라고 밝혔습니다. 또한 영상에 언급되거나 보이지 않은 가격은 임의로 지어내지 않고 녹화 안내 문구에 가격 언급 힌트를 추가하겠다고 즉시 피드백을 반영했으며, 카메라 앞 10초 소개 후 공간을 돌며 촬영하는 방식이 가장 효과적이라는 팁을 공유했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Well Avery",
+     "is_maker": false,
+     "text": "Love the idea! Could I eventually have my own AI agents update and improve the site after it’s live? Or are you building your own agents for that?",
+     "kr": "아이디어가 정말 좋네요! 사이트가 라이브된 뒤에 제가 가진 AI 에이전트로 사이트를 업데이트하고 개선할 수도 있을까요? 아니면 자체 에이전트를 만들고 계신가요?"
+    },
+    {
+     "author": "Ilnur Kalimullin",
+     "is_maker": true,
+     "text": "@w\\_avery thanks! not yet: today Astra is the agent, you just tell it what to change right on the live site by voice, text or a screen recording. If you want your own agent on it, you can download the page as one HTML file and let it work there. Opening edits to outside agents is a fun idea though, @paul\\_malaj what do you think? 🙂",
+     "kr": "@w_avery 감사합니다! 아직은 아닙니다. 현재는 Astra가 에이전트 역할을 하며, 라이브 사이트에서 음성·텍스트·화면 녹화로 바꿀 내용을 말해주면 됩니다. 본인 에이전트를 쓰고 싶으시다면 페이지를 단일 HTML 파일로 다운로드해 작업하게 할 수 있습니다. 외부 에이전트에 편집을 여는 것도 재미있는 아이디어네요, @paul_malaj 생각은 어때요? 🙂"
+    },
+    {
+     "author": "Paul Malaj",
+     "is_maker": true,
+     "text": "@w\\_avery Brila already has this for sites made from a Google Maps listing: an MCP server for Claude Code, Codex or any MCP client (brila.ai/mcp), so your agent can rewrite sections, swap images and connect a domain on a live site. Snap pages are published straight to brila.ai and don't sit in a Brila account yet, so plugging them into the same MCP is the obvious next step.",
+     "kr": "@w_avery Brila는 Google 지도 정보로 만든 사이트에 대해 이미 이 기능을 제공하고 있습니다. Claude Code, Codex 등 모든 MCP 클라이언트를 위한 MCP 서버(brila.ai/mcp)를 통해 에이전트가 라이브 사이트의 섹션을 다시 쓰고 이미지를 교체하며 도메인을 연결할 수 있죠. Snap 페이지는 brila.ai에 바로 게시되고 아직 Brila 계정에 연동되지 않아, 같은 MCP에 연결하는 것이 자연스러운 다음 단계입니다."
+    },
+    {
+     "author": "Ivan Braun",
+     "is_maker": true,
+     "text": "@w\\_avery For Snap, not yet. Astra is the agent today: you can ask it to edit the live site by voice, text, or a screen recording. If you want to use your own agent, you can download the page as a single HTML file and work on it there.",
+     "kr": "@w_avery Snap에서는 아직 지원되지 않습니다. 현재는 Astra가 에이전트여서 음성, 텍스트, 화면 녹화로 라이브 사이트 편집을 요청할 수 있습니다. 직접 보유한 에이전트를 사용하고 싶다면 페이지를 단일 HTML 파일로 다운로드해 작업하시면 됩니다."
+    },
+    {
+     "author": "Olia Nemirovski",
+     "is_maker": false,
+     "text": "so if I don't mention prices in the video, they just won't be on the page? that's the first thing people and their AI assistants look for on a small shop site. does Snap prompt the owner to say them, or is it on them?",
+     "kr": "그럼 영상에서 가격을 언급하지 않으면 페이지에 가격이 아예 안 들어가나요? 소규모 매장 사이트에서 사람들과 AI 어시스턴트가 가장 먼저 찾는 게 가격인데요. Snap이 사장님에게 가격을 말하도록 안내해 주나요, 아니면 본인이 알아서 챙겨야 하나요?"
+    },
+    {
+     "author": "Ilnur Kalimullin",
+     "is_maker": true,
+     "text": "@olia\\_nemirovski yep, if a price isn't said or clearly visible in the video (a menu board, a price tag etc), it won't be on the page. we'd rather leave it out than make one up 🙂 and good catch: the recording screen asks for your name, what you offer, hours and contacts, but not prices. adding them to that hint now. until then you can just say or type \"add prices: …\" right on the site",
+     "kr": "@olia_nemirovski 네, 영상에서 말하거나 메뉴판·가격표 등에 명확히 보이지 않는 가격은 페이지에 넣지 않습니다. 없는 가격을 지어내기보다는 비워 두는 편을 택했습니다 🙂 아주 좋은 지적 감사해요. 녹화 화면에서 상호명, 제공 서비스, 영업시간, 연락처는 안내하지만 가격은 빠져 있었네요. 지금 바로 안내 힌트에 추가하겠습니다. 그전까지는 사이트에서 바로 \"가격 추가: …\"라고 말하거나 입력하시면 됩니다."
+    },
+    {
+     "author": "Sergie P",
+     "is_maker": false,
+     "text": "Is the downloaded HTML a full copy with the photos inside, so the owner could host it somewhere else?",
+     "kr": "다운로드한 HTML은 사진까지 모두 포함된 완전한 사본이라서 사업자가 다른 곳에 직접 호스팅할 수 있나요?"
+    },
+    {
+     "author": "Ilnur Kalimullin",
+     "is_maker": true,
+     "text": "@sergiepoe yep: it's one HTML file with every photo baked in, so you can drop it on any hosting and it just works. the only thing that stays behind is the short video clips: in the download they're still photos 🙂",
+     "kr": "@sergiepoe 네, 모든 사진이 내장된 단일 HTML 파일이라 어떤 호스팅에 올려도 바로 동작합니다. 유일하게 빠지는 부분은 짧은 영상 클립인데, 다운로드 파일에서는 정지 사진으로 대체됩니다 🙂"
+    },
+    {
+     "author": "Michael Gudzikevich",
+     "is_maker": false,
+     "text": "Does it matter if the owner talks to the camera or just walks around and narrates?",
+     "kr": "사장님이 카메라를 보고 이야기하는 것과 그냥 공간을 돌아다니며 내레이션하는 것 사이에 차이가 있나요?"
+    },
+    {
+     "author": "Ilnur Kalimullin",
+     "is_maker": true,
+     "text": "@manylattice both should work! Astra watches and listens at the same time. Talking to the camera gives you short clips of yourself for the site, and Astra cuts the phrases worth hearing. Walking around and narrating gives more photos of the place",
+     "kr": "@manylattice 둘 다 잘 됩니다! Astra가 화면과 음성을 동시에 인식하거든요. 카메라를 보고 말하면 사이트에 넣을 짧은 본인 소개 클립이 생기고 Astra가 들려줄 만한 문장을 골라 편집해 줍니다. 돌아다니며 내레이션하면 공간 사진을 더 많이 얻을 수 있습니다."
+    },
+    {
+     "author": "Paul Malaj",
+     "is_maker": true,
+     "text": "@manylattice What works best for us: 10 seconds to the camera saying who you are and what you do, then walk around and narrate. You get a short intro clip and plenty of photos of the place.",
+     "kr": "@manylattice 저희 경험상 가장 좋은 방법은 처음 10초 동안 카메라를 보고 본인과 업종을 소개한 뒤, 공간을 돌아다니며 내레이션하는 것입니다. 짧은 인트로 클립과 풍부한 매장 사진을 모두 얻을 수 있습니다."
+    },
+    {
+     "author": "Stepan Solodnev",
+     "is_maker": false,
+     "text": "How long does the whole thing take from filming to a live link?",
+     "kr": "촬영부터 라이브 링크 생성까지 전체 과정이 얼마나 걸리나요?"
+    }
+   ],
+   "slug": "snap-by-brila"
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
