@@ -1,0 +1,444 @@
+{
+ "date": "2026-12-20",
+ "collected_at": "2026-12-20 12:30 KST",
+ "summary": "오늘 Top 5는 AI 에이전트(Botato, Helix GTM)와 관측·평가·보안 인프라(Polylane, Agentrail), 실시간 음성 AI(Meta AI)까지 전 제품이 AI 에이전트의 실무 적용과 운영 인프라에 집중된 분포를 보였습니다. 특히 화상 회의 협업, MCP 기반 B2B GTM 의사결정, 에이전트 전용 트래픽·게이트웨이 관리 등 에이전트를 실제 업무 환경과 제품 접점에 연결하는 도구가 두드러졌습니다. 댓글에서는 단순 호평보다 개인 메일함 정보 유출 방지, 크레딧 악용 봇 구분, 오탐 처리와 단계별 실패 지점 진단, MCP 도구 구조 등 보안·신뢰성·실무 적용성에 대한 구체적인 검증 질문이 공통 논점으로 이어졌습니다.",
+ "notable": [
+  {
+   "slug": "agentrail-2",
+   "why": "AI 에이전트를 새로운 소프트웨어 사용자로 보고 문서·API·MCP에 걸친 여정 추적, 샌드박스 평가, 런타임 게이트웨이 제어를 오픈소스로 통합 제공한다는 점이 돋보입니다. 댓글에서도 쿠키와 User-Agent 신뢰가 어려운 환경의 핑거프린팅 방식, 무료 크레딧 악용 봇과 정상 에이전트의 구분, MCP 서버 운영자의 샌드박스 실패 단계 진단 등 핵심 기술 질문이 집중되었고, 메이커가 확정적 증거 우선 연결과 런타임 행동 기반 정책 제어 구조로 구체적으로 답변했습니다."
+  },
+  {
+   "slug": "botato-2",
+   "why": "평소 받은편지함·문서·캘린더 맥락을 알고 있는 개인 AI 에이전트를 Google Meet과 Teams 화상 회의에 직접 참여시켜 실시간 응답과 회의록 정리를 연결하는 접근이 눈에 띕니다. 댓글에서 타 참여자의 질문으로 개인 메일함 정보가 유출될 우려와 음성 품질·오작동 끼어들기 문제가 핵심 쟁점으로 제기되자, 메이커가 설정된 본인에게만 음성 응답하고 통화 채팅은 현재 회의 내용으로 제한하며 ElevenLabs 맞춤 음성을 지원한다는 안전장치를 명확히 안내했습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Polylane",
+   "tagline_en": "AI agents that fix issues before they become incidents",
+   "tagline_kr": "장애로 번지기 전에 문제를 사전에 해결하는 AI 에이전트",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/3c6c46b6-76cc-4deb-8908-c170072963d4/f2f1de3c1c47dd668beaf21ce904cef2f9c3769c0f184f6030509e2023bfe349.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://polylane.com/&utm_source=producthunt",
+   "categories": [
+    "Predictive AI",
+    "Code Review Tools",
+    "AI Engineer"
+   ],
+   "upvotes": 194,
+   "comments_count": 8,
+   "maker": [
+    "Matanya Loewenthal"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Polylane은 개발자가 온콜 대응에 시달리지 않도록 코드, 인프라, 관측성(Observability) 데이터를 연결해 문제를 조사하고 수정 PR까지 자동으로 열어주는 AI 에이전트 플랫폼입니다. 이번 런칭(polystatus.dev)은 Polylane의 13번째 제품 출시로, 복잡한 초기 설정 없이 도메인 하나만 입력하면 즉시 사용할 수 있는 상태 페이지 생성 도구 Polystatus를 선보였습니다. 도메인을 입력하면 공개 서비스를 자동으로 탐지하고 브랜드 스타일을 반영하며 15분마다 가동 상태를 점검해 줍니다. 페이지를 소유권 인증(Claim)하면 자체 도메인에 연결해 장애 공지를 게시할 수 있고, 고객이 이메일·웹훅 등으로 알림을 구독할 수 있도록 지원합니다. Product Hunt 기준 무료(Free)로 제공되며 예측 AI, 코드 리뷰, AI 엔지니어 카테고리에 등록되어 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/polylane",
+   "comment_summary": "도메인 입력만으로 간편하게 상태 페이지를 시작할 수 있다는 점에 긍정적인 반응이 이어졌습니다. 사용자들은 무료 제공 배경, 다중 웹사이트 모니터링 지원 여부, DNS 기반 소유권 회수 가능성, 파킹 도메인 등 오탐(false positive) 처리 방식에 대해 실무적인 질문을 남겼습니다. 하단에는 기존 Polylane 제품에 대한 과거 리뷰 댓글과 메이커의 감사 인사도 함께 포함되어 있습니다.",
+   "warnings": [
+    "top5.json의 런칭명(polystatus.dev)과 compact 데이터(부모 제품 페이지 Polylane) 간 메타데이터 불일치가 있음",
+    "comments 목록에 과거 리뷰(27d ago)가 포함됨"
+   ],
+   "comments": [
+    {
+     "author": "Matanya Loewenthal",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 We built Polystatus at Polylane because setting up a status page means making a list of services, wiring up checks, and styling a page before you can share anything. We wanted to start with a domain and get a page we could use right away. Enter your domain and Polystatus finds your public services, picks up your branding, and checks uptime every 15 minutes. Claim the page to put it on your own domain, post incident updates, and let customers subscribe by email, webhook, or R",
+     "kr": "📌 안녕하세요 Product Hunt 여러분 👋 저희가 Polylane에서 Polystatus를 만든 이유는, 기존에 상태 페이지를 구축하려면 무언가를 공유하기도 전에 서비스 목록을 정리하고 점검 로직을 연결하고 페이지를 꾸며야 했기 때문입니다. 저희는 도메인 하나로 시작해 바로 쓸 수 있는 페이지를 만들고 싶었습니다. 도메인만 입력하면 Polystatus가 공개 서비스를 찾아내고 브랜딩을 반영하며 15분마다 가동 여부를 확인합니다. 페이지를 클레임하면 자체 도메인에 연결하고, 장애 업데이트를 게시하며, 고객이 이메일·웹훅 등으로 구독할 수 있습니다(원문 일부 생략)."
+    },
+    {
+     "author": "Shivam👾",
+     "is_maker": false,
+     "text": "@matanya Love how all you need is a domain to get started",
+     "kr": "@matanya 도메인 하나만으로 바로 시작할 수 있다는 점이 정말 마음에 드네요"
+    },
+    {
+     "author": "Bruno Bueno",
+     "is_maker": false,
+     "text": "can DNS take back a page that someone already claimed with a work email?",
+     "kr": "이미 누군가 회사 이메일로 클레임한 페이지를 DNS 인증으로 되찾아올 수 있나요?"
+    },
+    {
+     "author": "Alexander Kaiser",
+     "is_maker": false,
+     "text": "Pretty cool, seems to work great! Why do you guys provide it for free?",
+     "kr": "꽤 멋지네요, 작동도 아주 잘 되는 것 같습니다! 그런데 이 서비스를 무료로 제공하는 이유가 무엇인가요?"
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Can I monitor multiple websites from a single status page?",
+     "kr": "하나의 상태 페이지에서 여러 웹사이트를 동시에 모니터링할 수 있나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Domain-first is the right call here — status pages are usually a chore you only set up after something breaks. Curious how you handle discovery false positives, like parked subdomains or third-party services on a domain that shouldn't end up on a public page. Is there a quick review step before claiming, or do you err on the side of including everything it finds?",
+     "kr": "도메인 우선 접근은 아주 좋은 선택입니다 — 상태 페이지는 보통 문제가 터진 뒤에야 마지못해 구축하게 되는 번거로운 작업이니까요. 파킹된 서브도메인이나 공개 페이지에 올라가면 안 되는 서드파티 서비스 같은 탐지 오탐(false positive)은 어떻게 처리하시는지 궁금합니다. 클레임 전에 빠르게 검토하는 단계가 있나요, 아니면 탐지된 모든 항목을 일단 포함하는 쪽인가요?"
+    },
+    {
+     "author": "Ben Vinegar",
+     "is_maker": false,
+     "text": "used Polylane to build Modem •3 reviews Polylane is an agent-first take on systems observability. Helpful 138 views27d ago",
+     "kr": "Modem 구축에 Polylane을 사용함 • 리뷰 3개 — Polylane은 시스템 관측성에 대한 에이전트 우선(agent-first) 접근 방식입니다. (도움됨 · 조회수 138 · 27일 전)"
+    },
+    {
+     "author": "Matanya Loewenthal",
+     "is_maker": false,
+     "text": "Let's go! working with modem is a pleasure, y'all rock!",
+     "kr": "좋습니다! Modem과 함께 일하는 건 정말 즐거운 경험이에요, 여러분 최고입니다!"
+    }
+   ],
+   "slug": "polylane"
+  },
+  {
+   "rank": 2,
+   "name": "Botato",
+   "tagline_en": "Bring your AI agent (Instinct, Hermes etc) to the meeting",
+   "tagline_kr": "내가 쓰는 AI 에이전트(Instinct, Hermes 등)를 회의에 데려오세요",
+   "image": "https://ph-files.imgix.net/873f97a0-a463-456f-8057-11bbb2293f4b.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://bota.to/&utm_source=producthunt",
+   "categories": [
+    "AI Agents"
+   ],
+   "upvotes": 158,
+   "comments_count": 28,
+   "maker": [
+    "Ilyasy"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Botato는 Hermes, OpenClaw, Grok Bot 등 사용자가 평소 업무에 활용하던 AI 에이전트를 Google Meet과 Microsoft Teams 화상 회의에 직접 참여시켜 주는 서비스이며 Zoom 지원도 예정되어 있습니다. 회의 중 음성으로 부르거나 @이름으로 호출하면 에이전트가 채팅, 음성 답변, 또는 화면 공유를 통해 실시간으로 응답합니다. 또한 다국어 실시간 번역 기능을 제공하고, 회의가 끝난 뒤 자동으로 회의록을 정리해 전달하므로 수동으로 메모를 복사해 붙여넣는 번거로움을 없애 줍니다. 평소 받은편지함·문서·캘린더 맥락을 파악하고 있는 개인 에이전트가 회의실 안에서도 바로 협업할 수 있도록 연결하는 것이 핵심 강점입니다. 무료 옵션(Free Options)을 제공하며 Product Hunt의 AI Agents 카테고리에 등록되어 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/botato-2",
+   "comment_summary": "댓글에서는 음성 인식 정확도, 타인의 질문으로 인한 개인 메일함 정보 유출 우려, 음성 품질, 오작동 방지, 회의 미참여형(off-the-call) 옵션 지원 여부 등 실사용 관점의 질문이 활발히 오갔습니다. 메이커 Ilyasy는 ElevenLabs 기반 맞춤형 음성 지원, 설정한 본인에게만 음성 응답하고 기본값은 음소거라는 안전장치, 현재 통화 내용에만 한정되는 채팅 응답 정책 등을 구체적으로 안내하며 적극적으로 소통했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "📌 Hey PH 👋, Ilyasy here, building Botato with @farhn , @sanjay\\_shankarm , @rithesh and @tulasinath\\_reddy . Huge thanks to @zaczuo for hunting us! We run most of our work through AI agents. They know our inbox, our docs and our calendar. Then a meeting starts and they're stuck outside the door. After the call, we were pasting meeting notes back into the agent by hand. So we built Botato. The agent you already use joins your Google Meet or Teams call (Zoom coming soon), and now it does more than",
+     "kr": "📌 안녕하세요 PH 여러분 👋, @farhn, @sanjay_shankarm, @rithesh, @tulasinath_reddy와 함께 Botato를 만들고 있는 Ilyasy입니다. 헌팅해 주신 @zaczuo님께도 큰 감사를 드립니다! 저희는 대부분의 업무를 AI 에이전트로 처리합니다. 에이전트는 저희의 받은편지함, 문서, 캘린더를 모두 알고 있죠. 그런데 회의가 시작되면 에이전트는 문 밖에 갇혀 버립니다. 통화가 끝난 뒤 회의록을 손수 에이전트에 붙여넣곤 했습니다. 그래서 Botato를 만들었습니다. 이미 사용 중인 에이전트가 Google Meet이나 Teams 통화(Zoom 곧 지원 예정)에 직접 참여해 이제 그 이상의 일을 수행합니다(원문 일부 생략)."
+    },
+    {
+     "author": "Deborah Intilla",
+     "is_maker": false,
+     "text": "@ilyasy Look’s good, how accurate is the agent in capturing the voice and everything discussed in the call?",
+     "kr": "@ilyasy 좋아 보이네요. 회의 중 음성과 논의된 모든 내용을 포착하는 에이전트의 정확도는 어느 정도인가요?"
+    },
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "@deborah\\_intilla0 Thanks, We are using the best available model for transcription in the industry, so capturing you talked on meeting is very accurate. Do try out the product and let us know the feedback :)",
+     "kr": "@deborah_intilla0 감사합니다. 업계 최고 수준의 전사(transcription) 모델을 사용하고 있어 회의에서 나눈 이야기를 매우 정확하게 포착합니다. 직접 사용해 보시고 피드백을 남겨 주세요 :)"
+    },
+    {
+     "author": "Digi Dinos",
+     "is_maker": false,
+     "text": "what happens when someone else on the call asks the bot about my inbox? that'd worry me first, it's gonna know way more than i'd ever say out loud",
+     "kr": "통화에 참여한 다른 사람이 봇에게 제 받은편지함에 대해 물어보면 어떻게 되나요? 그게 가장 먼저 걱정되네요. 제가 회의에서 직접 말할 것보다 훨씬 많은 걸 알고 있을 테니까요."
+    },
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "@digi\\_dinos It will only respond to you out-loud and in google meet or teams calls chat it will respond only about current call. Try it out and let us know the feedback :)",
+     "kr": "@digi_dinos 음성으로는 설정한 본인에게만 응답하며, Google Meet이나 Teams 통화 채팅에서는 현재 회의 내용에 대해서만 답변합니다. 직접 사용해 보시고 피드백 알려 주세요 :)"
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "When it replies out loud, does it sound generic, or do you use some high quality models for voice, like ElevenLabs?",
+     "kr": "음성으로 답변할 때 기계적인 일반 목소리로 들리나요, 아니면 ElevenLabs 같은 고품질 음성 모델을 사용하시나요?"
+    },
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "@alexborisov Yes we do use Elevenlabs and you can customize and select the voice of your choice for the agent from dashboard, Do try it out and let us know the feedback :)",
+     "kr": "@alexborisov 네, ElevenLabs를 사용하며 대시보드에서 원하는 에이전트 목소리를 직접 선택하고 커스터마이징할 수 있습니다. 꼭 사용해 보시고 피드백 주세요 :)"
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "cool launch!! what stops it from interrupting ppl mid sentence when someone just mentions its name by accident",
+     "kr": "멋진 런칭이네요!! 누군가 실수로 에이전트 이름을 언급했을 때 말허리를 끊고 끼어드는 걸 막는 장치가 있나요?"
+    },
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "@igorblink Thanks! It only answers the person who set it up and speaking out loud is off by default, you can turn it on when needed or you can just use it via chat only too. Try it and tell us what you think 🙏",
+     "kr": "@igorblink 감사합니다! 설정한 본인에게만 응답하며, 음성 출력은 기본적으로 꺼져 있어서 필요할 때만 켜거나 채팅 전용으로만 사용할 수도 있습니다. 직접 써 보시고 의견 들려주세요 🙏"
+    },
+    {
+     "author": "Nikita Savchenko",
+     "is_maker": false,
+     "text": "Congrats on the launch! I once heard that some people prefer to use agents that don’t join the meeting themselves, as 4 ppl on the call = 4 agents and it gets clunky. Do you have an option for off-the-call agents or an opinion on it?",
+     "kr": "런칭 축하합니다! 회의에 4명이 참여하면 에이전트도 4명이 들어와 번잡해지기 때문에 회의에 직접 참여하지 않는 에이전트를 선호하는 사람들도 있다고 들었습니다. 회의 외(off-the-call) 에이전트 옵션이 있거나 이에 대한 의견이 있으신가요?"
+    },
+    {
+     "author": "Ilyasy",
+     "is_maker": true,
+     "text": "@nikitaeverywhere Thanks Nikita, As of now botato only works inside the call with your agent, off the call meeting transcription is good but there will be issues with tracking who told what and everything. Try it out and let us know the feedback :)",
+     "kr": "@nikitaeverywhere 감사합니다 Nikita님. 현재 Botato는 에이전트와 함께 회의 내부에서 동작하는 방식만 지원합니다. 회의 외부 전사도 좋지만 누가 무엇을 말했는지 정확히 추적하는 데 한계가 있기 때문입니다. 직접 사용해 보시고 피드백 부탁드립니다 :)"
+    },
+    {
+     "author": "Mohsin Ali",
+     "is_maker": false,
+     "text": "how long does it take from asking hermes for a report to the chart popping up on screen share? btw nice ;botato",
+     "kr": "Hermes에게 리포트를 요청하고 화면 공유에 차트가 뜨기까지 얼마나 걸리나요? 그나저나 이름(botato) 센스 있네요"
+    }
+   ],
+   "slug": "botato-2"
+  },
+  {
+   "rank": 3,
+   "name": "Helix GTM",
+   "tagline_en": "Each GTM task as an AI tool",
+   "tagline_kr": "모든 GTM 업무를 하나의 AI 도구로",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/96388433-a821-45a8-8896-a62e0bc1faf2.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=293",
+   "website": "https://gtmhelix.com/&utm_source=producthunt",
+   "categories": [
+    "Marketing & Sales",
+    "Sales enablement",
+    "AI Agents"
+   ],
+   "upvotes": 135,
+   "comments_count": 18,
+   "maker": [
+    "Shashwat Ghosh"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Helix GTM은 성장 단계 B2B 기업의 창업자, CMO, CRO를 위해 시장 규모 산정, 포지셔닝 고도화, 유료 회수 기간 검증 등 핵심 GTM(Go-To-Market) 과제를 AI 도구로 제공하는 플랫폼입니다. Claude, ChatGPT 또는 웹 브라우저 안에서 바로 실행할 수 있으며, 웹에서는 별도 로그인 없이 무료로 이용할 수 있습니다. 코드로 고정된 규칙을 적용해 동일한 입력에 대해 항상 같은 계산 결과를 산출하며, 모든 곱셈 과정과 예시 가정을 투명하게 표시해 한 줄씩 검증할 수 있다는 점이 차별화 요소입니다. ICP 인텔리전스, 세일즈 이네이블먼트, CRAFT GTM, IMPACT, 콘텐츠 등 6개 MCP 커넥터 아래 총 52개의 세부 도구가 체계적으로 묶여 있습니다. 주관적 의견 다툼을 실제 입력 데이터와 검증 가능한 수식 기반의 의사결정으로 전환하도록 설계되었습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/helix-gtm",
+   "comment_summary": "커뮤니티에서는 개발 배경, MCP 아키텍처 구성, B2B SaaS 및 프로젝트 기반 서비스 업종 적용 가능성에 대한 질문과 함께 결정론적 계산 방식에 대한 호평이 이어졌습니다. 메이커 Shashwat Ghosh는 24년 이상의 B2B GTM 경험을 바탕으로 6개 MCP 커넥터·52개 도구 구조를 상세히 설명하고, 초기 고객이 아닌 실제 유지·결제 고객 데이터로 ICP와 유료 회수 기간을 검증하는 접근법을 강조했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt! I'm Shashwat, and I build Helix GTM: free tools for founders, CMOs and CROs at growth-stage B2B firms that pick the go-to-market motion to lead with, size a market and sharpen positioning, right inside Claude, ChatGPT or your browser. What makes it different: the tools apply fixed rules in code. The same inputs give the same answer, every multiplication is shown, and any number you didn't give is labelled as an example. So you get an answer you can check line by line. Try thes",
+     "kr": "📌 안녕하세요 Product Hunt 여러분! 저는 Helix GTM을 만든 Shashwat입니다. 성장 단계 B2B 기업의 창업자, CMO, CRO가 Claude, ChatGPT 또는 웹 브라우저 안에서 바로 주도할 GTM 전략을 선택하고 시장 규모를 산정하며 포지셔닝을 다듬을 수 있는 무료 도구입니다. 차별점은 코드에 고정된 규칙을 적용한다는 것입니다. 같은 입력에는 항상 같은 결과가 나오고, 모든 곱셈 과정이 공개되며, 입력하지 않은 수치는 예시로 표시되어 한 줄씩 직접 검증할 수 있습니다. 지금 사용해 보세요(원문 일부 생략)."
+    },
+    {
+     "author": "Thomas Schranz ⛄️",
+     "is_maker": false,
+     "text": "🔌 Plugged in @shashwat\\_ghosh\\_gtm kudos re shipping and launching! can you comment more on the background what motivated you to build Helix?",
+     "kr": "🔌 참여했습니다 @shashwat_ghosh_gtm 제품 출시와 런칭을 축하합니다! Helix를 만들게 된 배경과 동기에 대해 조금 더 들려주실 수 있나요?"
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "@\\_\\_tosh thanks for the nudge. Quick idea of the background: I've run B2B go to market for 24+ years. Every team I worked with argued about the same three calls: which motion to lead with, who to sell to, and how to stand out. Most tools answered one piece of it. I wanted answers my own team could check. So I broke GTM down into small jobs and turned each one into a tool. The AI reads your situation and picks the right tool. Fixed rules in code then do the scoring and the sums, so the same inpu",
+     "kr": "@__tosh 좋은 질문 감사합니다. 배경을 간단히 말씀드리자면, 저는 24년 넘게 B2B GTM을 이끌어 왔습니다. 함께 일한 모든 팀이 늘 같은 세 가지 결정—어떤 전략으로 주도할지, 누구에게 팔지, 어떻게 차별화할지—을 두고 논쟁하더군요. 기존 도구들은 그중 일부만 답해 줄 뿐이었습니다. 저는 우리 팀이 직접 검증할 수 있는 답을 원했고, 그래서 GTM을 작은 과업으로 쪼개 각각을 도구로 만들었습니다. AI가 상황을 파악해 알맞은 도구를 선택하면, 코드의 고정 규칙이 점수와 합계를 계산해 같은 입력에 동일한 결과를 냅니다(원문 일부 생략)."
+    },
+    {
+     "author": "Lokesh Bhatt",
+     "is_maker": false,
+     "text": "@shashwat\\_ghosh\\_gtm dows it work in B2b saas",
+     "kr": "@shashwat_ghosh_gtm B2B SaaS에도 적용되나요?"
+    },
+    {
+     "author": "S.S. Rahman",
+     "is_maker": false,
+     "text": "💎 Pixel perfection Each GTM task is an MCP?",
+     "kr": "💎 완성도가 뛰어나네요. 각각의 GTM 작업이 하나의 MCP인가요?"
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "@syed\\_shayanur\\_rahman Almost, in Helix GTM each GTM task is a tool, and related tools are grouped into one MCP server. There are 52 tools in 6 MCP connectors: • ICP Intelligence (9 tools): ICP scoring, buyer groups, TAM, SAM and SOM market sizing • Revenue Enablement (12): discovery questions, demo scripts, proposals, ROI business cases • CRAFT GTM (10): launches, partner programmes, PMF scorecard, paid payback check • IMPACT (9): positioning and messaging • CRAFT Content (9): case studies, ne",
+     "kr": "@syed_shayanur_rahman 거의 비슷합니다. Helix GTM에서는 각 GTM 작업이 하나의 도구(tool)이고, 관련된 도구들을 하나의 MCP 서버로 묶었습니다. 6개 MCP 커넥터에 총 52개 도구가 들어 있습니다: • ICP 인텔리전스(9개): ICP 스코어링, 바이어 그룹, TAM·SAM·SOM 시장 규모 산정 • 레비뉴 이네이블먼트(12개): 디스커버리 질문, 데모 스크립트, 제안서, ROI 비즈니스 케이스 • CRAFT GTM(10개): 런칭, 파트너 프로그램, PMF 스코어카드, 유료 회수 기간 점검 • IMPACT(9개): 포지셔닝 및 메시징 • CRAFT 콘텐츠(9개): 사례 연구 등(원문 일부 생략)."
+    },
+    {
+     "author": "Eldar Miensutov",
+     "is_maker": false,
+     "text": "💡 Bright idea does the market sizing work for a services business where you sell projects",
+     "kr": "💡 좋은 아이디어네요. 프로젝트 단위로 판매하는 서비스 업종에서도 시장 규모 산정이 작동하나요?"
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "@eldarmiensutov thanks for your question, yes it works for Services businesses for the US, UK, Western EU, SEA region, Middle East and India. If you face a challenge pls book a slot my calengly link is https://calendly.com/shashwat-gtmhelix/45min",
+     "kr": "@eldarmiensutov 질문 감사합니다. 네, 미국·영국·서유럽·동남아시아·중동·인도 지역의 서비스 업종에서도 작동합니다. 어려운 점이 있으시면 제 Calendly 링크(https://calendly.com/shashwat-gtmhelix/45min)로 미팅을 예약해 주세요."
+    },
+    {
+     "author": "Sanket Goyal",
+     "is_maker": false,
+     "text": "Amazing launch Shashwat!",
+     "kr": "정말 멋진 런칭이에요 Shashwat!"
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "@sanket\\_goyal thanks buddy for the initial push...learnt a lot from early usage of@Bitscale!!!",
+     "kr": "@sanket_goyal 초반에 힘 실어 줘서 고마워요… @Bitscale 초기 사용 경험에서 정말 많이 배웠습니다!!!"
+    },
+    {
+     "author": "Tunahan Tolga Yıldız",
+     "is_maker": false,
+     "text": "Likely AI For me it's still which customers to chase. Most founders I work with pick an ICP from whoever signed first, not from who stays and pays. Same inputs giving the same answer is a nice touch, it moves the argument to the inputs instead of opinions.",
+     "kr": "저에게도 여전히 가장 어려운 건 어떤 고객을 공략할지 정하는 일입니다. 제가 함께 일하는 창업자 대부분은 오래 남아 비용을 지불하는 고객이 아니라 맨 처음 계약한 고객을 기준으로 ICP를 잡거든요. 같은 입력에 같은 답이 나온다는 점이 참 좋네요. 논쟁의 초점을 의견이 아니라 입력 데이터로 옮겨 주니까요."
+    },
+    {
+     "author": "Shashwat Ghosh",
+     "is_maker": true,
+     "text": "@tunahantolgayildizThat's the trap I see most too. The first few logos quietly become the ICP, and nobody goes back to check who renewed. That's why the paid payback check works from your actual customer list: when each one signed, their segment, their fee and the date anyone stopped paying. For each segment it shows how many are still paying at month 12. That's often a very different picture from who signed first. And yes, moving the argument from opinions to inputs was the whole point. What do",
+     "kr": "@tunahantolgayildiz 저 역시 가장 자주 보는 함정입니다. 처음 계약한 몇 개 고객사가 은근슬쩍 ICP가 되어 버리고, 정작 누가 갱신했는지는 아무도 돌아보지 않죠. 그래서 유료 회수 기간 점검 도구는 실제 고객 명단(계약일, 세그먼트, 이용료, 해지일)을 바탕으로 동작합니다. 각 세그먼트별로 12개월 차에 얼마나 많은 고객이 여전히 결제 중인지 보여 주는데, 처음 계약한 고객군과는 전혀 다른 그림이 나오는 경우가 많습니다. 그리고 맞습니다, 논쟁을 의견에서 입력값으로 옮기는 것이 바로 핵심 목표였습니다(원문 일부 생략)."
+    }
+   ],
+   "slug": "helix-gtm"
+  },
+  {
+   "rank": 4,
+   "name": "Agentrail",
+   "tagline_en": "Analytics, Evals & Gateway for AI Agent Users",
+   "tagline_kr": "AI 에이전트 사용자를 위한 분석·평가·게이트웨이 플랫폼",
+   "image": "https://ph-files.imgix.net/4dbc5858-2118-4535-92cd-e0a5615acea2.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.agentrail.co/&utm_source=producthunt",
+   "categories": [
+    "AI Metrics and Evaluation",
+    "Security software",
+    "Observability tools"
+   ],
+   "upvotes": 135,
+   "comments_count": 33,
+   "maker": [
+    "Harsh Raj",
+    "Vivek Mittal"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Agentrail은 AI 에이전트가 실제 사용자처럼 접근하고 활용하는 소프트웨어 제품을 위해 설계된 오픈소스(Apache-2.0) 기반 분석·평가·거버넌스 플랫폼입니다. 웹, 문서, API, CLI, MCP, WebMCP, A2A, Poppy 등 다양한 접점을 넘나드는 에이전트의 실시간 여정을 통합 추적하여 어느 단계에서 막히거나 이탈하는지 파악할 수 있습니다. 9개 하니스 환경에서 샌드박스 평가(evals)를 실행해 에이전트 호환성을 검증하고, 실패 시 정확히 어느 단계에서 중단되었는지 확인할 수 있습니다. 또한 Actor Trust와 Agent Gateway를 통해 런타임 접근 권한과 정책을 제어함으로써 정상적인 API 활용은 유지하면서 무료 크레딧 악용 같은 비정상 행위를 차단합니다. 1,840만 건 이상의 에이전트 세션 분석 경험을 바탕으로 개발자 도구, API 플랫폼, 인프라 팀을 주요 대상으로 무료 옵션과 함께 제공됩니다.",
+   "launch_url_used": "https://www.producthunt.com/products/agentrail-2",
+   "comment_summary": "개발자와 MCP 서버 운영자들이 에이전트 핑거프린팅·추적 방식, 크레딧 악용 봇과 정상 에이전트의 구분, 샌드박스 평가 실패 지점 가시성, 주요 타깃(ICP)에 대해 깊이 있는 기술 질문을 던졌습니다. 메이커 Harsh Raj와 Vivek Mittal은 확정적 증거 우선의 여정 연결 방식, 런타임 정책 기반 게이트웨이 제어, 단계별 이탈 지점 진단 기능을 상세히 답변하며 개발자 도구·API·인프라 팀 중심의 초기 GTM 전략을 공유했습니다.",
+   "warnings": [
+    "comments[1]의 author가 '@subramania\\_raja'(멘션 문자열)로 파싱되었으나 실제 본문은 이전 질문에 대한 메이커 측 답변으로 보임"
+   ],
+   "comments": [
+    {
+     "author": "Subramania Raja",
+     "is_maker": false,
+     "text": "How does the fingerprinting work? How do you attribute traces back to an agent?",
+     "kr": "핑거프린팅은 어떻게 작동하나요? 트레이스(trace)를 특정 에이전트에 어떻게 귀속시키나요?"
+    },
+    {
+     "author": "@subramania\\_raja",
+     "is_maker": false,
+     "text": "Agents rarely carry cookies across docs, API, and MCP and User-Agents either lie or just say curl or Chrome. So we stitch journeys with hard proofs first (traces, sessions, verified credentials, and edge-level link continuity) and only fall back to probabilistic linking when an agent hops surfaces without them, keeping proven vs. inferred steps separate. For identification, even without reading prompts or request bodies, transport/protocol signatures and call-cadence behavior leak a surprising a",
+     "kr": "에이전트는 문서, API, MCP 사이에서 쿠키를 거의 유지하지 않고, User-Agent도 거짓이거나 단순히 curl이나 Chrome으로 표시되는 경우가 많습니다. 그래서 저희는 먼저 확실한 증거(트레이스, 세션, 검증된 자격 증명, 엣지 수준의 링크 연속성)로 여정을 이어 붙이고, 증거 없이 접점을 이동할 때만 확률적 연결로 폴백하며 검증된 단계와 추정된 단계를 구분해 보관합니다. 식별 측면에서는 프롬프트나 요청 본문을 읽지 않고도 전송·프로토콜 시그니처와 호출 주기 패턴만으로 놀라울 만큼 많은 정보를 얻을 수 있습니다(원문 일부 생략)."
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "congrats!! how do u tell a real users agent apart from someone spinning up bots to farm free credits",
+     "kr": "축하합니다!! 실제 사용자의 에이전트와 무료 크레딧을 챙기려고 봇을 대량 생성하는 악용자를 어떻게 구분하시나요?"
+    },
+    {
+     "author": "Harsh Raj",
+     "is_maker": true,
+     "text": "@igorblink thanks! Being a bot isn’t the problem. A customer’s agent making an API call and a bot repeatedly signing up to claim free credits are doing different things. The Agent Gateway lets you set rules around what the agent is trying to do at runtime, so you can restrict credit farming without blocking normal API use. It’s a policy decision, not proof there’s a human behind the agent.",
+     "kr": "@igorblink 감사합니다! 봇이라는 사실 자체는 문제가 아닙니다. 고객의 에이전트가 API를 호출하는 것과 봇이 무료 크레딧을 얻기 위해 반복 가입하는 것은 서로 다른 행위죠. Agent Gateway를 사용하면 런타임에 에이전트가 하려는 행동을 기준으로 규칙을 설정할 수 있어, 정상적인 API 사용을 막지 않으면서 크레딧 악용만 제한할 수 있습니다. 에이전트 뒤에 사람이 있음을 증명하는 문제가 아니라 정책적 판단의 영역입니다."
+    },
+    {
+     "author": "Yamac Bezirgan",
+     "is_maker": false,
+     "text": "Congrats on the launch! I run a small MCP server that coding agents call, and most of what I know about that traffic comes from reading logs. Seeing an agent's whole journey across docs, API and MCP in one place sounds really useful. When an agent fails one of the sandbox evals, can you see the step where it gave up?",
+     "kr": "런칭 축하드립니다! 저는 코딩 에이전트가 호출하는 소규모 MCP 서버를 운영 중인데, 그동안 트래픽 파악은 대부분 로그를 직접 읽는 것에 의존했습니다. 문서, API, MCP에 걸친 에이전트의 전체 여정을 한곳에서 볼 수 있다니 정말 유용해 보이네요. 에이전트가 샌드박스 평가에 실패했을 때 정확히 어느 단계에서 포기했는지도 볼 수 있나요?"
+    },
+    {
+     "author": "Harsh Raj",
+     "is_maker": true,
+     "text": "@yamacbezirgan thanks, Yamac! Yep, you can see where the agent got stuck in the sandbox run, not just that it failed. For example, you can check whether it got as far as calling your MCP tool or stopped before it got there.",
+     "kr": "@yamacbezirgan 감사합니다, Yamac님! 네, 단순히 실패했다는 결과만이 아니라 샌드박스 실행 중 에이전트가 어느 지점에서 막혔는지 확인할 수 있습니다. 예를 들어 MCP 도구 호출까지 도달했는지, 아니면 그 전에 멈췄는지 파악할 수 있습니다."
+    },
+    {
+     "author": "Vivek Mittal",
+     "is_maker": true,
+     "text": "Hey Product Hunt! 👋 Vivek here, co-founder of Agentrail. AI agents are becoming a new class of users. But can they actually sign up, authenticate, interact with your APIs and successfully use your product? Most companies have no way of knowing where agents struggle or why they abandon tasks. After analyzing 18.4M+ agent sessions, we built **Agentrail, an open-source platform for making software products usable and secure for AI agents.** Here's what you can do with Agentrail: * 🔍 **Agent Analyti",
+     "kr": "안녕하세요 Product Hunt 여러분! 👋 Agentrail의 공동 창업자 Vivek입니다. AI 에이전트는 이제 새로운 유형의 사용자가 되고 있습니다. 하지만 에이전트가 실제로 여러분의 제품에 가입하고 인증하고 API와 상호작용하며 작업을 완수할 수 있을까요? 대부분 기업은 에이전트가 어디서 어려움을 겪는지, 왜 작업을 중단하는지 알 방법이 없습니다. 1,840만 건 이상의 에이전트 세션을 분석한 끝에, 저희는 **소프트웨어 제품을 AI 에이전트에게 사용하기 쉽고 안전하게 만드는 오픈소스 플랫폼 Agentrail**을 구축했습니다. Agentrail로 할 수 있는 일은 다음과 같습니다(원문 일부 생략)."
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "Likely AI @vivek\\_mittal3 the agents we care about are the ones reading pages to answer a question, ChatGPT or Perplexity fetching a page before they cite it. does Agentrail see those visits too or only agents that sign up and call the API?",
+     "kr": "@vivek_mittal3 저희가 관심 있는 에이전트는 질문에 답하기 위해 웹페이지를 읽는 유형, 즉 인용 전에 페이지를 가져가는 ChatGPT나 Perplexity 같은 경우입니다. Agentrail은 이런 방문도 추적하나요, 아니면 가입해서 API를 호출하는 에이전트만 추적하나요?"
+    },
+    {
+     "author": "S.S. Rahman",
+     "is_maker": false,
+     "text": "Are your GTM efforts focused on devs? Congrats on shipping!",
+     "kr": "GTM 전략은 개발자 중심으로 집중하고 계신가요? 출시 축하합니다!"
+    },
+    {
+     "author": "Harsh Raj",
+     "is_maker": true,
+     "text": "@syed\\_shayanur\\_rahman Thanks! Yes, devs are our starting point. The open-source core gives them a way to try Agentrail on their own, while the gateway is also relevant to security teams that need to control what agents can access.",
+     "kr": "@syed_shayanur_rahman 감사합니다! 네, 개발자가 저희의 출발점입니다. 오픈소스 코어를 통해 개발자들이 스스로 Agentrail을 시험해 볼 수 있고, 게이트웨이 기능은 에이전트의 접근 권한을 통제해야 하는 보안 팀에게도 적합합니다."
+    },
+    {
+     "author": "Anusha Viswanadham",
+     "is_maker": false,
+     "text": "Help me understand. So any SaaS product that is accessible to agents should be using this. Is that your ICP?",
+     "kr": "이해할 수 있게 설명 부탁드려요. 그렇다면 에이전트가 접근할 수 있는 모든 SaaS 제품이 이걸 써야 한다는 뜻인가요? 그게 주요 타깃 고객(ICP)인가요?"
+    },
+    {
+     "author": "Harsh Raj",
+     "is_maker": true,
+     "text": "@anushanath not every SaaS. We’re starting with devtools, API platforms, and infrastructure teams whose customers already use agents to get work done. For example, if an agent reads your docs but gets stuck authenticating, Agentrail helps you see where it dropped off and test the fix. The gateway lets you control what agents can access without blocking legitimate use.",
+     "kr": "@anushanath 모든 SaaS는 아닙니다. 저희는 고객들이 이미 에이전트를 활용해 업무를 처리하고 있는 개발자 도구, API 플랫폼, 인프라 팀부터 시작하고 있습니다. 예를 들어 에이전트가 문서를 읽다가 인증 단계에서 막힌다면 Agentrail로 이탈 지점을 확인하고 수정 사항을 테스트할 수 있습니다. 또한 게이트웨이를 통해 정상적인 사용을 방해하지 않으면서 에이전트의 접근을 제어할 수 있습니다."
+    }
+   ],
+   "slug": "agentrail-2"
+  },
+  {
+   "rank": 5,
+   "name": "Meta AI",
+   "tagline_en": "Ask Meta AI anything",
+   "tagline_kr": "Meta AI에게 무엇이든 물어보세요",
+   "image": "https://ph-files.imgix.net/1a722ed7-03af-40d6-86ca-8d70e0602a17.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://www.meta.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Chatbots"
+   ],
+   "upvotes": 120,
+   "comments_count": 2,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Meta AI는 Meta의 최신 Llama 대형 언어 모델과 Emu 이미지 생성 기술을 기반으로 일상 업무 지원, 무료 AI 이미지 생성, 질의응답을 제공하는 AI 어시스턴트입니다. 이번 5위 런칭(Muse Realtime Voice)은 Meta AI의 7번째 Product Hunt 출시로, AI 에이전트와 실시간 대화를 나눌 수 있는 음성-대-음성(speech-to-speech) 모델을 새롭게 공개했습니다. 이미 Muse의 음성 기능을 구동하고 있으며, 이제 개발자들도 Meta Model API를 통해 직접 활용할 수 있습니다. 특히 복잡한 질문은 대화를 끊지 않은 채 텍스트 백엔드(Muse 텍스트 모델 또는 자체 에이전트)에 비동기 위임해 다음 응답 시 결과를 전달하는 방식과 빠른 추론(Fast Thinking) 기능이 핵심 특징으로 소개되었습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/meta-ai",
+   "comment_summary": "헌터 Rohan Chaubey가 Muse Realtime Voice의 비동기 위임과 빠른 추론(Fast Thinking), Meta Model API 개방 소식을 핵심 요약으로 소개했습니다. 그 외 수집된 댓글 3건은 이번 런칭 댓글이 아니라 과거 Meta AI 및 Llama 3 활용 경험을 남긴 기존 제품 리뷰(2개월~2년 전)로 구성되어 있습니다.",
+   "warnings": [
+    "top5.json의 런칭명(Muse Realtime Voice)과 compact 데이터(부모 제품 페이지 Meta AI) 간 메타데이터 불일치가 있음",
+    "top5.json의 comments_count는 2이나 compact comments에는 과거 리뷰 3건(2mo~2yr ago)이 포함되어 총 4건임",
+    "is_maker=true 댓글이 없어 maker가 빈 배열임"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Meta just released **Muse Realtime Voice**, a speech-to-speech model for conversations with an AI agent. It already powers voice in Muse, and developers can now use it through the Meta Model API. **What stood out to me:** 🧠 Asynchronous delegation. For harder questions it hands the work to a text backend (a Muse text model or your own agent) while the conversation continues. The result comes back at the next response, so it doesn't talk over you. ⚡ Fast Thinking. It does some simple rea",
+     "kr": "헌터 📌 Meta가 AI 에이전트와 대화할 수 있는 음성-대-음성(speech-to-speech) 모델 **Muse Realtime Voice**를 방금 공개했습니다. 이미 Muse의 음성 기능을 구동하고 있으며, 이제 개발자도 Meta Model API를 통해 사용할 수 있습니다. **눈에 띈 점:** 🧠 비동기 위임(Asynchronous delegation). 어려운 질문의 경우 대화를 계속 이어가면서 텍스트 백엔드(Muse 텍스트 모델이나 자체 에이전트)에 작업을 넘깁니다. 결과는 다음 응답 때 돌아오므로 사용자의 말을 끊고 덮어쓰지 않습니다. ⚡ 빠른 사고(Fast Thinking). 간단한 추론을 수행합니다(원문 일부 생략)."
+    },
+    {
+     "author": "Marco Pascalini",
+     "is_maker": false,
+     "text": "used Meta AI to build Formalini •6 reviews Used Muse AI as I was developing the V2 of https://www.producthunt.com/products/formalini and happy with the way it works although didn't help on the users actually voting for my app .. lol. Curious about how it handles the privacy and prompt injection. Helpful 108 views2mo ago",
+     "kr": "Formalini 구축에 Meta AI를 사용함 • 리뷰 6개 — https://www.producthunt.com/products/formalini V2를 개발할 때 Muse AI를 사용했고 작동 방식에 만족했습니다. 물론 사용자들이 제 앱에 실제로 투표하게 만드는 데는 도움이 안 됐지만요 ㅎㅎ. 프라이버시와 프롬프트 인젝션을 어떻게 처리하는지 궁금합니다. (도움됨 · 조회수 108 · 2개월 전)"
+    },
+    {
+     "author": "Rizvi Iqbal",
+     "is_maker": false,
+     "text": "used Meta AI to build Internet.io •9 reviews We used this for of the answer generators. Helpful 160 views1yr ago",
+     "kr": "Internet.io 구축에 Meta AI를 사용함 • 리뷰 9개 — 답변 생성기 중 하나로 이것을 사용했습니다. (도움됨 · 조회수 160 · 1년 전)"
+    },
+    {
+     "author": "Gersom",
+     "is_maker": false,
+     "text": "used Meta AI to build Nora •3 reviews Built on top of meta's llama 3 Helpful 146 views2yr ago View all",
+     "kr": "Nora 구축에 Meta AI를 사용함 • 리뷰 3개 — Meta의 Llama 3를 기반으로 구축했습니다. (도움됨 · 조회수 146 · 2년 전 · 모두 보기)"
+    }
+   ],
+   "slug": "meta-ai"
+  }
+ ]
+}
