@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-21</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-21 · Top 5 · 수집 댓글 48개 · 수집 2026-12-21 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-21",
+ "collected_at": "2026-12-21 12:30 KST",
+ "summary": "오늘 Top 5는 AI 데이터베이스(zizka.ai), 음성 에이전트(Fish Audio), MCP 기반 일정 자동화(Morgen), 위성 인텔리전스(Aureum) 등 AI 인프라·실무 도구 4종과 감성 소셜 오디오(Rebound Mixtape) 1종으로 구성되었습니다. 댓글에서는 단순한 출시 축하를 넘어 ISO·SOC 2 인증과 싱글 테넌트 배포, 캘린더 제목 비공개 여부, 위치 프라이버시 등 보안·권한 경계를 따지는 질문이 공통으로 두드러졌습니다. 동시에 멀티 에이전트 오류 추적, MCP 주간 활성 도입률, 8kHz 통화 소음 환경의 발화 전환 임계값 등 실제 운영 현장에서의 신뢰성과 기술 검증에 관심이 집중되었습니다.",
+ "notable": [
+  {
+   "slug": "zizka-ai",
+   "why": "핀테크·헬스케어 등 규제 산업에서 요구하는 ISO 27001·SOC 2 대응 여부와 멀티 에이전트 오류 역추적 방식에 대해 실무자들의 구체적인 질문이 이어지며 200표로 1위를 차지했습니다. 메이커가 고객 자체 클라우드 내 싱글 테넌트 배포와 기존 에이전트 프레임워크·MCP 연동, 오픈소스 무료 셀프 호스팅을 직접 제시해 에이전트 컴플라이언스 수요에 현실적인 해법을 보여주었습니다."
+  },
+  {
+   "slug": "morgen",
+   "why": "선공개 한 달 만에 전체 사용자의 15%가 매주 반복 사용 중이라는 점을 메이커가 댓글에서 직접 확인해, 다수 MCP 제품 중 드물게 실질적인 리텐션을 입증했습니다. 또한 복수 캘린더 연동 시 일정 제목 노출 여부까지 투명하게 답하며 다중 캘린더·태스크 통합 워크플로에 대한 높은 호응을 끌어냈습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "zizka.ai",
+   "tagline_en": "Open-source compliance database for AI agents",
+   "tagline_kr": "AI 에이전트를 위한 오픈소스 컴플라이언스 데이터베이스",
+   "image": "https://ph-files.imgix.net/bd6cd176-b5f7-4080-af96-dff3c94e63cf.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=293",
+   "website": "https://zizka.ai/&utm_source=producthunt",
+   "categories": [
+    "AI Databases"
+   ],
+   "upvotes": 200,
+   "comments_count": 63,
+   "maker": [
+    "Mir Arshad Ali Talpur",
+    "Saad Amjad"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "zizka.ai가 두 번째 런치로 선보인 ZizkaDB는 AI 에이전트를 위해 설계된 오픈소스 컴플라이언스 데이터베이스입니다. EU AI Act, DORA, GDPR 등 유럽을 비롯한 규제 산업 환경에 맞춰 감사 추적(audit trail) 기능을 기본으로 내장했습니다. 에이전트의 읽기·쓰기 작업과 의사결정 과정을 변조 방지 로그로 기록하며, 문제 발생 시 why(), at(), log_change() 등을 통해 여러 에이전트에 걸친 인과관계와 당시 인지 상태를 역추적할 수 있습니다. LangChain, LangGraph, CrewAI, LiveKit 전용 패키지와 OpenClaw 플러그인을 지원하고 Python·TypeScript SDK 및 MCP 연동도 제공해 기존 에이전트 워크플로에 손쉽게 통합됩니다. 오픈소스 셀프 호스팅은 무료로 이용할 수 있으며, 기업 환경에서는 고객 자체 클라우드 내 싱글 테넌트 배포와 1개월 무료 체험이 포함된 클라우드 버전도 제공합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/zizka-ai",
+   "comment_summary": "메이커 팀이 EU AI Act·GDPR·DORA 대응을 위한 에이전트 네이티브 감사 DB로서 ZizkaDB의 비전을 소개하며 활발한 질의응답을 이끌었습니다. 핀테크·헬스케어 분야의 ISO 27001/SOC 2 인증 대응, 기존 프레임워크 연동과 가격, 멀티 에이전트 오류 역추적 방식, 읽기 작업 감사 기록 여부 등 실무적인 질문이 이어졌습니다. 이에 메이커들은 싱글 테넌트 배포, SDK·MCP 연동, why()/at() 기반 인과관계 추적 및 읽기·쓰기 통합 로깅 기능을 구체적으로 답변했습니다.",
+   "warnings": [
+    "제품 대표 페이지 메타데이터 수집됨(실제 런치명: ZizkaDB)"
+   ],
+   "comments": [
+    {
+     "author": "Mir Arshad Ali Talpur",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! 👋 Thanks to @fmerian for hunting ZizkaDB! I'm Mir, founder of Zizka AI, and excited to introduce **ZizkaDB, an open-source, agent-native compliance database.** We believe AI agents shouldn't just be productive; they should be **accountable, auditable, and compliant by design.** With regulations like the **EU AI Act, DORA, and GDPR** making AI governance, transparency, traceability, and accountability increasingly important, compliance can no longer be an afterthought. Zizkadb",
+     "kr": "📌 안녕하세요 Product Hunt! 👋 ZizkaDB를 헌팅해 주신 @fmerian 님께 감사드립니다! 저는 Zizka AI의 창업자 Mir이며, **오픈소스 에이전트 네이티브 컴플라이언스 데이터베이스인 ZizkaDB**를 소개하게 되어 기쁩니다. 저희는 AI 에이전트가 단순히 생산적일 뿐만 아니라 **설계 단계부터 책임감 있고, 감사 가능하며, 규정을 준수해야 한다**고 믿습니다. **EU AI Act, DORA, GDPR** 같은 규제로 인해 AI 거버넌스, 투명성, 추적 가능성, 책임성이 점점 더 중요해지는 지금, 컴플라이언스는 더 이상 사후 대응에 머물 수 없습니다. ZizkaDB..."
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Hunter S/O for the launch, keep up the great work. 🇪🇺/acc",
+     "kr": "헌터로서 런치를 응원합니다, 앞으로도 멋진 작업 계속해 주세요. 🇪🇺/acc"
+    },
+    {
+     "author": "Ranjith Raja R",
+     "is_maker": false,
+     "text": "While introducing a new product or service into the system for Fintech, Health care verticals; One usual question from our customers would be- What are all the compliance framework like ISO or SOC that is supported for this? They need to submit these certifications to their internal commitee. Can you let us know some details around this area?",
+     "kr": "핀테크나 헬스케어 분야 시스템에 새로운 제품이나 서비스를 도입할 때 고객들이 늘 묻는 질문이 있습니다. ISO나 SOC 같은 컴플라이언스 프레임워크 중 어떤 것들을 지원하나요? 내부 위원회에 이런 인증 자료를 제출해야 하거든요. 이 부분에 대해 자세히 알려주실 수 있을까요?"
+    },
+    {
+     "author": "Mir Arshad Ali Talpur",
+     "is_maker": true,
+     "text": "@ranjith\\_raja\\_r Enterprise runs as a single-tenant deployment inside your own cloud account, so your data never leaves your environment. It sits under the ISO 27001 or SOC 2 controls your committee has already approved, which makes the vendor review much smaller. ZizkaDB also produces the evidence those audits ask for: tamper-evident logs, access logs, records of every change, and read-only auditor access. We provide a DPA and complete security questionnaires for your committee.",
+     "kr": "@ranjith_raja_r 엔터프라이즈 버전은 고객 자체 클라우드 계정 내부에 싱글 테넌트로 배포되므로 데이터가 외부 환경으로 전혀 나가지 않습니다. 이미 위원회가 승인한 ISO 27001이나 SOC 2 통제 범위 안에서 동작하기 때문에 벤더 심사 부담이 크게 줄어듭니다. 또한 ZizkaDB는 감사에 필요한 증빙 자료인 변조 방지 로그, 접근 로그, 모든 변경 이력, 감사자 전용 읽기 전용 접근 권한을 직접 생성해 줍니다. 위원회 제출용 DPA와 보안 설문서 작성도 지원합니다."
+    },
+    {
+     "author": "Magdalena Okorie",
+     "is_maker": false,
+     "text": "Looks interesting. Can I integrate this easily in an existing agent framework and what does it cost?",
+     "kr": "흥미로워 보이네요. 기존 에이전트 프레임워크에 쉽게 통합할 수 있나요? 그리고 비용은 어떻게 되나요?"
+    },
+    {
+     "author": "Mir Arshad Ali Talpur",
+     "is_maker": true,
+     "text": "@magdalena\\_okorie Hi Magadena, Yes you can integrate it to your agent very easily via mcp or simply choosing any SDK of your choice , from cloud version its even simpler, no cost for Open-source , its completely free, cloud version also offer 1 month free trial",
+     "kr": "@magdalena_okorie 안녕하세요 Magdalena 님, 네! MCP를 통하거나 원하시는 SDK를 선택해 기존 에이전트에 아주 쉽게 연동할 수 있고, 클라우드 버전은 더욱 간편합니다. 오픈소스는 완전히 무료이며, 클라우드 버전도 1개월 무료 체험을 제공합니다."
+    },
+    {
+     "author": "Saad Amjad",
+     "is_maker": true,
+     "text": "@magdalena\\_okorie Yes, it's easy to add to an existing agent. We have ready packages for LangChain, LangGraph, CrewAI and LiveKit, plus a plugin for OpenClaw. For anything else, you can use our Python or TypeScript SDK, or connect through MCP. It's free to self-host. https://github.com/ZIZKA-AI-SL/ZizkaDB",
+     "kr": "@magdalena_okorie 네, 기존 에이전트에 손쉽게 추가할 수 있습니다. LangChain, LangGraph, CrewAI, LiveKit용 패키지가 바로 준비되어 있고 OpenClaw용 플러그인도 있습니다. 그 외 환경에서는 Python이나 TypeScript SDK를 쓰거나 MCP로 연결하시면 됩니다. 셀프 호스팅은 무료입니다. https://github.com/ZIZKA-AI-SL/ZizkaDB"
+    },
+    {
+     "author": "Miloš Živanović",
+     "is_maker": false,
+     "text": "Amazing. If something goes wrong in a workflow with several agents, can you walk us through how a team would track it down and fix it with ZizkaDB?",
+     "kr": "멋지네요. 여러 에이전트가 협업하는 워크플로에서 문제가 발생했을 때, 팀이 ZizkaDB로 원인을 추적하고 수정하는 과정을 설명해 주실 수 있을까요?"
+    },
+    {
+     "author": "Mir Arshad Ali Talpur",
+     "is_maker": true,
+     "text": "@zzmilos Thank you! Start with the bad decision and call why() on it. It follows the causal chain back through every agent involved, because messages between agents are linked in both agents' chains, so you see exactly which agent, input or tool result started the problem. at() shows what that agent knew at that moment, and log\\_change() history shows whether a prompt or model change caused it. To fix it, correct the wrong fact with supersedes and record everything in an incident; verify\\_chain(",
+     "kr": "@zzmilos 감사합니다! 잘못된 의사결정 지점에서 why()를 호출하는 것으로 시작하면 됩니다. 에이전트 간 메시지가 양쪽 에이전트의 체인에 모두 연결되어 있어 관련된 모든 에이전트를 거슬러 인과관계를 추적하므로, 어떤 에이전트·입력·도구 결과에서 문제가 시작됐는지 정확히 확인할 수 있습니다. at()으로 해당 시점에 에이전트가 알고 있던 정보를 보고, log_change() 이력으로 프롬프트나 모델 변경이 원인이었는지 파악합니다. 수정할 때는 supersedes로 잘못된 사실을 바로잡고 모든 내용을 인시던트로 기록하며, verify_chain(..."
+    },
+    {
+     "author": "Mohamed Khairy",
+     "is_maker": false,
+     "text": "does the audit trail record what the agent read as well as what it wrote? in a regulated setting a read of the wrong record is the thing I'd want in the log.",
+     "kr": "감사 추적 기능에 에이전트가 쓴 내용뿐만 아니라 읽은 내용도 기록되나요? 규제 환경에서는 잘못된 레코드를 조회한 사실 자체가 로그에 꼭 남아야 하거든요."
+    },
+    {
+     "author": "Mir Arshad Ali Talpur",
+     "is_maker": true,
+     "text": "@mohamed\\_khairy\\_5i That's exactly the level of visibility we're aiming for with ZizkaDB. Both read and write operationsshould beauditable, because accessing thewrong record can be just as serious as modifying it and usually read record is causally linked with next event or action.",
+     "kr": "@mohamed_khairy_5i 바로 그 수준의 가시성이 ZizkaDB가 지향하는 목표입니다. 잘못된 레코드에 접근하는 것만으로도 수정 못지않게 심각할 수 있고, 보통 조회한 레코드가 다음 이벤트나 행동과 인과적으로 이어지기 때문에 읽기·쓰기 작업 모두 감사 가능해야 합니다."
+    },
+    {
+     "author": "Rohit Kushwaha",
+     "is_maker": false,
+     "text": "@arshad\\_talpur Congrats on your PH launch! Can I track multiple agents at once?",
+     "kr": "@arshad_talpur PH 런치 축하합니다! 여러 에이전트를 한 번에 추적할 수 있나요?"
+    }
+   ],
+   "slug": "zizka-ai"
+  },
+  {
+   "rank": 2,
+   "name": "Morgen",
+   "tagline_en": "Where time for your work+life+hustle are managed, your way.",
+   "tagline_kr": "일·일상·사이드 프로젝트의 시간을 나만의 방식으로 관리하는 곳",
+   "image": "https://ph-files.imgix.net/d0c77606-1ab0-4c7c-9afc-d38e0c0cfaa8.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://www.morgen.so/&utm_source=producthunt",
+   "categories": [
+    "Productivity",
+    "Calendar apps",
+    "Scheduling software",
+    "Automation tools"
+   ],
+   "upvotes": 171,
+   "comments_count": 14,
+   "maker": [
+    "Jim Hartung",
+    "Lambert de beru"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Morgen은 캘린더, 작업 관리 도구, 타임 블로킹, 일정 조율 기능을 하나로 통합해 사용자의 방식대로 시간을 관리하도록 돕는 스마트 캘린더 플랫폼입니다. 이번 4번째 런치로 공개된 Morgen MCP는 별도의 API 키 없이 단 한 번의 연결로 Google, Outlook, Apple 등 개인·업무용 다중 캘린더와 Notion·Linear·Todoist 등의 할 일을 AI 에이전트에 통합 연동합니다. Claude, ChatGPT, Cursor 등 MCP를 지원하는 앱에서 '우선순위에 맞춰 내 주간 일정을 재정리해 줘' 같은 자연어 요청으로 일정과 작업을 함께 다룰 수 있습니다. 또한 캘린더 자동화와 맞춤형 스마트 워크플로를 구축해 즐겨 쓰는 생산성 도구들과 유기적으로 연결할 수 있습니다. 한 달 전 선공개 이후 이미 전체 사용자의 15%가 매주 꾸준히 활용할 정도로 높은 실사용률을 기록하고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/morgen",
+   "comment_summary": "메이커가 여러 캘린더와 작업 관리 도구를 한 번에 연결하는 Morgen MCP의 출시 배경과 월간 15%의 주간 활성 도입률을 공유하며 주목을 받았습니다. 사용자들은 해당 지표가 실제 주간 반복 사용인지 확인하는 한편, 이벤트 제목 비공개 처리 여부, 읽기 전용 등 세분화된 권한 제어, 모든 캘린더의 가용 시간을 교차 확인해 딥워크를 배치하는지 등 실사용 시나리오를 질문했습니다. 전반적으로 캘린더와 태스크를 단일 MCP로 통합한 설계와 완성도에 긍정적인 반응이 이어졌습니다.",
+   "warnings": [
+    "제품 대표 페이지 메타데이터 수집됨(실제 런치명: Morgen MCP)"
+   ],
+   "comments": [
+    {
+     "author": "Jim Hartung",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt ✌️ Jim here, one of the makers of Morgen. I plan most of my week with Claude. But it reaches one calendar at a time, and I have six. Tasks are split across Notion and Linear too. Morgen MCP fixes that. One connection → all your calendars, personal and work (Google, Outlook, Apple and more), plus your tasks. Works in Claude, ChatGPT, Cursor or any MCP app. No API key. Try: \"Rearrange my week around my priorities.\" We launched it a month ago. It's already been adopted by 15% of ",
+     "kr": "📌 안녕하세요 Product Hunt ✌️ Morgen 메이커 중 한 명인 Jim입니다. 저는 주간 계획 대부분을 Claude로 세우는데, 기존에는 캘린더를 한 번에 하나씩만 연결할 수 있었고 저는 캘린더가 여섯 개나 됩니다. 할 일도 Notion과 Linear에 흩어져 있죠. Morgen MCP가 이를 해결합니다. 한 번의 연결로 개인·업무용 모든 캘린더(Google, Outlook, Apple 등)와 할 일을 한꺼번에 연동합니다. Claude, ChatGPT, Cursor 등 어떤 MCP 앱에서도 API 키 없이 동작합니다. \"우선순위에 맞춰 내 주간 일정을 재정리해 줘\"라고 입력해 보세요. 한 달 전에 선보였는데 벌써 전체 사용자의 15%가 도입했..."
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "@jim\\_hartung 15% of users in a month is the first real adoption number for an MCP ive seen here. is that people who connected it once or people using it every week?",
+     "kr": "@jim_hartung 한 달 만에 사용자 15% 도입이라니 여기서 본 MCP 중 처음으로 제대로 된 도입 수치네요. 한 번 연결만 해본 사람들인가요, 아니면 매주 사용하는 사람들인가요?"
+    },
+    {
+     "author": "Jim Hartung",
+     "is_maker": true,
+     "text": "@artem\\_fedorovich Weekly! That's people using it every week, not just connecting it once 🙌",
+     "kr": "@artem_fedorovich 매주 사용하는 기준입니다! 한 번 연결만 해본 게 아니라 매주 실제로 활용하는 사용자 수예요 🙌"
+    },
+    {
+     "author": "Yamac Bezirgan",
+     "is_maker": false,
+     "text": "Congrats on the launch! First thing I'd ask Claude is to find an hour that's free in two of my calendars. Can I share only the busy blocks from one of them and keep its event titles hidden?",
+     "kr": "런치 축하합니다! 제가 Claude에게 가장 먼저 물어볼 건 두 캘린더에서 공통으로 비어 있는 1시간을 찾아달라는 걸 텐데요. 그중 한 캘린더는 바쁜 시간대만 공유하고 일정 제목은 숨길 수 있나요?"
+    },
+    {
+     "author": "Jim Hartung",
+     "is_maker": true,
+     "text": "@yamacbezirgan once you connect those two calendars in Morgen, Claude will be able to access busy/free blocks as well as event titles!",
+     "kr": "@yamacbezirgan Morgen에 두 캘린더를 연결하면 Claude가 바쁨/비어 있음 시간대뿐만 아니라 일정 제목에도 접근할 수 있게 됩니다!"
+    },
+    {
+     "author": "Ms. Harita Kanuri",
+     "is_maker": false,
+     "text": "Six calendars is so real — “rearrange my week around my priorities” is exactly what I'd ask first. Are those phone widgets something anyone can try, or is the cat still in experiment mode? 😄",
+     "kr": "캘린더 여섯 개 완전 공감되네요 — “우선순위에 맞춰 내 주간 일정을 재정리해 줘”가 딱 제가 처음 물어볼 말이에요. 그 폰 위젯은 누구나 써볼 수 있나요, 아니면 고양이는 아직 실험 모드인가요? 😄"
+    },
+    {
+     "author": "Jim Hartung",
+     "is_maker": true,
+     "text": "@ms\\_harita\\_kanuri the cat is absolutely ready to use ahah",
+     "kr": "@ms_harita_kanuri 고양이도 바로 사용하실 수 있게 완벽히 준비됐습니다 하하"
+    },
+    {
+     "author": "Luigi Pederzani",
+     "is_maker": false,
+     "text": "Congrats on the launch, the MCP quality is high!",
+     "kr": "런치 축하합니다, MCP 완성도가 정말 높네요!"
+    },
+    {
+     "author": "Jim Hartung",
+     "is_maker": true,
+     "text": "@pederzh thanks Luigi! 🙌",
+     "kr": "@pederzh 감사합니다 Luigi 님! 🙌"
+    },
+    {
+     "author": "Lambert de beru",
+     "is_maker": true,
+     "text": "Morgen is so BACK !!!! Lfg",
+     "kr": "Morgen 제대로 돌아왔다!!!! 가보자고"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "calendar and tasks in one MCP makes a lot of sense, most setups I have seen split those and the agent gets confused. are the permissions granular enough to let it read my calendar but not move or delete events?",
+     "kr": "캘린더와 할 일을 하나의 MCP로 묶은 게 정말 합리적이네요. 그동안 본 대부분의 구성은 둘이 분리돼 있어서 에이전트가 혼란스러워하곤 했거든요. 캘린더 읽기만 허용하고 일정 이동이나 삭제는 막을 수 있을 만큼 권한이 세분화되어 있나요?"
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Likely AI Seeing all my calendars from Google, Outlook and iCloud in one place while Claude or ChatGPT reads tasks from Todoist and Linear is a combination I have not seen in other MCP servers. If the AI blocks deep work every morning, does it actually check availability across every connected calendar before it adds the event?",
+     "kr": "Google, Outlook, iCloud 캘린더를 한곳에서 보면서 동시에 Claude나 ChatGPT가 Todoist와 Linear의 할 일까지 읽는 조합은 다른 MCP 서버에서 본 적이 없네요. AI가 매일 아침 딥워크 시간을 잡을 때, 일정을 추가하기 전에 연결된 모든 캘린더의 가용 여부를 실제로 확인하나요?"
+    }
+   ],
+   "slug": "morgen"
+  },
+  {
+   "rank": 3,
+   "name": "Aureum",
+   "tagline_en": "Talk to satellites. Track what’s really happening on Earth.",
+   "tagline_kr": "위성과 대화하고, 지구에서 실제로 일어나는 일을 추적하세요.",
+   "image": "https://ph-files.imgix.net/acbcfcf7-f18a-41de-a089-8f85f6a4fd70.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://aureum-eo.ai/&utm_source=producthunt",
+   "categories": [],
+   "upvotes": 134,
+   "comments_count": 54,
+   "maker": [
+    "Michael Golden",
+    "James Effarah",
+    "Ariel"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Aureum은 항만, 공장, 광산, AI 데이터 센터 등 관심 있는 실제 현장의 상황을 위성 데이터로 직접 질문하고 파악할 수 있는 위성 인텔리전스 플랫폼입니다. 인터넷 텍스트만 읽는 기존 AI나 오래된 지도 위에 원시 데이터만 표시하는 기존 지도 서비스와 달리, 최신 위성 영상을 바탕으로 현실 세계의 변화를 분석해 답을 제공합니다. 항공우주 및 지리공간 엔지니어들로 구성된 팀이 그동안 100만 달러 이상의 정부·대기업 계약과 복잡한 구식 UI에 갇혀 있던 위성 정보 분석을 일반 사용자와 민간 기업도 쉽게 쓸 수 있도록 대중화했습니다. 건설, 부동산, 태양광 발전 부지 점검, 인프라 모니터링, 물리적 자산 관리 등 현장 방문이나 드론 촬영이 필요했던 업무를 훨씬 빠르고 저렴하게 대체할 수 있습니다. 주소조차 없는 사막의 AI 데이터 센터처럼 접근이 어려운 원격 시설까지 좌표 기반으로 추적할 수 있도록 지리공간 머신러닝 모델을 고도화하고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/aureum-3",
+   "comment_summary": "창업자와 공동 창업자가 정부·군사 영역에 독점돼 있던 위성 인텔리전스를 대중화하려는 문제의식을 공유했고, 헌터와 팀원들이 지리공간 AI 시장의 공백을 강조하며 호응했습니다. 커뮤니티에서는 정부·군 대상 B2G 여부, 태양광 부지 조사 등 현장 방문을 대체할 만한 해상도 수준, 저널리즘 외 실제 활용 사례 등에 대한 질문이 이어졌습니다. 메이커들은 일반·민간 중심 접근을 분명히 하며 건설·인프라·원격 AI 데이터 센터 모니터링 등 다양한 실무 적용 가능성을 상세히 설명했습니다.",
+   "warnings": [
+    "categories 비어 있음(설명 내 런치 태그: Analytics, Artificial Intelligence, Maps)"
+   ],
+   "comments": [
+    {
+     "author": "Michael Golden",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, I'm Michael, an aerospace engineer and the founder of Aureum. I've spent most of my career around aircraft and satellites, and what has always annoyed me about the space industry is how little of it reaches normal people. Satellites photograph every port, mine and building site on Earth every few days, and it blows my mind (and pisses me off) that we've got the ability to see and understand basically anything in the real world in near real time, and yet basically nobody (outsi",
+     "kr": "📌 안녕하세요 Product Hunt, 항공우주 엔지니어이자 Aureum 창업자인 Michael입니다. 커리어 대부분을 항공기와 위성 분야에서 보냈는데, 우주 산업에서 늘 불만이었던 점은 그 혜택이 일반 사람들에게 거의 닿지 않는다는 것이었습니다. 위성은 며칠마다 지구상의 모든 항만, 광산, 건설 현장을 촬영하며 현실 세계의 거의 모든 것을 준실시간으로 보고 이해할 수 있는 기술이 이미 있는데도, 정작 이를 쓰는 사람이 거의 없다는 점이 놀랍고(또 화가 나기도)..."
+    },
+    {
+     "author": "James Effarah",
+     "is_maker": true,
+     "text": "Hey Product Hunt! 👋 I'm **James Effarah**, Co-Founder & Product/Growth Lead at Aureum. A massive thank you to @RohanRecommends for hunting us, to the Product Hunt team, and to everyone jumping into this thread. For 40+ years, satellite intel was locked behind $1M+ government and enterprise contracts and clunky Windows '98 UX. You still had to spend hours diving into 15 tabs of research, expensive imagery that took hours or days to order, and grainy pixels you had to decode by hand. We decided to",
+     "kr": "안녕하세요 Product Hunt! 👋 저는 Aureum의 공동 창업자이자 프로덕트·그로스 리드인 **James Effarah**입니다. 헌팅해 주신 @RohanRecommends 님, Product Hunt 팀, 그리고 이 스레드에 참여해 주신 모든 분께 깊이 감사드립니다. 지난 40년 넘게 위성 인텔리전스는 100만 달러 이상의 정부·대기업 계약과 투박한 윈도우 98 스타일 UX 뒤에 갇혀 있었습니다. 여전히 15개의 탭을 열어 몇 시간씩 조사하고, 주문에만 몇 시간에서 며칠이 걸리는 비싼 영상을 받아 거친 픽셀을 직접 해독해야 했죠. 저희는 이를..."
+    },
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter I'm thrilled to hunt @Aureum today! Many congratulations @golden3sh and @james\\_effarah1 :) **How I met the makers:** I first met James when he was working on another startup. He recently reached out when he joined Aureum. Michael (James's co-founder) is an aerospace engineer who has spent his career around aircraft and satellites. James leads product and growth. Together with Tom, Ariel and Della, they're a mix of geospatial and aerospace engineers and product people. They are a solid te",
+     "kr": "헌터로서 오늘 @Aureum을 소개하게 되어 정말 기쁩니다! @golden3sh 님과 @james_effarah1 님 진심으로 축하드립니다 :) **메이커들과의 인연:** James는 다른 스타트업에서 일할 때 처음 만났고, 최근 Aureum에 합류하며 연락을 주었습니다. 공동 창업자 Michael은 항공기와 위성 분야에서 경력을 쌓은 항공우주 엔지니어이고, James는 프로덕트와 그로스를 이끌고 있습니다. Tom, Ariel, Della와 함께 지리공간·항공우주 엔지니어 및 프로덕트 전문가들이 뭉친 탄탄한 팀..."
+    },
+    {
+     "author": "James Effarah",
+     "is_maker": true,
+     "text": "@golden3sh @rohanrecommends Thank you so much for believing in us. And I agree! It's refreshing to see something like us in product hunt (heavily biased), but what I found VERY interesting, was that as soon as the page launched, we were matched up to a bunch of \"related\" products. I took a look at them and almost **every single one was launched between 5-12 YEARS ago**! That says a lot about the market gap for geospatial intelligence products recently. **We're bringing Earth intelligence to the ",
+     "kr": "@golden3sh @rohanrecommends 저희를 믿어 주셔서 정말 감사합니다. 저도 동감합니다! (물론 사심이 듬뿍 담겼지만) Product Hunt에서 저희 같은 제품을 보는 게 참 신선한데, 아주 흥미로웠던 건 페이지가 열리자마자 추천된 '관련 제품'들을 살펴보니 **거의 대부분이 5~12년 전에 런칭된 제품들**이었다는 점입니다! 최근 지리공간 인텔리전스 제품 시장에 얼마나 큰 공백이 있었는지를 잘 보여 주죠. **저희는 지구 인텔리전스를..."
+    },
+    {
+     "author": "Michael Golden",
+     "is_maker": true,
+     "text": "@james\\_effarah1 yeah I noticed that too dude - interesting that there's literally **_nothing_** on here doing what we're trying to do",
+     "kr": "@james_effarah1 응 나도 그거 봤어 — 여기 우리가 하려는 걸 하는 제품이 말 그대로 **_하나도_** 없다는 게 흥미롭더라"
+    },
+    {
+     "author": "Ariel",
+     "is_maker": true,
+     "text": "@golden3sh @rohanrecommends @james\\_effarah1 not to say the gap in available geospatial data from satellites in that time frame didn't just double, it rised in an order of magnitude !",
+     "kr": "@golden3sh @rohanrecommends @james_effarah1 그 기간 동안 위성에서 확보 가능한 지리공간 데이터의 양이 단순히 두 배가 아니라 자릿수가 바뀔 정도로 폭발적으로 늘었다는 점도 빼놓을 수 없죠!"
+    },
+    {
+     "author": "Nuseir Yassin",
+     "is_maker": false,
+     "text": "Have any governments or military signed up yet? Or this product is B2C focused and they must be using very different specialized systems?",
+     "kr": "정부나 군 기관에서 이미 가입한 곳이 있나요? 아니면 이 제품은 B2C 중심이고 그쪽은 전혀 다른 전용 시스템을 쓰고 있나요?"
+    },
+    {
+     "author": "Michael Golden",
+     "is_maker": true,
+     "text": "@nuseir\\_yassin1 the second one mate. I actually come from that background myself (you can find me on linkedin here). The whole reason I wanted to build this was precisely BECAUSE the only people who really use satellite intelligence to its full potential are big governments and militaries, and honestly it pisses me off that nobody else gets the opportunity to use it. Most of the satellites in space today were paid for by regular people like you and me through our taxes (either directly funded g",
+     "kr": "@nuseir_yassin1 후자입니다. 사실 저 자신이 바로 그쪽 업계 출신이에요(링크드인에서 확인하실 수 있습니다). 이 제품을 만들고 싶었던 이유 자체가 위성 인텔리전스를 제대로 활용하는 주체가 거대 정부와 군뿐이라는 사실 때문이었고, 다른 누구도 쓸 기회를 얻지 못한다는 게 솔직히 화가 났습니다. 오늘날 우주에 떠 있는 위성 대부분은 우리 같은 일반 시민들이 낸 세금으로 만들어졌는데(정부가 직접 자금을 대거나..."
+    },
+    {
+     "author": "chukwuwezam Obanor",
+     "is_maker": false,
+     "text": "Hi @Aureum, this might be a super dumb question but im wondering what level of clarity of satellite images one can get? For certain industries where site inspections are a big part of delivering value - for example solar energy companies. They have to design mid - large sized systems in far away places. Would using @Aureum be a feasible alternative to a site visit, so they just get images of the place from different angles and can lay out a design the system with a fair degree of confidence?",
+     "kr": "안녕하세요 @Aureum, 아주 기초적인 질문일 수 있지만 위성 이미지의 선명도가 어느 수준까지 나오는지 궁금합니다. 예를 들어 태양광 에너지 기업처럼 현장 실사가 핵심 가치를 만드는 산업에서는 멀리 떨어진 지역에 중·대규모 시스템을 설계해야 하잖아요. @Aureum으로 여러 각도의 현장 이미지를 받아 상당한 신뢰도로 시스템 설계를 진행하는 등 현장 방문의 현실적인 대안이 될 수 있을까요?"
+    },
+    {
+     "author": "Michael Golden",
+     "is_maker": true,
+     "text": "@chukwuwezam\\_obanor dude 100% - that's not dumb at all! Actually, that kind of thing is exactly one of the use cases I had been building it in mind for - construction, real estate, infrastructure monitoring, physical asset management etc. All of them require someone putting boots on the ground to understand what's going on, or at the very least drone/helicopter inspections. Satellite imagery can do the same thing much quicker and an order of magnitude cheaper. I'd love for us to start building/",
+     "kr": "@chukwuwezam_obanor 100% 가능합니다, 전혀 기초적인 질문이 아니에요! 사실 건설, 부동산, 인프라 모니터링, 물리적 자산 관리 등 바로 그런 용도를 염두에 두고 제품을 만들어 왔습니다. 이런 분야는 모두 현황 파악을 위해 직접 현장에 나가거나 최소한 드론·헬리콥터 점검이 필요하죠. 위성 영상은 똑같은 일을 훨씬 빠르고 10분의 1 이하 비용으로 해낼 수 있습니다. 함께 만들어..."
+    },
+    {
+     "author": "James Effarah",
+     "is_maker": true,
+     "text": "@chukwuwezam\\_obanor This is also the exact use case we were further optimizing for a couple of weeks ago with our Founding Geospatial ML Engineer, @ariel\\_aureum . Not only will this become a much better solution that in person site visits, but for a lot of sites, they're not really easily accessible. For example, a lot of the AI Data Centers we track don't really have an address, they're just some coordinate way out in the desert. Furthermore, their \"main campus\" may be in one desolate locatio",
+     "kr": "@chukwuwezam_obanor 저희 파운딩 지리공간 ML 엔지니어 @ariel_aureum 과 몇 주 전부터 집중적으로 최적화하고 있던 바로 그 활용 사례입니다. 직접 현장 방문보다 훨씬 나은 해법이 될 뿐 아니라, 애초에 접근 자체가 쉽지 않은 현장도 많습니다. 예를 들어 저희가 추적하는 많은 AI 데이터 센터는 주소조차 없이 사막 한가운데 좌표만 있을 뿐입니다. 게다가 '메인 캠퍼스'가 황량한 한 지역에..."
+    },
+    {
+     "author": "Kumar Abhishek",
+     "is_maker": false,
+     "text": "From your existing user base, what are a few main use cases that you see people use this for? The one that I can think of is journalism, just general information querying out of curiosity. I would love to know from you how else your users are using the product. 🙂",
+     "kr": "기존 사용자층에서는 주로 어떤 용도로 제품을 활용하고 있나요? 제가 떠올린 건 저널리즘이나 호기심에 의한 일반 정보 조회 정도인데, 사용자들이 그 밖에 어떻게 쓰고 있는지 궁금합니다. 🙂"
+    }
+   ],
+   "slug": "aureum-3"
+  },
+  {
+   "rank": 4,
+   "name": "Fish Audio",
+   "tagline_en": "Expressive Text-to-Speech and Voice Cloning",
+   "tagline_kr": "풍부한 표현력의 텍스트 음성 변환 및 보이스 클로닝",
+   "image": "https://ph-files.imgix.net/2cc91bf8-2bbd-45c1-9950-c215f9c1f85b.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://fish.audio/&utm_source=producthunt",
+   "categories": [
+    "Text-to-Speech Software"
+   ],
+   "upvotes": 125,
+   "comments_count": 4,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Fish Audio는 So-VITS-SVC와 Bert-VITS2를 만든 오픈소스 팀이 개발한 감정 표현이 풍부한 텍스트 음성 변환(TTS) 및 보이스 클로닝 플랫폼입니다. 단 10초 분량의 오디오만으로 억양, 톤, 말버릇까지 자연스럽게 재현하는 보이스 클로닝 기능과 사실적인 리듬·감정 표현이 강점입니다. 이번 7번째 런치로 공개된 Fish Audio Realtime1-Mini는 실시간 전화 통화와 음성 대화를 위해 설계된 오픈 웨이트 풀 듀플렉스(full-duplex) 보이스 에이전트 스택입니다. 기존처럼 STT·LLM·VAD를 따로 이어 붙였을 때 발생하는 어색한 침묵과 '응', '아하' 같은 맞장구에 의한 오작동 끼어들기 문제를 인과적 스트리밍 오디오 인코더 기반의 통합 구조로 해결했습니다. 별도 VAD 없이 320ms 간격으로 발화 전환을 판단하는 ATD 방식을 채택해 실제 통화 소음 속에서도 자연스러운 턴테이킹을 지향합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/fish-speech",
+   "comment_summary": "헌터가 이번 런치인 Fish Audio Realtime1-Mini의 통합 풀 듀플렉스 구조와 기존 파이프라인 대비 개선점을 소개하며 스레드를 열었습니다. 개발자들은 별도 VAD 없이 320ms마다 평가하는 ATD 임계값의 조정 가능성, 저음질 8kHz 전화 오디오에서의 안정성, 24GB GPU 단일 카드에서 양자화 모델 구동 가능 여부 등 기술적 세부 사항을 집중 질문했습니다. 한편 Fish Audio를 실제 프로덕션 게이트웨이에 도입해 월 10억 토큰 이상 운영 중인 사용자의 호평 리뷰도 함께 공유되었습니다.",
+   "warnings": [
+    "제품 대표 페이지 메타데이터 수집됨(실제 런치명: Fish Audio Realtime1-Mini)",
+    "price_model 미기재",
+    "메이커 댓글 없음(is_maker=true 0건)",
+    "수집 댓글 수(5건)와 top5 comments_count(4건) 불일치"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 **Fish Audio Realtime1-Mini** is an open-weight full-duplex voice agent stack built for live phone calls and real-time spoken conversations. **Problem:** Traditional voice agent pipelines stitch together separate speech-to-text, LLM, and voice activity detection components, leading to awkward pauses, false interruptions on brief backchannels like \"uh-huh,\" and sluggish turn-taking under real call noise. **Solution:** A unified full-duplex stack that pairs a causal streaming audio encode",
+     "kr": "헌터 📌 **Fish Audio Realtime1-Mini**는 실시간 전화 통화와 음성 대화를 위해 구축된 오픈 웨이트 풀 듀플렉스 보이스 에이전트 스택입니다. **문제점:** 기존 보이스 에이전트 파이프라인은 음성 인식(STT), LLM, 음성 활동 감지(VAD) 구성 요소를 따로 이어 붙이기 때문에 어색한 침묵, \"어허\" 같은 짧은 맞장구에도 말을 끊는 오작동, 실제 통화 소음 환경에서의 느린 턴테이킹 문제가 발생합니다. **해결책:** 인과적 스트리밍 오디오 인코더를 결합한 통합 풀 듀플렉스 스택..."
+    },
+    {
+     "author": "Daniel Nwankwo",
+     "is_maker": false,
+     "text": "Could I use this to track the progress of a construction project over time? congratss !!",
+     "kr": "시간에 따른 건설 프로젝트 진행 상황을 추적하는 데 이걸 쓸 수 있을까요? 축하합니다!!"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Treating backchannels and third-person remarks as different from a real interruption is the part that matters most to me — that's where stitched-together pipelines feel robotic, even when each piece is fast. With ATD evaluating every 320 ms and no separate VAD, how tunable is that threshold for people who pause a lot mid-sentence?",
+     "kr": "맞장구나 제3자의 말을 실제 끼어들기와 구분해 처리하는 점이 제게는 가장 중요합니다. 각 단계가 아무리 빨라도 이어 붙인 파이프라인이 로봇처럼 느껴지는 지점이 바로 거기거든요. 별도 VAD 없이 ATD가 320ms마다 평가하는 구조에서, 문장 중간에 쉼이 많은 화자를 위해 임계값을 어느 정도까지 조정할 수 있나요?"
+    },
+    {
+     "author": "David Bacelj",
+     "is_maker": false,
+     "text": "Likely AI how does ATD hold up on crappy 8khz phone audio? not cutting off on uh-huh is exactly what kills most voice bots ive tried. also any chance a quantized build fits on one 24gb card",
+     "kr": "음질이 나쁜 8kHz 전화 오디오에서 ATD가 얼마나 잘 버티나요? \"어허\" 같은 말에 대화가 끊기지 않는 게 제가 써본 대부분 보이스 봇의 치명적인 약점이었거든요. 또 양자화 빌드가 24GB 그래픽카드 한 장에 들어갈 가능성도 있나요?"
+    },
+    {
+     "author": "Hang Huang",
+     "is_maker": false,
+     "text": "used Fish Audio to build InsForge •10 reviews fast performance (5)cost-effective (4)massive voice data (1)ultra-low latency (1) We evaluated a lot of TTS providers before making Fish Audio the default in InsForge’s model gateway. It came down to quality, speed, and reliability — and Fish Audio checked all three. Now we’re running it across 15,000+ developers and over 1B tokens/month, and it’s been rock solid. The thing that stands out most is the model quality — you can tell there’s real researc",
+     "kr": "InsForge 구축에 Fish Audio 사용 • 리뷰 10개 빠른 성능(5) 가성비(4) 방대한 음성 데이터(1) 초저지연(1) InsForge의 모델 게이트웨이 기본값으로 Fish Audio를 채택하기 전에 수많은 TTS 공급업체를 평가했습니다. 핵심 기준은 품질, 속도, 안정성이었고 Fish Audio가 세 가지를 모두 충족했습니다. 현재 15,000명 이상의 개발자와 월 10억 토큰 이상 규모로 운영 중인데 빈틈없이 안정적입니다. 가장 돋보이는 건 모델 품질로, 탄탄한 연구가 뒷받침되어 있다는 게 느껴..."
+    }
+   ],
+   "slug": "fish-speech"
+  },
+  {
+   "rank": 5,
+   "name": "Rebound Mixtape",
+   "tagline_en": "Make a mixtape for someone, or for the whole world",
+   "tagline_kr": "소중한 한 사람을 위해, 혹은 온 세상을 위해 만드는 믹스테이프",
+   "image": "https://ph-files.imgix.net/470f290d-6c14-42a9-bfae-264ba9b5636c.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://joinrebound.co/en/mixtape&utm_source=producthunt",
+   "categories": [
+    "Social audio apps",
+    "Mobile editing apps",
+    "Social Networking"
+   ],
+   "upvotes": 104,
+   "comments_count": 9,
+   "maker": [
+    "Stephane"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Rebound Mixtape는 링크 하나로 금세 잊히는 일반 플레이리스트 대신, 정성껏 곡을 고르고 순서를 구성하던 카세트 믹스테이프의 감성을 iPhone으로 되살린 소셜 음악 앱입니다. 각각 30분 분량의 A면과 B면으로 테이프를 구성하고, 직접 녹음한 헌정 메시지와 커스텀 커버 디자인을 더해 특별한 한 사람에게 선물하거나 전 세계에 공개할 수 있습니다. 스킵 버튼 없이 순서대로 감상하는 방식을 채택해 수록곡 하나하나에 온전히 집중할 수 있으며, Apple Music 구독자는 전곡 재생을, 비구독자도 헌정 음성과 자체 오디오 전곡 및 30초 미리듣기를 이용할 수 있습니다. 테이프가 재생될 때마다 제작자 전용 지도 위에 도시 단위 불빛이 켜지고 누구에게서 누구로 전달되었는지 흐름을 확인할 수 있습니다. GPS나 위치 권한을 요구하지 않으며 청취자는 프로필에서 지도 표시를 비활성화해 익명 점으로만 나타낼 수 있도록 프라이버시도 배려했습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/rebound-mixtape",
+   "comment_summary": "창업자가 Product Hunt 전용 무료 공테이프 10개 프로모션 코드와 함께 카세트 믹스테이프의 감성을 되살린 기획 의도를 소개하며 따뜻한 호응을 얻었습니다. 사용자들은 스킵 불가 UX에 공감하면서 Apple Music 미구독자의 재생 방식, 공개 링크 재생 시 지도 표시 범위, 위치 프라이버시 처리 등에 대해 질문했습니다. 메이커는 30초 미리듣기와 타 스트리밍 서비스 확대 계획, 제작자 전용 전달 경로 지도, GPS 미사용 및 익명 표시 옵션을 명확히 안내했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Stephane",
+     "is_maker": true,
+     "text": "📌 **🎁 PRODUCT HUNT GIFT: 10 FREE BLANK TAPES** **Enter the code PRODUCTHUNT in the app settings.** Hi Product Hunt! I'm Stéphane, the founder of Rebound. Today we share music by sending a link. It takes two seconds, and it's forgotten just as fast. A mixtape was different: you spent an evening choosing the songs, their order, the cover, and when you gave it, it meant something. Rebound Mixtape brings that back on the iPhone. **Make your tape** * Two sides of 30 minutes. You choose every song and",
+     "kr": "📌 **🎁 PRODUCT HUNT 선물: 무료 공테이프 10개** **앱 설정에서 코드 PRODUCTHUNT를 입력하세요.** 안녕하세요 Product Hunt! Rebound 창업자 Stéphane입니다. 오늘날 우리는 링크 하나를 보내며 음악을 공유합니다. 단 2초면 끝나지만 그만큼 금세 잊히죠. 믹스테이프는 달랐습니다. 저녁 내내 곡과 순서, 커버를 고르며 정성을 들였고, 건네는 순간 특별한 의미가 담겼습니다. Rebound Mixtape는 그 감성을 iPhone으로 되살렸습니다. **나만의 테이프 만들기** * 각 30분 분량의 양면 구성. 모든 곡을 직접 고르고..."
+    },
+    {
+     "author": "Mannuel Ferreira",
+     "is_maker": false,
+     "text": "@stephanefromrebound wow this is an instant hit for me 🕺 🪩 great work. Hehe the first music I ever bought was Offspring Smash on tape.",
+     "kr": "@stephanefromrebound 와, 저한테는 보자마자 바로 취향 저격이네요 🕺 🪩 정말 잘 만드셨어요. 헤헤 제가 태어나서 처음 산 음반이 Offspring의 Smash 카세트테이프였거든요."
+    },
+    {
+     "author": "Digi Dinos",
+     "is_maker": false,
+     "text": "no skip button means track 7 finally gets heard haha. if the person getting the tape doesn't have Apple Music, what happens to those songs?",
+     "kr": "스킵 버튼이 없으니 7번 트랙도 드디어 빛을 보겠네요 하하. 테이프를 받은 사람이 Apple Music을 안 쓰면 그 곡들은 어떻게 되나요?"
+    },
+    {
+     "author": "Stephane",
+     "is_maker": true,
+     "text": "@digi\\_dinos Ha, exactly, track 7 finally gets its moment! Without Apple Music, they still get the whole tape: your voice dedication and your own audio files play in full, and the Apple Music songs play as 30-second previews. With a subscription, every song plays in full. And more streaming services are on the way.",
+     "kr": "@digi_dinos 하하 맞아요, 7번 트랙도 드디어 자기 차례를 맞았죠! Apple Music이 없어도 테이프 전체를 받아 볼 수 있습니다. 녹음한 헌정 메시지와 직접 올린 오디오 파일은 전곡 재생되고, Apple Music 수록곡은 30초 미리듣기로 재생됩니다. 구독 중이라면 모든 곡이 전곡 재생되며, 더 많은 스트리밍 서비스도 곧 추가될 예정입니다."
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Recording a dedication and designing the cover for a real side A and side B tape is such a nice excuse to make something for one person instead of another playlist. When I share a tape with the whole world, does the map light up only for people I sent it to, or for every play from the public link?",
+     "kr": "진짜 A면과 B면이 있는 테이프에 헌정 메시지를 녹음하고 커버를 디자인한다니, 또 하나의 플레이리스트가 아니라 한 사람을 위한 무언가를 만들 멋진 핑계가 되네요. 테이프를 전 세계에 공개하면 내가 직접 보낸 사람만 지도에 불이 켜지나요, 아니면 공개 링크로 재생된 모든 경우가 다 표시되나요?"
+    },
+    {
+     "author": "Stephane",
+     "is_maker": true,
+     "text": "@karimbenkeroum Every play counts: anyone who plays the tape in the app lights up the map, whether you sent it to them or someone passed it along. You even see who passed it to whom, so you can follow how far it travels. And the map is yours only: having the tape or its link doesn't give access to it.",
+     "kr": "@karimbenkeroum 모든 재생이 집계됩니다. 직접 보낸 사람이든 누군가에게 전달받은 사람이든 앱에서 테이프를 재생하면 지도에 불이 켜집니다. 누가 누구에게 전달했는지도 볼 수 있어서 테이프가 얼마나 멀리 퍼져 나가는지 따라가 볼 수 있어요. 그리고 지도는 오직 제작자 본인만 볼 수 있으며, 테이프나 링크를 갖고 있어도 지도에는 접근할 수 없습니다."
+    },
+    {
+     "author": "Stephane",
+     "is_maker": true,
+     "text": "@mykyta\\_chernenko Fair point, and it's something we care about. A few things on how it works: No GPS and no location permission: the map only shows the city, as estimated from the connection, never a precise position. Only the person who made the tape sees its map. Not the public, and not the people who have the tape or its link. And any listener can turn off \"Appear on maps\" in their profile: they then show up only as an anonymous dot in their city, with no name or photo. Thanks for the idea o",
+     "kr": "@mykyta_chernenko 타당한 지적이며 저희도 중요하게 생각하는 부분입니다. 작동 방식을 몇 가지 설명드리면, GPS나 위치 권한을 전혀 사용하지 않고 연결 정보로 추정한 도시 단위만 표시할 뿐 정확한 위치는 절대 나타내지 않습니다. 지도는 오직 테이프 제작자만 볼 수 있고, 대중이나 테이프·링크 보유자에게는 공개되지 않습니다. 또한 청취자는 프로필에서 \"지도에 표시\"를 끌 수 있으며, 그러면 이름이나 사진 없이 해당 도시의 익명 점으로만 표시됩니다. 아이디어 감사..."
+    }
+   ],
+   "slug": "rebound-mixtape"
+  }
+ ],
+ "disquiet": [
+  {
+   "slug": "we-focus-buddy",
+   "name": "We Focus Buddy",
+   "tagline": "무료 1:1 온라인 캠스터디, 진짜 사람과 각자 할 일 하기",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/we-focus-buddy",
+   "comment": "화상으로 낯선 파트너와 연결돼 각자 업무나 공부를 진행하는 바디더블링 도구로, 별도 비용 부담 없이 재택근무·독학 환경에서 집중 루틴을 유지하려는 수요에 맞춘 점이 돋보입니다."
+  },
+  {
+   "slug": "smartest-country",
+   "name": "Smartest Country",
+   "tagline": "국가 대표로 참여하는 실시간 1:1 상식 퀴즈 대결",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/smartest-country",
+   "comment": "사용자가 소속 국가를 선택해 다른 참가자와 실시간 상식 승부를 벌이는 웹 퀴즈 서비스로, 단순 퀴즈에 국가별 대항 구도를 결합해 짧은 세션에서도 경쟁 몰입도를 높인 구성이 흥미롭습니다."
+  },
+  {
+   "slug": "pro-a01f9a19-e7c8-43ec-b3c5-c1f6c03f6fef",
+   "name": "셀러마진 오토매퍼 Pro",
+   "tagline": "쿠팡·스마트스토어 정산 파일로 상품별 실제 마진 계산",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/pro-a01f9a19-e7c8-43ec-b3c5-c1f6c03f6fef",
+   "comment": "국내 주요 오픈마켓의 정산 내역을 불러와 상품 단위 순수익을 자동 산출하는 도구로, 수수료와 배송비 정산 구조가 복잡한 이커머스 셀러의 수작업 엑셀 정리를 직접 덜어준다는 점이 실용적입니다."
+  },
+  {
+   "slug": "68d19ee9-230d-47ee-a941-d6a71d6e734b",
+   "name": "증거금고",
+   "tagline": "카톡·계좌이체·스크린샷 기록을 브라우저에서 시간순 서증 패키지로 정리",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/68d19ee9-230d-47ee-a941-d6a71d6e734b",
+   "comment": "메신저 대화와 이체 내역 같은 분쟁 자료를 웹 브라우저 내에서 날짜별로 묶어 제출용 문서 형태로 정리해 주는 도구로, 개인이 소액 분쟁이나 법적 대응을 준비할 때 겪는 자료 편집 부담을 낮춘 점이 주목됩니다."
+  },
+  {
+   "slug": "crucigrid",
+   "name": "Crucigrid",
+   "tagline": "13개 언어 데일리 세계지도 크로스워드 웹 게임",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/crucigrid",
+   "comment": "세계 지리 요소를 접목한 일일 십자말풀이를 다국어로 제공하는 웹 퍼즐로, 다언어 지원을 통해 국내에 머물지 않고 글로벌 캐주얼 퍼즐 시장을 겨냥한 설계가 눈에 띕니다."
+  },
+  {
+   "slug": "snapcal-journal",
+   "name": "SnapCal Journal",
+   "tagline": "AI photo calorie and PFC tracker that adjusts for how you eat",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/snapcal-journal",
+   "comment": "음식 사진을 분석해 열량과 탄수화물·단백질·지방 비중을 기록하고 개인 식습관에 맞춰 보정하는 식단 관리 앱으로, 번거로운 수동 입력을 줄이면서 영양 균형 추적의 정확도를 높이려는 접근이 인상적입니다."
+  },
+  {
+   "slug": "hanpan-unlock",
+   "name": "한판풀기 (Hanpan Unlock)",
+   "tagline": "인스타·유튜브·틱톡을 열기 전에 팔굽혀펴기 10개를 해야 15분 잠금이 풀리는 모바일 웹앱. 설치 없이 링크로 바로, 카메라 영상은 기기 밖으로 전송되지 않아요.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/hanpan-unlock",
+   "comment": "숏폼·SNS 접속 전 간단한 맨몸 운동을 완료해야 이용 시간을 허용하는 습관 제어 웹앱으로, 온디바이스 카메라 처리로 프라이버시 우려를 줄이면서 디지털 디톡스와 신체 활동을 연결한 아이디어가 참신합니다."
+  },
+  {
+   "slug": "launchlint",
+   "name": "LaunchLint",
+   "tagline": "AI로 만든 Next.js·Supabase 앱 출시 전 보안 자가점검 CLI. RLS 꺼짐·새어 나온 키·인증 없는 admin 라우트·취약한 next 버전을 file:line 패치와 함께 잡습니다. 로컬 실행·MIT.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/launchlint",
+   "comment": "Next.js와 Supabase 기반 프로젝트의 접근 제어 누락이나 키 노출 등 주요 보안 취약점을 로컬에서 진단하고 수정 위치까지 제안하는 오픈소스 CLI로, 바이브 코딩으로 빠르게 만든 웹 서비스의 배포 전 검증 수요를 정확히 겨냥합니다."
+  },
+  {
+   "slug": "adsp",
+   "name": "ADsP 합격 패턴",
+   "tagline": "책 없이 패턴만 외워서 60점 넘기는 ADsP 기출 예상문제 앱",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/adsp",
+   "comment": "데이터분석 준전문가 자격증의 빈출 유형을 중심으로 기출·예상 문제를 반복 학습하게 설계한 앱으로, 두꺼운 이론서 대신 단기 합격선에 맞춘 실전 학습 수요를 공략한 점이 명확합니다."
+  },
+  {
+   "slug": "searvo",
+   "name": "SEARVO",
+   "tagline": "챗GPT와 Gemini 답변에서 우리 브랜드의 언급률을 비교하고 경쟁사만 나온 답변을 찾아보세요.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/searvo",
+   "comment": "주요 생성형 AI 모델의 응답 속에서 자사와 경쟁사의 노출 빈도 및 누락 질의를 분석하는 도구로, 검색 트래픽이 AI 답변으로 이동하는 흐름 속에서 브랜드 가시성을 정량화하려는 마케터에게 유용합니다."
+  },
+  {
+   "slug": "troy",
+   "name": "Troy",
+   "tagline": "Claude Code와 Codex가 함께 쓰는 프로젝트 기억. 로컬 MCP 서버와 그래프 앱.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/troy",
+   "comment": "여러 AI 코딩 에이전트가 동일한 프로젝트 맥락을 공유하도록 로컬 MCP 서버와 지식 그래프 형태로 메모리를 관리하는 도구로, 에이전트를 바꿔 쓸 때마다 맥락이 단절되는 개발 워크플로의 불편을 해결하려는 시도가 돋보입니다."
+  },
+  {
+   "slug": "soundstickerhub",
+   "name": "SoundStickerHub",
+   "tagline": "사진, GIF, 짧은 영상으로 소리가 나는 스티커를 만드는 무료 웹 도구",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/soundstickerhub",
+   "comment": "이미지나 짧은 클립에 음성을 결합해 사운드 스티커를 제작하는 웹 유틸리티로, 별도 편집 프로그램 없이 밈이나 메신저 리액션 콘텐츠를 빠르게 만들 수 있어 진입 장벽이 낮습니다."
+  },
+  {
+   "slug": "deckvps",
+   "name": "DeckVPS",
+   "tagline": "Manage every VPS from your browser",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/deckvps",
+   "comment": "여러 가상 사설 서버를 터미널 대신 웹 브라우저 인터페이스로 통합 관리할 수 있게 해주는 도구로, 다수의 경량 서버를 운영하는 1인 개발자나 소규모 팀의 인프라 관리 동선을 단순화해 줍니다."
+  },
+  {
+   "slug": "whereismyhome",
+   "name": "WhereIsMyHome",
+   "tagline": "청약 조건·실거래 시세·정책대출을 한 화면에서 — 매일 갱신되는 청약 공고 맞춤 매칭 무료 웹앱",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/whereismyhome",
+   "comment": "주택 청약 자격과 주변 시세, 정책 금융 조건을 통합 조회하고 일일 공고를 개인 조건에 맞춰 필터링해 주는 서비스로, 여러 공공·부동산 사이트를 오가며 확인해야 하는 내 집 마련 탐색 과정을 한곳으로 모은 점이 편리합니다."
+  },
+  {
+   "slug": "e50db4bd-73ef-495c-acdc-b8c7690d3b81",
+   "name": "인생러너",
+   "tagline": "금수저부터 흙수저까지, 태어날 때 고른 수저가 인생 난이도를 바꾸는 인생 시뮬레이션 러너 게임",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/e50db4bd-73ef-495c-acdc-b8c7690d3b81",
+   "comment": "초기 배경 설정에 따라 플레이 난이도가 달라지는 러너형 시뮬레이션 게임으로, 한국에서 익숙한 사회 풍자 소재를 가벼운 아케이드 규칙에 녹여 직관적인 공감을 유도한 점이 눈길을 끕니다."
+  },
+  {
+   "slug": "pasteowl",
+   "name": "PasteOwl",
+   "tagline": "Clipboard manager for iPhone: everything you copy, kept as cards and found again in seconds. No account, no subscription.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/pasteowl",
+   "comment": "아이폰에서 복사한 내용을 카드 형태로 보관하고 빠르게 검색할 수 있는 클립보드 관리 앱으로, 계정 연동이나 정기 구독 없이 단순한 유틸리티 본연의 기능에 집중한 정책이 매력적입니다."
+  },
+  {
+   "slug": "replyonsite",
+   "name": "ReplyOnSite",
+   "tagline": "Live chat and AI customer support for any website",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/replyonsite",
+   "comment": "웹사이트에 손쉽게 삽입해 실시간 상담과 AI 자동 응대를 함께 운영할 수 있는 고객 지원 도구로, 별도 CS 조직을 두기 어려운 초기 스타트업이나 소상공인 사이트의 문의 대응 부담을 줄여줍니다."
+  },
+  {
+   "slug": "toolexo",
+   "name": "ToolExo",
+   "tagline": "Free online calculators and practical browser tools for math, business, SEO, text, PDF, images, and developer workflows. No signup required.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/toolexo",
+   "comment": "계산기, 문서·이미지 변환, SEO 및 개발 보조 등 일상적인 웹 유틸리티를 가입 절차 없이 제공하는 종합 도구 모음으로, 단발성 작업을 위해 여러 사이트를 찾는 수고를 줄여주는 접근성이 장점입니다."
+  },
+  {
+   "slug": "73a4bf2a-8046-4ec6-aaf2-633cf4a99676",
+   "name": "컴아파트",
+   "tagline": "회사까지 60분 이내, 내 예산에 맞는 아파트는 어디일까? 두 사람의 출근 시간과 실거래가를 함께 비교하는 아파트 검색 서비스",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/73a4bf2a-8046-4ec6-aaf2-633cf4a99676",
+   "comment": "맞벌이 가구처럼 직장 위치가 다른 두 사람의 통근 소요 시간과 주택 실거래 가격을 동시에 교차 필터링해 주는 부동산 탐색 서비스로, 기존 매물 플랫폼이 놓치기 쉬운 실제 주거 의사결정 기준을 정면으로 다뤘습니다."
+  },
+  {
+   "slug": "awardsads",
+   "name": "AwardsAds",
+   "tagline": "칸 라이언즈·D&AD·원쇼 등 글로벌 광고제 수상작을 우리말로 정리한 아카이브. 매주 목요일 실무에 쓸 캠페인 레퍼런스를 보냅니다.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/awardsads",
+   "comment": "해외 주요 크리에이티브 어워드 수상 캠페인을 한국어로 큐레이션하고 주간 뉴스레터로 전달하는 레퍼런스 아카이브로, 국내 광고·마케팅 실무자가 언어 장벽 없이 글로벌 사례를 꾸준히 학습하는 데 도움을 줍니다."
+  },
+  {
+   "slug": "kkotdabal",
+   "name": "꽃다발 (Kkotdabal)",
+   "tagline": "회원가입 없이 1분 만에 만드는 수채화 감성의 무료 온라인 롤링페이퍼",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/kkotdabal",
+   "comment": "수채화풍 디자인으로 지인들의 축하·응원 메시지를 손쉽게 모아 공유하는 웹 롤링페이퍼 서비스로, 로그인 장벽을 없애 기념일이나 송별회 등에서 다수가 부담 없이 참여할 수 있도록 설계했습니다."
+  },
+  {
+   "slug": "b71e9a03-2f0f-4310-84ac-9b1557b8b2cb",
+   "name": "최저가당",
+   "tagline": "쿠팡·네이버·알리·토스·오늘의집 인기 상품과 생필품·음료·과자 특가를 한 화면에서 비교하고, 10분마다 가격 변동을 자동 감시하는 무료 사이트",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/b71e9a03-2f0f-4310-84ac-9b1557b8b2cb",
+   "comment": "국내외 주요 커머스 플랫폼의 인기 품목과 생필품 할인 정보를 모아 짧은 주기로 가격 추이를 추적하는 비교 서비스로, 플랫폼별로 흩어진 핫딜을 일일이 확인해야 하는 소비자의 탐색 시간을 줄여줍니다."
+  },
+  {
+   "slug": "plainday",
+   "name": "Plainday",
+   "tagline": "제목과 날짜만 적는 달력. 체크한 할 일은 아래로 내려가요.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/plainday",
+   "comment": "복잡한 옵션 없이 일정명과 날짜 기록에 집중하고 완료 항목을 자동으로 하단 정렬하는 미니멀 캘린더 도구로, 기능이 과도한 생산성 앱에 피로감을 느끼는 사용자층에게 가볍게 쓰기 좋은 대안을 제시합니다."
+  },
+  {
+   "slug": "feea5bb7-0868-4772-a296-d9548f2ba7fd",
+   "name": "툴젤리",
+   "tagline": "설치·가입 없이 브라우저에서 바로 쓰는 무료 도구 128종, 이미지 압축부터 PDF 합치기까지",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/feea5bb7-0868-4772-a296-d9548f2ba7fd",
+   "comment": "이미지 처리와 PDF 병합 등 100여 종 이상의 파일·웹 유틸리티를 설치와 회원가입 없이 제공하는 브라우저 도구 플랫폼으로, 일상적인 문서·미디어 편집 작업을 한곳에서 빠르게 처리할 수 있는 점이 편리합니다."
+  },
+  {
+   "slug": "filesokay",
+   "name": "FilesOkay",
+   "tagline": "수백 가지 형식의 파일을 브라우저에서 무료로 변환·압축·편집하고, 대용량 파일은 클라우드 워크스페이스에서 처리하세요.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/filesokay",
+   "comment": "다양한 포맷의 파일 변환·압축·편집을 웹에서 지원하면서 대용량 작업은 클라우드 공간으로 연계하는 파일 처리 서비스로, 가벼운 로컬 작업과 무거운 파일 처리 수요를 한 흐름으로 묶은 구조가 실용적입니다."
+  },
+  {
+   "slug": "ttakmine",
+   "name": "딱지뢰 (TtakMine)",
+   "tagline": "움직이는 지뢰, 마지막 위치만 외워 드래그로 싹쓸이하는 1.5초 플래시 기억 웹게임",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/ttakmine",
+   "comment": "이동하다 멈춘 지뢰의 위치를 순간적으로 기억해 한 번의 드래그로 제거하는 캐주얼 웹 게임으로, 1~2초 단위의 짧은 인지 자극을 중심으로 빠른 재도전을 유도하는 설계가 돋보입니다."
+  },
+  {
+   "slug": "invigo",
+   "name": "정보만 입력하면 완성되는 모바일 청첩장 - InviGo",
+   "tagline": "복잡한 선택없이 미리 정해진 디자인에 정보만 입력하여 만드는 모바일 청첩장",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/invigo",
+   "comment": "준비된 템플릿에 예식 정보만 채워 넣으면 곧바로 모바일 청첩장을 생성해 주는 서비스로, 세세한 디자인 커스터마이징보다 빠르고 간결한 제작을 원하는 예비부부의 니즈에 부합합니다."
+  },
+  {
+   "slug": "c4d2a493-fcaa-4f7e-b953-5ebbd37db5ff",
+   "name": "말키",
+   "tagline": "쓰던 키보드 그대로, 누르고 말하면 글로 들어가는 음성 입력",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/c4d2a493-fcaa-4f7e-b953-5ebbd37db5ff",
+   "comment": "기존 키보드 환경을 바꾸지 않고 단축 동작으로 음성을 텍스트로 받아쓰는 입력 보조 도구로, 앱 전환이나 별도 설정 부담을 줄여 일상적인 타이핑 흐름 속에 음성 입력을 자연스럽게 녹여낸 점이 눈에 띕니다."
+  },
+  {
+   "slug": "cordon",
+   "name": "Cordon",
+   "tagline": "AI 에이전트와 MCP 서버의 셸·파일·네트워크·도구 호출을 실행 전에 검사하는 2단계 실행 가드 + 레드팀 랩",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/cordon",
+   "comment": "AI 에이전트와 MCP 서버가 시스템 명령이나 파일·네트워크 작업을 수행하기 전에 위험 행위를 사전 점검하고 모의 공격 검증까지 지원하는 보안 도구로, 에이전트 권한 확대에 따른 실행 안전성 문제를 정면으로 다룹니다."
+  },
+  {
+   "slug": "sentineldesk",
+   "name": "SentinelDesk",
+   "tagline": "개인 AI 에이전트가 결제·OAuth·명령 실행 전에 사람 승인을 받게 하고, 거절 사유를 정책으로 기억하는 보안 데스크",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/sentineldesk",
+   "comment": "개인용 AI 에이전트가 결제나 인증, 명령 실행 같은 민감한 작업을 하기 전 사용자 확인을 거치게 하고 거절 기준을 규칙으로 축적하는 제어 도구로, 사람 개입(HITL) 통제를 지속 가능한 정책으로 연결한 설계가 주목됩니다."
+  },
+  {
+   "slug": "5dcc6b2b-4594-48d7-b38d-3e6a82c73309",
+   "name": "서류차곡",
+   "tagline": "PDF를 브라우저에서 미리 보고 확인 표시하는 시험판",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/5dcc6b2b-4594-48d7-b38d-3e6a82c73309",
+   "comment": "웹 브라우저에서 PDF 문서를 열어보며 검토 완료 여부를 표시할 수 있는 경량 도구로, 여러 제출 서류를 순서대로 대조·체크해야 하는 실무자의 단순 확인 작업을 가볍게 보조합니다."
+  },
+  {
+   "slug": "d10983ec-27ce-436a-91dc-3f419bab4831",
+   "name": "네잎콜로버",
+   "tagline": "사주×타로 AI 전화상담 · 타로 네 장까지 무료, 끝나면 행운 부적까지",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/d10983ec-27ce-436a-91dc-3f419bab4831",
+   "comment": "사주와 타로를 결합한 AI 음성 상담을 제공하고 상담 후 디지털 부적 이미지를 발급하는 운세 서비스로, 텍스트 챗봇 중심의 기존 AI 운세에 전화 통화 형식과 시각적 결과물을 더해 차별화를 꾀했습니다."
+  },
+  {
+   "slug": "monogrid-lab-7",
+   "name": "MonoGrid Lab 무료 웹툴 7종",
+   "tagline": "광고·쇼핑몰 CSV 리포트부터 AI 프롬프트 마스킹까지, 설치·로그인 없이 브라우저 안에서만 도는 무료 웹툴 7종",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/monogrid-lab-7",
+   "comment": "마케팅·커머스 데이터 정리와 AI 프롬프트 개인정보 마스킹 등 7가지 실무 유틸리티를 서버 전송 없이 브라우저 내에서 처리하는 도구 모음으로, 민감한 사내 데이터를 외부에 올리지 않고 바로 가공할 수 있다는 점이 강점입니다."
+  },
+  {
+   "slug": "muse-video-2",
+   "name": "Muse Video 2",
+   "tagline": "Multimodal AI video generator creating 4-30s 720p videos with native synchronized audio.",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/muse-video-2",
+   "comment": "최대 30초 분량의 720p 영상과 그에 동기화된 오디오를 한 번에 생성하는 멀티모달 AI 비디오 도구로, 영상 제작 후 별도로 음향을 입혀야 하는 번거로움을 줄여 숏폼 제작 효율을 높일 수 있습니다."
+  },
+  {
+   "slug": "claimdrift",
+   "name": "ClaimDrift",
+   "tagline": "K-뷰티 미국 수출·아마존·쇼피파이 상세페이지에서 FDA·FTC·아마존 위험 효능 문구 89종과 식약처 직역 함정 16종을 배포 전 바로 대조하는 무료 웹 도구",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/claimdrift",
+   "comment": "화장품 미국 진출 시 상품 설명에 포함된 규제 위반 소지 효능 표현과 국내 문구 직역 오류를 사전에 점검해 주는 웹 도구로, K-뷰티 브랜드가 해외 마켓플레이스 제재 리스크를 줄이는 데 특화된 버티컬 활용성이 돋보입니다."
+  },
+  {
+   "slug": "formuladelta-pro-v2",
+   "name": "FormulaDelta Pro v2",
+   "tagline": "ODM 처방전(배합비 %) 입력 0% — K-뷰티 수출 RA팀을 위한 공급사 확인서 버전 변경·영향 SKU·누락 증빙 로컬 추적 워크벤치",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/formuladelta-pro-v2",
+   "comment": "민감한 배합비 정보를 입력하지 않고도 공급사 문서 변경 이력과 영향 품목, 미비 서류를 로컬에서 관리하는 화장품 수출 인허가(RA) 업무 도구로, 기밀 보호와 규제 문서 추적을 동시에 해결하려는 현장 밀착형 설계가 인상적입니다."
+  },
+  {
+   "slug": "searchfix",
+   "name": "서치픽스 (SearchFix)",
+   "tagline": "구글 검색 클릭이 줄어든 페이지와 점검 순서를 찾는 도구",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/searchfix",
+   "comment": "구글 검색 유입이 감소한 웹페이지를 식별하고 개선 우선순위를 정리해 주는 SEO 진단 도구로, 트래픽 하락 원인을 일일이 분석하기 어려운 소규모 사이트 운영자가 대응 순서를 빠르게 잡도록 돕습니다."
+  },
+  {
+   "slug": "skyarchive",
+   "name": "SkyArchive",
+   "tagline": "날짜와 장소를 입력하면 1940년 이후 그날 그곳의 실제 하늘을 기상 기록(ERA5)으로 복원해 카드로 만들어주는 무료 웹앱",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/skyarchive",
+   "comment": "과거 기상 재분석 데이터를 바탕으로 특정 시점과 위치의 하늘 모습을 시각화해 기념 카드로 만들어 주는 웹앱으로, 공공 과학 데이터를 개인적인 추억 기록 경험으로 풀어낸 기획이 돋보입니다."
+  },
+  {
+   "slug": "7c4c52c3-9dfd-4457-ae4a-a32a1ff9c9d4",
+   "name": "갱신노트",
+   "tagline": "회사 계약·보험·리스·법정점검 만료일을 엑셀 26시트 대신 한 장에 모아보는 갱신 관리 대장",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/7c4c52c3-9dfd-4457-ae4a-a32a1ff9c9d4",
+   "comment": "기업의 각종 계약·보험·리스 및 법정 점검 기한을 단일 화면에서 통합 추적하는 관리 도구로, 여러 스프레드시트에 흩어져 누락되기 쉬운 반복 갱신 일정을 총무·운영 담당자가 한눈에 통제할 수 있게 돕습니다."
+  },
+  {
+   "slug": "nudge-cards",
+   "name": "Nudge Cards",
+   "tagline": "미드·유튜브에서 안 들리던 한 줄을 누르면 그 장면 소리째 복습 카드로 저장하는 크롬 확장",
+   "upvotes": 0,
+   "url": "https://disquiet.io/products/nudge-cards",
+   "comment": "영상 시청 중 잘 들리지 않은 대사를 클릭해 해당 구간의 원음과 함께 복습 카드로 저장하는 크롬 확장 프로그램으로, 콘텐츠 감상 흐름을 크게 끊지 않으면서 실제 발음 맥락으로 어학 학습을 이어갈 수 있습니다."
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
