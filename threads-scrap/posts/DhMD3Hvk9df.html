@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>@panda.noted - Threads 아카이브</title>
+    <style>
+        :root {
+            --bg-color: #0c0d0e;
+            --card-bg: #18191b;
+            --border-color: #2a2b2e;
+            --text-color: #f3f5f7;
+            --subtext-color: #9ba1a6;
+            --accent-color: #0095f6;
+            --hover-bg: #222427;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+        .post-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .author-main {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .display-name { font-weight: 700; font-size: 17px; }
+        .username {
+            color: var(--subtext-color);
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .username:hover { text-decoration: underline; }
+        .verified-badge {
+            color: #0095f6;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .folder-tag {
+            background: #1e2a24;
+            color: #8fd3a8;
+            border-radius: 10px;
+            padding: 1px 9px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .post-date {
+            color: var(--subtext-color);
+            font-size: 13px;
+        }
+        .post-text {
+            font-size: 16px;
+            white-space: pre-line;
+            word-break: break-word;
+            margin-bottom: 20px;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .media-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: block;
+        }
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+        .post-stats {
+            display: flex;
+            gap: 16px;
+        }
+        .orig-link {
+            color: var(--subtext-color);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .orig-link:hover { color: var(--text-color); text-decoration: underline; }
+        .author-comments-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .author-comments-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .author-badge {
+            background: rgba(0, 149, 246, 0.15);
+            color: var(--accent-color);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 149, 246, 0.3);
+        }
+        .author-comment-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .author-comment-item:last-child {
+            border-bottom: none;
+        }
+        .replies-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .replies-section h3 {
+            font-size: 17px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .reply-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #232528;
+        }
+        .reply-item:last-child { border-bottom: none; }
+        .reply-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .reply-author { font-weight: 600; color: var(--text-color); }
+        .reply-date, .reply-likes { color: var(--subtext-color); }
+        .reply-text {
+            font-size: 14px;
+            color: #e1e3e6;
+            word-break: break-word;
+        }
+        .nested-replies {
+            margin-top: 8px;
+            border-left: 2px solid var(--border-color);
+            padding-left: 12px;
+        }
+        .empty-replies {
+            color: var(--subtext-color);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← 목록으로 돌아가기</a>
+        <div class="post-card">
+            <div class="author-box">
+                <div class="author-main">
+                    <span class="display-name">달리는 판다</span>
+                    
+                    <a href="https://www.threads.net/@panda.noted" target="_blank" rel="noopener" class="username">@panda.noted</a>
+                    <span class="folder-tag">📁 AI</span>
+                </div>
+                <span class="post-date">2026-12-21 08:15</span>
+            </div>
+            <div class="post-text">추가 결제 0원, 피클 팀장이 AI 7개를 한 팀으로?<br><br>피클의 한도가 금방 닳아서<br>추가 결제 없이 쓰는 방법을 고민하다가<br>피클에게 여러 AI를 관리하는 팀장 역할을 맡겼어요.<br><br>API 연동도, 슬랙 봇 세팅도 없이 <br>AI 연결은 피클이 알아서 했어요.<br>피클이 AI 서비스에 들어가 일을 나누고 결과를 받아와요.<br><br>사용량 70%가 넘으면 여유 있는 AI로 넘기니까<br>유료는 클로드 1개뿐인데도 생산성이 훨씬 좋아졌어요.</div>
+            <div class="media-grid"><div class="media-item"><img src="https://scontent-nrt1-3.cdninstagram.com/v/t51.82787-15/958174335_18158025463577192_8183288969395438993_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1NjYzNDMzOTcyNjkzMDAyMg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&amp;_nc_ohc=H798y39cD7UQ7kNvwGPAFHl&amp;_nc_oc=AdrxN05K00N6ycnu-mH4F3u7UP_NcVyRD0JRbJsvJCtMum_MKBIYikksu0Q000Y7NxYauBDK6E_xXMSBdDXwyQ-6&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt1-3.cdninstagram.com&amp;_nc_gid=ZJg4hGjj5IOJNnhPb8nahg&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQX67yd1_9J1U8LhsijnyEbHD7rt_UblDz38SekGKRZ_sg&amp;oe=6B2EADA5" alt="Post media" loading="lazy"></div><div class="media-item"><img src="https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/958226567_18158025535577192_1684599101227074241_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=104&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1NjYzNDM0MDAxMjE4OTM2Nw%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&amp;_nc_ohc=Aajvp4eNGhYQ7kNvwEnNKKm&amp;_nc_oc=AdqE01mivqbJd2d8cyNx0wyBximzC5SVAwzH5bE8WdE-yEyRIx97idyjkUD7GggS01H_r20CB1NZbgQM6bK9m987&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt6-1.cdninstagram.com&amp;_nc_gid=ZJg4hGjj5IOJNnhPb8nahg&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQVbq1ER70krYUOP5txxiutJOMmsFvn7QupCO3AxTXn6Yg&amp;oe=6B2E8A5E" alt="Post media" loading="lazy"></div><div class="media-item"><img src="https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/963117666_18158025559577192_7638856484344250467_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1NjYzNDMzOTcxODU5MzI2NQ%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&amp;_nc_ohc=vmxKaieJxIAQ7kNvwFsFMe3&amp;_nc_oc=Ado3A-Phn5hCHKi4QCFuOvu93gSxS85M4A-IVg2nbafon1oxQ5bdO2EpFWc0b_sdTg84H48p8lyW46phVpkyVGcw&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt6-1.cdninstagram.com&amp;_nc_gid=ZJg4hGjj5IOJNnhPb8nahg&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQU-FX7LlvAvy2rQ0HzlDW_SdWGAaPA7OZ4T68oAUcieyA&amp;oe=6B2EAEC7" alt="Post media" loading="lazy"></div><div class="media-item"><img src="https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/960729498_18158025655577192_1897294095364644800_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat=108&amp;_nc_map=urlgen_bucketless&amp;ig_cache_key=NDA1NjYzNDM0MDE1NDc1OTkxMg%3D%3D.3-ccb7-5&amp;ccb=7-5&amp;_nc_sid=58cdad&amp;efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQWJDUXQ3a0hWZ0cifQ%3D%3D&amp;_nc_ohc=wMr02p1r_tEQ7kNvwHBwlgd&amp;_nc_oc=AdryWzcOa_ha7XDdvYya1Mv0LOSZya9S0xxmW610BFty1TEYnK5OF5CNbfRBv3PV73_iqBriVD2odbYX-GUbRMkQ&amp;_nc_zt=23&amp;_nc_ht=scontent-nrt6-1.cdninstagram.com&amp;_nc_gid=ZJg4hGjj5IOJNnhPb8nahg&amp;_nc_ss=7e389&amp;_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&amp;oh=00_AQUvRO2bGWypptAdycVUGZEv9_3zr1Glnpx5PuskJu1JHQ&amp;oe=6B2E8A16" alt="Post media" loading="lazy"></div></div>
+            <div class="post-footer">
+                <div class="post-stats">
+                    <span>❤️ 209</span>
+                    <span>💬 31</span>
+                    <span class="source-tag">출처: direct</span>
+                </div>
+                <a href="https://www.threads.net/@panda.noted/post/DhMD3Hvk9df" target="_blank" rel="noopener" class="orig-link">Threads에서 보기 ↗</a>
+            </div>
+        </div>
+        
+        <div class="author-comments-section">
+            <h3>작성자의 추가 댓글 (1개) <span class="author-badge">스레드 이어보기</span></h3>
+            <div class="author-comments-list">
+            <div class="reply-item author-comment-item">
+                <div class="reply-meta">
+                    <span class="reply-author">@panda.noted</span>
+                    <span class="author-badge">작성자</span>
+                    <span class="reply-date">2026-12-21 08:17</span>
+                    <span class="reply-likes">❤️ 20</span>
+                </div>
+                <div class="reply-text">참고로 버드(네이버)만 피클이 직접 열지 못해서<br>블로그를 쓸 때는 피클이 작업보드에 지시를 남기고,<br>저는 버드에게 &quot;작업보드 실행해&quot;라고 전하는 식으로 챙겨요.</div>
+            </div>
+            </div>
+        </div>
+        
+        
+        <div class="replies-section">
+            <h3>댓글 (31개)</h3>
+            <div class="replies-list">
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@rayprad_ruby</span>
+            <span class="reply-date">2026-12-21 15:26</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">이거 문제 있는데요. 피클은 자기 사용량을 모른데요. 사용자가 알려줘야 한대요.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 15:33</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">맞아요, 피클이 자기 남은 양을 숫자로 바로 읽지는 못해서 처음 한 번만 제가 앱에서 본 숫자를 알려주고, 그 뒤로는 큰 일을 마칠 때마다 피클이 자기가 얼마나 썼는지 계산해서 공용 작업보드에 적게 했어요. 그걸 위젯으로 띄워서 보는 방식이에요</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@solo20260613</span>
+            <span class="reply-date">2026-12-21 13:12</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">피클 api키 없는데 어떻게  연동 가능하지?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@by_gones</span>
+            <span class="reply-date">2026-12-21 12:52</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">깨우가가 안될텐데, dots는 예약 주기가 1시간이고, 피클 뮤즈는 5분이지만 뮤즈는 안전검사에서 걸려서 지시 이행이 되다 안되다할텐데</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 15:39</span>
+            
+        </div>
+        <div class="reply-text">정확히 보셨어요~ 저도 처음엔 30분마다 자동으로 확인하게 해 봤는데 .. 토큰이 아까워서 아예 껐어요. 대신 피클이 일할 때만 직접 다른 AI한테 들어가서 시키고 작업보드에 적어 두면, 뮤즈는 그 작업보드만 보고 폰 화면에 띄워 주는 식이에요</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@ai.hansul</span>
+            <span class="reply-date">2026-12-21 09:00</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">저는 반대로 클로드를 팀장으로 두고 손 많이 가는 일은 제미나이한테 넘겨요. 제미나이 한도 차면 GPT로 가고요.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 09:29</span>
+            
+        </div>
+        <div class="reply-text">누가 팀장 할 때 가서 효과적일…. 말씀하신 방법도  해볼께요. .^^</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@mega.huga.ai</span>
+            <span class="reply-date">2026-12-21 12:12</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">버드만 문을 안 열어 줘서 사람이 직접 &#x27;작업보드 실행해&#x27; 하러 가는 거 ㅋㅋ 팀장이 사람한테 심부름을 시키네요</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 15:46</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">버드는 후발 주자인데 제약도 많아요</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@miniunlee76</span>
+            <span class="reply-date">2026-12-21 09:02</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">요렇게 사용하려면 피클에게 뭐라고 입력하면 되나요?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 09:10</span>
+            <span class="reply-likes">❤️ 10</span>
+        </div>
+        <div class="reply-text">피클, 넌 AI 팀의 팀장이야. 내가 쓰는 GPT, 제미나이, 클로드, 뮤즈 연동해서 역할 나눠 작업 배분해 줘. 사용량 70% 넘으면 여유 있는 AI로 넘겨 주고<br>그록은 계정이 없어 생성해줘</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@miniunlee76</span>
+            <span class="reply-date">2026-12-21 14:14</span>
+            
+        </div>
+        <div class="reply-text">판다님 고마워요 ^^</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@s_h_true</span>
+            <span class="reply-date">2026-12-21 10:19</span>
+            <span class="reply-likes">❤️ 3</span>
+        </div>
+        <div class="reply-text">피클한테 여기 쓰레드 주소 복사해서 넣어준다음 이 게시자가 원하는 방향으로 똑같이 만들어주라고하면 다 해줌..</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@s_h_true</span>
+            <span class="reply-date">2026-12-21 10:41</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">마찬가지로 마지막 내 선에서 결정 할 일빼곤 피클이 모든 지시 할수있게 역할 분담 할수있게 해주면 네이버블로그,유튜브 쿠팡파트너스 다 알아서 처리 함</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@calmtiger_</span>
+            <span class="reply-date">2026-12-21 10:07</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">USER 파일엔 전역 규칙만 남기고 나머진 topics/ 파일로 빼서 경로만 이어두면 토큰이 덜 새요! 그렇게 시키는 프롬프트 전문 올려놨으니 가져가세요~</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@mandu.briefs</span>
+            <span class="reply-date">2026-12-21 09:29</span>
+            <span class="reply-likes">❤️ 4</span>
+        </div>
+        <div class="reply-text">유료 계정 3개씩 10만 원 태우는 사람보다 무료 티어 7개에 사용량 70% 컷 걸어서 돌리는 구조가 훨씬 실전적이네ㅋㅋ 근데 무료 티어로 넘길 때 제일 많이 터지는 게 &quot;중간 맥락 누락&quot;이라, 넘기기 직전에 3줄 요약 패스만 강제해두면 퀄리티 안 떨어지고 끝까지 굴러가더라</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@andurilindustries</span>
+            <span class="reply-date">2026-12-21 12:13</span>
+            
+        </div>
+        <div class="reply-text">댓글이<br>죄다 ai네</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@panda.noted</span>
+            <span class="reply-date">2026-12-21 15:43</span>
+            
+        </div>
+        <div class="reply-text">AI 감별은?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@trip.star.kr</span>
+            <span class="reply-date">2026-12-21 13:42</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">피클한테 시키면 자동으로 만들어줘? 팔로 꾹~</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@hareeeebo</span>
+            <span class="reply-date">2026-12-21 10:55</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">알아서 연동되나요?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@kangchanho</span>
+            <span class="reply-date">2026-12-21 08:56</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">피클을 팀장으로 세운 건 한도 아끼기가 아니라 일 나누는 일을 사람이 아니라 AI에 맡긴 거임. AI 여러 개 붙여 놓고 어느 걸 쓸지 사람이 고르면 그게 제일 비싼 병목임. 70% 규칙 하나로 유료 1개로 버틴 게 증거임. 도구를 늘린 게 아니라 손을 뺀 거임.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@king_storyge</span>
+            <span class="reply-date">2026-12-21 10:12</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">사용량 70%를 넘기면 여유 있는 AI로 넘긴다는 규칙이 실전적이네요. API 연동 없이 피클이 팀장 역할을 한다는 구조도 따라 해보고 싶어집니다.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@borea_vely</span>
+            <span class="reply-date">2026-12-21 12:15</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">피클이 팀장 역할까지 해주는구나! 나도 AI들 역할 나눠 쓰는 중이라 이거 완전 궁금해</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@jiansoll</span>
+            <span class="reply-date">2026-12-21 08:52</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">답하릐 와써여~^^</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@movablemarket</span>
+            <span class="reply-date">2026-12-21 09:17</span>
+            
+        </div>
+        <div class="reply-text">사용량 70% 넘으면 다른 AI로 넘긴다는 기준이 제일 눈에 들어오네 나는 아직 ChatGPT랑 Gemini를 엑셀 질문이나 맛집 검색에 따로따로 써 본 게 전부라서 AI끼리 일을 나눈다는 게 감이 잘 안와ㅠ그 70%는 피클이 알아서 체크하는 거야 아니면 직접 보고 넘기라고 시키는 거야?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@a.ibuildlog</span>
+            <span class="reply-date">2026-12-21 13:19</span>
+            
+        </div>
+        <div class="reply-text">저도 피클에 예약 작업 돌려놓고 결과만 보는 식으로 쓰고 있는데, AI 7개를 팀장으로 묶어 사용량 70%에서 넘긴다는 게 궁금하네요. 저는 한도 찰 때만 클로드랑 번갈아 쓰는데, 넘기는 기준을 자동으로 둔 게 제일 부럽습니다.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@soh22.j</span>
+            <span class="reply-date">2026-12-21 10:08</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">아직 피클안쓰고있는데말이지</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@tasrun_log</span>
+            <span class="reply-date">2026-12-21 11:22</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">사용량 70% 넘으면 다른 AI로 넘기는 거 똑똑하네요 ㅋㅋ</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@pretty_jjman</span>
+            <span class="reply-date">2026-12-21 12:43</span>
+            <span class="reply-likes">❤️ 1</span>
+        </div>
+        <div class="reply-text">ㅇㅇ 공감! 나도 피클에 조사 담당(뮤즈)·초안 담당(제미나이)을 붙여 3역할로 굴리는데, 같은 일을 두 번 안 시키는 것만으로도 토큰이 확 줄더라. 대신 역할마다 &#x27;금지선 한 줄&#x27;을 붙였어 — 조사 담당엔 &#x27;발행·링크·초대코드 금지, 확인된 숫자만&#x27;으로 박아두니 추정 숫자 섞어 온 4건이 발행 전에 걸러졌어. 70% 넘으면 넘기는 기준도 궁금하다! 나는 체험단 발표 확인 22건(5회차 누락 0건)처럼 실패 없이 반복되는 확인만 넘기고, 판단·결제는 사람이 잡고 있어.</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@anonopopo</span>
+            <span class="reply-date">2026-12-21 10:43</span>
+            
+        </div>
+        <div class="reply-text">저 사용량 조회는 실시간은 아닌거같고 자동 수집이 되나요?</div>
+        
+    </div>
+    
+    <div class="reply-item" style="">
+        <div class="reply-meta">
+            <span class="reply-author">@seefunky</span>
+            <span class="reply-date">2026-12-21 10:02</span>
+            
+        </div>
+        <div class="reply-text">유료는 클로드 하나만 두고 피클이 일 나눠주는 그림, 생각보다 그럴듯하네ㅋㅋ 팀장 자리 제대로 찾은 듯</div>
+        
+    </div>
+    </div>
+        </div>
+        
+    </div>
+</body>
+</html>
