@@ -1,0 +1,438 @@
+{
+ "date": "2026-12-22",
+ "collected_at": "2026-12-22 12:30 KST",
+ "summary": "오늘 Product Hunt Top 5는 생산성·자동화·협업 영역의 AI 에이전트 및 MCP 연동 도구 4종(Raycast Agents, Koji, Boski, Pitch MCP)과 매그너스 칼센 공동 창업 체스 학습·소셜 플랫폼 1종(Take Take Take)으로 구성되었습니다. 댓글 전반에서는 단순 기능 소개보다 기존 대표 도구와의 실질적 차별점과 실무·실사용 환경에서의 신뢰성을 따지는 구체적인 질문이 주를 이뤘습니다. 특히 코딩 에이전트의 로컬 diff 검증, 쇼핑 대행 오주문 보상 범위, AI 인터뷰의 실시간 후속 질문, MCP 슬라이드의 출처 추적 등 '자동화 결과물을 어디까지 믿고 통제할 수 있는가'가 공통 논점으로 떠올랐습니다.",
+ "notable": [
+  {
+   "slug": "take-take-take",
+   "why": "매그너스 칼센이 공동 창업한 체스 플랫폼으로 오늘 최다 업보트(205표)를 기록하며 AI 도구 중심의 순위권에서 소비자용 학습·소셜 서비스로 존재감을 드러냈습니다. 댓글에서 유저들이 Chess.com 경기 복기의 희생 수 오판과 차별점을 날카롭게 묻자, 메이커 팀이 Stockfish 엔진에 인간 기보 학습 신경망을 결합해 수의 의도를 설명하는 구조와 Strava식 성장 공유 비전을 구체적으로 제시하며 호응을 얻었습니다."
+  },
+  {
+   "slug": "koji-ai-native-research-platform",
+   "why": "정형 설문 대신 응답자 답변에 맞춰 실시간 후속 질문을 던지는 AI 인터뷰 방식으로 Top 5 중 가장 많은 댓글 반응(PH 기준 83건)을 이끌어냈습니다. 댓글에서 한 개발자가 앱 다운로드 대비 회원가입 이탈 원인을 고민하자, 공동 창업자가 Apple 로그인 직후 건너뛸 수 있는 짧은 대화형 온보딩을 제안하는 등 실무 문제 해결로 이어지는 구체적 논의가 돋보였습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Take Take Take",
+   "tagline_en": "Play chess, improve your game, and share your journey",
+   "tagline_kr": "체스를 두고, 실력을 키우고, 여정을 공유하세요",
+   "image": "https://ph-files.imgix.net/66f259af-acc7-4249-aa5e-b157935cd00f.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://taketaketake.com/&utm_source=producthunt",
+   "categories": [
+    "Social Networking",
+    "Online learning",
+    "Games"
+   ],
+   "upvotes": 205,
+   "comments_count": 13,
+   "maker": [
+    "Joel Zhang",
+    "Oskar Jørgensen",
+    "Asbjørn Steinskog"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Take Take Take는 세계 체스 챔피언 매그너스 칼센(Magnus Carlsen)이 공동 창업한 체스 플레이·학습·커뮤니티 통합 플랫폼입니다. 웹, iOS, Android에서 무료로 대국을 즐길 수 있으며 경기 복기(Game Review), 코치 세션, 퍼즐 등 실력 향상을 위한 다양한 학습 기능을 제공합니다. 특히 Stockfish 같은 전통 체스 엔진의 객관적 평가에 수준별 인간 기보를 학습한 자체 신경망과 커스텀 체스 로직을 결합해, 단순 수 평가를 넘어 수의 의도와 맥락을 초보자도 이해하기 쉽게 설명합니다. 또한 대국 기록과 성장 과정, 획득한 메달과 마일스톤을 친구들과 공유할 수 있는 Strava 스타일의 소셜 경험을 강조합니다. 입문자부터 숙련자까지 한곳에서 체스를 두고 배우며 체스 팬 커뮤니티와 교류할 수 있도록 설계된 플랫폼입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/take-take-take",
+   "comment_summary": "댓글에서는 기존 대표 플랫폼인 Chess.com과의 차별점, 특히 경기 복기 기능의 정확도와 희생 수 해석 방식에 대한 질문이 집중되었습니다. 메이커 팀은 Stockfish 엔진과 인간 기보 학습 신경망을 결합한 복기 방식, 여러 경기에 걸쳐 습관을 추적하는 개인 코치 비전, Strava식 소셜 공유 기능을 핵심 강점으로 설명했습니다. 이 밖에도 PvP 대국 중 코치 개입 가능 여부와 Lichess 풀 대국 기록 연동 여부에 대한 실용적 질문과 응원 댓글이 이어졌습니다.",
+   "warnings": [
+    "일부 댓글 텍스트가 원문 수집 단계에서 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Joel Zhang",
+     "is_maker": true,
+     "text": "📌 Hi everyone, I'm Joel from Take Take Take! We're a chess app co-founded by Magnus Carlsen and innovating in the chess world across tech, content, and community. We built Take Take Take because chess is more fun with people around you. Whether you just learned how the pieces move or you've played for years, we wanted one place to play a game, understand what happened in it, and share it with friends. Take Take Take brings playing, learning and the social side of chess into one platform: * **Pla",
+     "kr": "📌 안녕하세요 여러분, Take Take Take의 Joel입니다! 저희는 매그너스 칼센이 공동 창업한 체스 앱으로, 기술·콘텐츠·커뮤니티 전반에서 체스계를 혁신하고 있습니다. 주변 사람들과 함께할 때 체스가 더 재미있기 때문에 Take Take Take를 만들었습니다. 기물 움직임을 막 배운 초보자든 수년간 체스를 둬 온 분이든, 한곳에서 대국을 두고 경기 내용을 이해하며 친구들과 공유할 수 있기를 바랐습니다. Take Take Take는 체스의 플레이, 학습, 소셜 요소를 하나의 플랫폼에 담았습니다: * **플레..."
+    },
+    {
+     "author": "Gary George",
+     "is_maker": false,
+     "text": "I use chess.com and their Match Review, but there are times when it gets it wrong. For example, it might not understand a sacrifice. How do you approach game review?",
+     "kr": "저는 chess.com과 그곳의 경기 복기(Match Review) 기능을 쓰는데, 가끔 잘못 판단할 때가 있습니다. 예를 들어 희생 수를 제대로 이해하지 못하곤 하죠. 여기서는 경기 복기에 어떤 방식으로 접근하나요?"
+    },
+    {
+     "author": "Oskar Jørgensen",
+     "is_maker": true,
+     "text": "@garygeo Hi, I'd love for you to try our game review feature and please let me know what you think! We have worked hard to build a system that is capable of understanding complex situations on the board, while still explaining them in a way that can be understood even for people who are quite new to chess! While there is always room for improvement, we are very happy with how good it is already 😊",
+     "kr": "@garygeo 안녕하세요, 저희 경기 복기 기능을 꼭 사용해 보시고 의견 들려주시면 좋겠습니다! 체스판 위의 복잡한 상황을 이해하면서도 체스를 막 시작한 분들도 알아들을 수 있게 설명하는 시스템을 만들기 위해 정말 열심히 개발했습니다. 물론 늘 개선할 여지는 있지만, 지금 수준만으로도 상당히 만족하고 있어요 😊"
+    },
+    {
+     "author": "Asbjørn Steinskog",
+     "is_maker": true,
+     "text": "@garygeo To go a bit more into detail on what we do: We combine a classical chess engine like Stockfish for the \"objective truth\" with our own neural network trained to predict what humans would play at different levels, plus some custom chess logic on top to connect ideas across the whole game. That lets us do things that a raw engine can't, like explaining the intent behind a move. A player may make a sacrifice that doesn't really work against best Stockfish play, so Stockfish judges it to be ",
+     "kr": "@garygeo 저희 방식에 대해 조금 더 자세히 설명드리겠습니다. '객관적 최선'을 판단하는 Stockfish 같은 전통 체스 엔진에, 다양한 실력대의 인간이 어떤 수를 둘지 예측하도록 학습한 자체 신경망을 결합하고, 그 위에 경기 전체의 아이디어를 연결하는 커스텀 체스 로직을 더했습니다. 덕분에 수 뒤에 담긴 의도를 설명하는 등 일반 엔진만으로는 불가능한 일들을 해낼 수 있습니다. 어떤 플레이어가 Stockfish의 최선 응수 앞에서는 통하지 않는 희생 수를 뒀을 때, Stockfish는 이를..."
+    },
+    {
+     "author": "NotRedFox",
+     "is_maker": false,
+     "text": "So chess.com with Ai?",
+     "kr": "그러니까 AI가 붙은 chess.com인가요?"
+    },
+    {
+     "author": "Joel Zhang",
+     "is_maker": true,
+     "text": "@notredfox Is chesscom without AI? Curious to know! We've built what we think is a completely new experience for those who play chess. It's a social Strava-esque platform and it has been really great seeing chess players buy in to the idea that chess can be as shareable as we imagined. Yes AI is part of development and contributes to our features and to content moderation. **A titled player who is also one of our content creators sharing her game accuracy** **A user sharing their first win with ",
+     "kr": "@notredfox chess.com에는 AI가 없나요? 궁금하네요! 저희는 체스 플레이어들을 위해 완전히 새로운 경험이라고 생각하는 플랫폼을 만들었습니다. Strava와 비슷한 소셜 플랫폼인데, 저희가 상상한 만큼 체스도 충분히 공유할 만한 콘텐츠가 될 수 있다는 아이디어에 많은 체스 유저들이 호응해 주어 정말 기쁩니다. 물론 AI도 개발의 일부이며 여러 기능과 콘텐츠 모더레이션에 기여하고 있습니다. **자신의 대국 정확도를 공유하는 타이틀 보유자 겸 크리에이터** **첫 승리를 공유하는 사용자...**"
+    },
+    {
+     "author": "Ankur Jeswani",
+     "is_maker": false,
+     "text": "How is it different from chess (dot) com?",
+     "kr": "chess.com과는 어떻게 다른가요?"
+    },
+    {
+     "author": "Oskar Jørgensen",
+     "is_maker": true,
+     "text": "@ankur\\_jeswani Hi, and thanks for asking. It's a fair question! While you will naturally see a lot of the similar features, I think there are a couple of things that separate us from Chess.com. In addition to giving you feedback after each game, our vision is also to give you a personal coach that tracks your progress and habits across games. We also have a lot of cool social features, allowing you to share games, your progress and unique medals or milestones that you have unlocked while playin",
+     "kr": "@ankur_jeswani 안녕하세요, 질문 감사합니다. 충분히 궁금하실 만한 질문이에요! 당연히 비슷한 기능도 많겠지만, Chess.com과 차별화되는 몇 가지 포인트가 있습니다. 매 대국 후 피드백을 주는 것뿐 아니라, 여러 경기에 걸쳐 실력 향상과 습관을 추적해 주는 개인 코치를 제공하는 것이 저희의 비전입니다. 또한 플레이하면서 얻은 경기 기록, 성장 과정, 고유 메달과 마일스톤을 공유할 수 있는 멋진 소셜 기능도 다양하게 갖추고..."
+    },
+    {
+     "author": "Yosri Ouni",
+     "is_maker": false,
+     "text": "@ankur\\_jeswani @oskarjor Can the coach slip-in a pvp game? If yes, can the other player see that? It would a bumper if people think they are playing a human while the human has their coach helping them.",
+     "kr": "@ankur_jeswani @oskarjor 코치가 PvP 대국 중에 끼어들 수도 있나요? 만약 그렇다면 상대방도 그걸 알 수 있나요? 사람과 대국하는 줄 알았는데 상대가 코치 도움을 받고 있다면 정말 김빠질 것 같아서요."
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": false,
+     "text": "Do games played through the Lichess pool show up in your Lichess history too? Half an archive in one app and half in another would annoy a lot of players.",
+     "kr": "Lichess 풀을 통해 둔 대국도 Lichess 기록에 같이 표시되나요? 기보 절반은 이 앱에, 절반은 저 앱에 나뉘어 있으면 많은 플레이어들이 불편해할 것 같습니다."
+    },
+    {
+     "author": "Nika",
+     "is_maker": false,
+     "text": "Will share with my friend who loves chessplaying :)",
+     "kr": "체스 두는 걸 정말 좋아하는 친구에게 공유할게요 :)"
+    },
+    {
+     "author": "Oskar Jørgensen",
+     "is_maker": true,
+     "text": "@busmark\\_w\\_nika Thank you so much Nika, hope they enjoy it!",
+     "kr": "@busmark_w_nika 정말 고마워요 Nika, 친구분이 재미있게 즐기시길 바랄게요!"
+    }
+   ],
+   "slug": "take-take-take"
+  },
+  {
+   "rank": 2,
+   "name": "Raycast",
+   "tagline_en": "Your shortcut to everything",
+   "tagline_kr": "모든 작업을 위한 단축키",
+   "image": "https://ph-files.imgix.net/c19604c8-42f3-4fed-afff-5db92b9779d5.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://raycast.com/&utm_source=producthunt",
+   "categories": [
+    "Productivity",
+    "Automation tools",
+    "App switcher"
+   ],
+   "upvotes": 183,
+   "comments_count": 6,
+   "maker": [
+    "Thomas Paul Mann"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Raycast는 빠르고 인체공학적인 확장형 런처 안에 다양한 생산성 도구를 통합한 대표적인 작업 도구입니다. 이번 18번째 Product Hunt 런칭에서는 Raycast 팀이 자체 제품 개발에 실제로 사용하는 새로운 전용 Mac 앱인 'Raycast Agents'를 공개했습니다. Raycast Agents는 기존 런처와는 별개의 앱으로, Claude Code와 Codex 같은 AI 코딩 에이전트를 하나의 작업 공간에 통합해 제공합니다. 개발자는 앱을 벗어나지 않고도 Linear 이슈를 가져와 버그를 수정하는 등 에이전트 기반 개발 워크플로를 매끄럽게 처리할 수 있습니다. Notes, Focus, iOS·Windows 지원에 이어 AI 코딩 에이전트 환경으로 확장하며 Raycast 생태계의 생산성 범위를 한층 넓혔습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/raycast",
+   "comment_summary": "사용자들은 Raycast의 18번째 Product Hunt 런칭 기록에 감탄하며, Claude Code와 Codex를 한 앱에서 동시에 활용할 수 있다는 점에 높은 관심을 보였습니다. 특히 Claude를 메인으로 두고 일부 작업을 Codex에 위임할 수 있는지, 클라우드 VM 세션 실행 시 로컬에서 diff를 사전 검토할 수 있는지 등 실무 워크플로 관련 질문이 주로 제기되었습니다.",
+   "warnings": [
+    "top5 런칭명은 'Raycast Agents'이나 제품 대표 페이지 기준 name·tagline·desc는 Raycast 전체 소개로 수집됨",
+    "일부 댓글 텍스트가 원문 수집 단계에서 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Thomas Paul Mann",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I just realized this is our 18th launch here 😅 From Raycast 1.0 to 2.0, with Notes, Focus, iOS and Windows somewhere in between. Today we’re launching the app we use to build Raycast. I’m super excited about this one! Raycast Agents is a new Mac app, separate from the launcher. It brings Claude Code and Codex together in one place. There’s something very satisfying about fixing a bug in Raycast Agents without ever leaving Raycast Agents 😄 I can pick up an issue from Linear, ",
+     "kr": "📌 안녕하세요 Product Hunt 여러분 👋 방금 깨달았는데 벌써 여기서 18번째 런칭이네요 😅 Raycast 1.0부터 2.0까지, 그사이에 Notes, Focus, iOS, Windows까지 거쳐 왔죠. 오늘은 저희가 Raycast를 만드는 데 직접 사용하는 앱을 출시합니다. 이번 런칭은 정말 설레네요! Raycast Agents는 기존 런처와는 별도의 새로운 Mac 앱으로, Claude Code와 Codex를 한곳에 모았습니다. Raycast Agents를 전혀 벗어나지 않고도 Raycast Agents의 버그를 고치는 건 묘하게 아주 뿌듯하더군요 😄 Linear에서 이슈를 가져와..."
+    },
+    {
+     "author": "Piyush Singh",
+     "is_maker": false,
+     "text": "@thomaspaulmann Can we use Claude Code and Codex together without switching between different apps?",
+     "kr": "@thomaspaulmann 다른 앱들을 오가지 않고도 Claude Code와 Codex를 함께 사용할 수 있나요?"
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "@thomaspaulmann I went through all your 18 launches and now I have so many ideas for my own product I'm launching here on Wednesday too, first time with my own thing Before I was thinking about it like one big day, and now I see how much you can get from Product Hunt if you keep coming back with something new Really impressive path, respect 👏",
+     "kr": "@thomaspaulmann 18번의 런칭 기록을 전부 살펴봤는데, 저도 이번 수요일에 제 제품으로 첫 런칭을 앞두고 있어 아이디어가 정말 많이 떠올랐습니다. 전에는 단 한 번의 큰 행사라고만 생각했는데, 새로운 걸 들고 계속 돌아오면 Product Hunt에서 얼마나 많은 것을 얻을 수 있는지 깨달았어요. 정말 인상적인 여정입니다, 존경합니다 👏"
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "18th launch, wow, congrats guys I do everything in Claude Code now so I'm gonna try it Can Claude be the main one and give some tasks to Codex? Didn't get it from the site",
+     "kr": "18번째 런칭이라니 와, 축하드립니다! 요즘 모든 작업을 Claude Code로 하고 있어서 꼭 써 보려고 합니다. Claude를 메인으로 쓰면서 일부 작업을 Codex에게 맡길 수도 있나요? 웹사이트에서는 그 부분이 잘 이해되지 않았습니다."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Running Claude Code and Codex side by side in one place is the bit I want. When a session runs on the cloud VM instead of my Mac, can I still review the diff locally before anything lands, or does that all stay in the VM?",
+     "kr": "Claude Code와 Codex를 한곳에서 나란히 실행할 수 있다는 점이 딱 제가 원하던 기능입니다. 세션이 제 Mac이 아니라 클라우드 VM에서 실행될 때도 변경 사항이 반영되기 전에 로컬에서 diff를 검토할 수 있나요, 아니면 전부 VM 안에만 머무르게 되나요?"
+    }
+   ],
+   "slug": "raycast"
+  },
+  {
+   "rank": 3,
+   "name": "Koji AI-Native Research Platform",
+   "tagline_en": "Autonomous research team that keeps real customers in loop!",
+   "tagline_kr": "실제 고객과 함께하는 자율 AI 리서치 팀!",
+   "image": "https://ph-files.imgix.net/6b8d227f-9eb6-4887-bbac-450a9e3c13aa.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=293",
+   "website": "https://www.koji.so/&utm_source=producthunt",
+   "categories": [
+    "Survey and form builders",
+    "Business intelligence software",
+    "AI Voice Agents"
+   ],
+   "upvotes": 170,
+   "comments_count": 83,
+   "maker": [
+    "Nirmay Panchal",
+    "Luca Lago"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Koji는 기업이 실제 고객과 자연스러운 대화를 나누며 대규모로 빠르고 깊이 있는 사용자 이해를 확보할 수 있도록 돕는 AI 네이티브 리서치 플랫폼입니다. 설문조사의 체계적인 구조와 심층 인터뷰의 깊이를 결합한 새로운 리서치 방식을 통해, 기존에 몇 주씩 걸리던 고객 인터뷰 과정을 획기적으로 단축합니다. Claude에서 바로 운영할 수 있는 자율 리서치 팀 형태로 작동하며, 한 줄의 목표로 리서치 설계를 작성하고 링크·이메일 등으로 참여자를 초대해 적응형 후속 질문을 진행합니다. 인터뷰가 끝나면 AI 에이전트가 전사록을 토픽별로 코딩·집계해 반복되는 핵심 패턴과 단발성 의견을 명확히 구분합니다. 최종적으로 차트, 인사이트, 실행 권고안이 담긴 의사결정용 리포트를 생성해 제품 성장 정체의 원인을 추측이 아닌 실제 고객의 목소리로 파악하게 해줍니다.",
+   "launch_url_used": "https://www.producthunt.com/products/koji-ai-native-research-platform",
+   "comment_summary": "댓글에서는 AI 인터뷰어가 응답자의 이전 답변에 맞춰 즉석에서 적응형 후속 질문을 던지는 방식과, 모호한 답변에 실시간으로 추가 탐색을 하는지 여부에 관심이 집중되었습니다. 한 사용자는 앱 다운로드 대비 계정 생성 전환율 격차 원인을 파악하려는 사례를 공유했고, 메이커는 Apple 로그인 직후 건너뛸 수 있는 짧은 대화형 온보딩으로 Koji를 활용하는 방안을 제안했습니다. 또한 인터뷰 결과를 토픽 코딩으로 집계해 반복 테마와 소수 의견을 구분·리포트화하는 분석 파이프라인에 대한 상세한 설명이 이어졌습니다.",
+   "warnings": [
+    "11번째 댓글의 author가 '@power\\_valsha'(is_maker: false)로 파싱되었으나 내용상 메이커 답변으로 추정됨",
+    "일부 댓글 텍스트가 원문 수집 단계에서 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Nirmay Panchal",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, 👋 I'm Nirmay, co-founder of Koji. When a product stops growing, you end up with a list of guesses. Pricing? Onboarding? A missing feature? I had that list as a PM, and I picked from it on gut feeling, because talking to enough users took weeks. The answer was always with the users. I just never had the time to ask them. So we built Koji, a full research team you run from Claude: * **Research lead** writes the study from one line * **Recruiter** invites your users by link, emai",
+     "kr": "📌 안녕하세요 Product Hunt 여러분, 👋 Koji 공동 창업자 Nirmay입니다. 제품 성장이 멈추면 온갖 추측 목록만 쌓이게 되죠. 가격 문제일까? 온보딩일까? 빠진 기능 때문일까? PM 시절 저도 그런 목록을 두고 감으로 우선순위를 골랐습니다. 충분한 수의 사용자와 대화하려면 몇 주가 걸렸으니까요. 답은 늘 사용자에게 있었지만 물어볼 시간이 없었습니다. 그래서 Claude에서 바로 운영할 수 있는 완전한 리서치 팀 Koji를 만들었습니다: * **리서치 리드**가 한 줄 입력만으로 조사 설계를 작성합니다 * **리크루터**가 링크, 이메..."
+    },
+    {
+     "author": "Deepak 🏆",
+     "is_maker": false,
+     "text": "Can Koji adapt its questions based on each customer's previous answers, or does it follow a predefined interview script?",
+     "kr": "Koji는 각 고객의 이전 답변에 따라 질문을 유연하게 바꿀 수 있나요, 아니면 미리 정해진 인터뷰 스크립트를 그대로 따르나요?"
+    },
+    {
+     "author": "Nirmay Panchal",
+     "is_maker": true,
+     "text": "@deepaksingh09, That's exactly what we specialize in, adaptive follow-ups, so that we really listen to what the user is saying. Based on our understanding of the research goals, we ask adaptive follow-ups that can help you get to the core of the why behind what the user is saying.",
+     "kr": "@deepaksingh09 바로 그 적응형 후속 질문이 저희가 가장 특화된 부분입니다. 사용자가 하는 말을 진정으로 경청할 수 있도록 설계했죠. 리서치 목표를 이해한 상태에서, 사용자 발언 뒤에 숨은 핵심 이유('왜')까지 파고들 수 있는 맞춤형 후속 질문을 던집니다."
+    },
+    {
+     "author": "Luca Lago",
+     "is_maker": true,
+     "text": "@deepaksingh09 It’s a mix - it does follow the structure of the brief (your research goals) but it does also follow-up on what the respondent answered as part of the probing.",
+     "kr": "@deepaksingh09 두 가지가 결합된 방식입니다. 리서치 브리프(조사 목표)의 구조는 따르면서도, 심층 탐색의 일환으로 응답자의 답변에 맞춘 후속 질문을 이어갑니다."
+    },
+    {
+     "author": "Christian Hamann",
+     "is_maker": false,
+     "text": "Congrats on the launch. My open question right now is a dumb one: why do so many people download my app and never create an account? I see the downloads, I see the accounts. The gap is the one number I can't explain. That's the kind of thing I'd want an interviewer to ask, not a survey. When someone gives a vague answer, does it push back in the moment or flag it for later?",
+     "kr": "런칭 축하드립니다. 지금 제가 가진 고민은 단순해 보이지만 풀리지 않는 질문입니다. 왜 그렇게 많은 사람들이 제 앱을 다운로드해 놓고 계정을 만들지 않을까요? 다운로드 수도 보이고 계정 수도 보이는데, 그 사이의 격차만은 도무지 설명이 안 됩니다. 이건 설문이 아니라 인터뷰어가 직접 물어봐 줬으면 하는 문제죠. 누군가 모호하게 답하면 그 자리에서 바로 파고들어 되묻나요, 아니면 나중에 확인하도록 표시만 해두나요?"
+    },
+    {
+     "author": "Nirmay Panchal",
+     "is_maker": true,
+     "text": "@visualfusion Thanks, Christian! It pushes back in the moment. If someone says \"just looking around\", it asks what they were hoping to find. For your gap, some of our users have started using Koji as the onboarding itself. A short chat asks who you are and what made you download the app, then follows up on your answers. You save that with the user, so you know why they came. Put it next to what they do in the app and you'll start to see what they were looking for, what was missing and where they",
+     "kr": "@visualfusion 감사합니다, Christian! 그 자리에서 바로 되묻습니다. 누군가 \"그냥 둘러보는 중\"이라고 하면 무엇을 찾고 싶었는지 물어보죠. 말씀하신 격차 문제와 관련해, 저희 고객 중 일부는 Koji를 아예 온보딩 과정 자체로 활용하기 시작했습니다. 짧은 채팅으로 어떤 사람인지, 무엇 때문에 앱을 다운로드했는지 묻고 답변에 따라 후속 질문을 이어갑니다. 그 내용을 사용자 정보와 함께 저장해 두면 유입 이유를 알 수 있고, 앱 내 행동 데이터와 나란히 놓고 보면 사용자가 무엇을 원했고 무엇이 부족했으며 어디서..."
+    },
+    {
+     "author": "Christian Hamann",
+     "is_maker": false,
+     "text": "@nirmay No, nothing before the signup screen. Apple login, deliberately low threshold, and that's the gap. I only see downloads on one side and accounts on the other, nothing in between. A short chat up front is an interesting idea, I just haven't tried it.",
+     "kr": "@nirmay 아니요, 회원가입 화면 앞에는 아무것도 없습니다. 의도적으로 진입 장벽을 낮춘 Apple 로그인뿐인데, 바로 그 지점에 격차가 생깁니다. 한쪽엔 다운로드, 다른 쪽엔 계정 수만 보이고 그 중간 과정은 전혀 안 보이거든요. 앞단에 짧은 채팅을 넣는 건 흥미로운 아이디어인데 아직 시도는 안 해봤습니다."
+    },
+    {
+     "author": "Nirmay Panchal",
+     "is_maker": true,
+     "text": "@visualfusion Agreed, Apple login is worth protecting. I wouldn't put anything in front of it. I'd put the chat right after login instead, as a short screen people can skip. Ask two things: what made them download the app, and what they hoped to do first. Koji follows up on each answer, so you get the reason behind it, which a form wouldn't give you. Even 20 of those would start to fill that gap between downloads and accounts.",
+     "kr": "@visualfusion 동의합니다, Apple 로그인의 낮은 진입 장벽은 지킬 가치가 있죠. 그 앞에 뭔가를 두기보다는 로그인 직후에 건너뛸 수 있는 짧은 화면으로 채팅을 배치하는 편이 좋겠습니다. 두 가지만 물어보세요. 무엇 때문에 앱을 다운로드했는지, 그리고 가장 먼저 무엇을 해보고 싶었는지요. Koji가 각 답변에 후속 질문을 던져 일반 설문 폼으로는 얻을 수 없는 진짜 이유를 끌어냅니다. 이런 응답이 20개만 모여도 다운로드와 계정 생성 사이의 간극이 보이기 시작할 겁니다."
+    },
+    {
+     "author": "Luca Lago",
+     "is_maker": true,
+     "text": "@visualfusion For every question you have in the study, you can set the amount of follow-ups. Our AI interviewer will do the work of understand what the respondent is saying and how to go deeper. Your use case is one of the most sought after topics!",
+     "kr": "@visualfusion 조사에 포함된 각 질문마다 후속 질문 횟수를 직접 설정할 수 있습니다. 저희 AI 인터뷰어가 응답자의 말을 이해하고 어떻게 더 깊이 파고들지 알아서 처리해 줍니다. 말씀하신 사례는 가장 많은 분들이 찾으시는 주제 중 하나예요!"
+    },
+    {
+     "author": "Power Valsha",
+     "is_maker": false,
+     "text": "I would love to see how the findings are grouped. Are recurring themes separated from one-off opinions, or does the team need to interpret that themselves?",
+     "kr": "분석 결과가 어떻게 그룹화되는지 궁금합니다. 반복되는 핵심 테마와 일회성 의견이 자동으로 구분되나요, 아니면 팀이 직접 해석해야 하나요?"
+    },
+    {
+     "author": "@power\\_valsha",
+     "is_maker": false,
+     "text": "Love this question. Koji does the grouping, and your team makes the final call. Here's how one sentence becomes a finding: 1. After every interview, our AI agents code the transcript. They mark what the person talked about and tag it with topics. 2. When you generate the report, the codes from all the interviews are added up. If 12 out of 15 people had trouble with the export, you see 12. If 2 people mentioned pricing, you see 2, so patterns and smaller opinions are easy to tell apart. 3. Every ",
+     "kr": "정말 좋은 질문입니다. 그룹화는 Koji가 처리하고 최종 판단은 팀에서 내리시면 됩니다. 한 문장이 인사이트가 되는 과정은 이렇습니다. 1. 매 인터뷰가 끝나면 AI 에이전트가 전사록을 코딩해 응답자가 언급한 내용을 표시하고 토픽 태그를 붙입니다. 2. 리포트를 생성할 때 모든 인터뷰의 코드를 합산합니다. 15명 중 12명이 내보내기 기능에서 어려움을 겪었다면 12로, 2명이 가격을 언급했다면 2로 표시되어 핵심 패턴과 소수 의견을 쉽게 구분할 수 있습니다. 3. 모든..."
+    },
+    {
+     "author": "Luca Lago",
+     "is_maker": true,
+     "text": "@power\\_valsha Yes! Repeated themes are grouped while one off mentions don’t get the same relevance. All the answers are analyzed, labeled and organized in a complete report. With charts, insights, recommendations and more.",
+     "kr": "@power_valsha 네! 반복되는 테마는 하나로 묶이고 일회성 언급은 같은 비중으로 취급되지 않습니다. 모든 답변이 분석·라벨링되어 차트, 인사이트, 권고안 등이 포함된 완성형 리포트로 정리됩니다."
+    }
+   ],
+   "slug": "koji-ai-native-research-platform"
+  },
+  {
+   "rank": 4,
+   "name": "Boski",
+   "tagline_en": "Text a shopper that buys, tracks and handles your returns",
+   "tagline_kr": "구매부터 배송 추적, 반품까지 처리해 주는 문자 쇼핑 에이전트",
+   "image": "https://ph-files.imgix.net/48ea88db-998a-43ad-bd36-9f4c0fc7213c.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://boski.com/&utm_source=producthunt",
+   "categories": [
+    "Messaging apps",
+    "Savings apps",
+    "AI Workflow Automation"
+   ],
+   "upvotes": 153,
+   "comments_count": 17,
+   "maker": [
+    "Wiktoria Wójtowicz",
+    "Wojciech Kulikowski",
+    "Wiktor Kluska"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Boski는 문자 메시지로 원하는 상품과 예산을 알려주면 최적의 상품을 찾아 구매, 배송 추적, 반품까지 대신 처리해 주는 개인 AI 쇼핑 에이전트입니다. WhatsApp, iMessage, Telegram은 물론 iOS, Android, Mac, 웹 환경까지 폭넓게 지원해 일상적인 메신저에서 바로 쇼핑을 맡길 수 있습니다. 사용자의 최종 승인을 받은 뒤에만 결제를 진행하며, 결제 폼 입력과 고객지원 채팅 처리, 위시리스트 가격 하락 모니터링, 취향과 사이즈 학습까지 자동화합니다. 만약 Boski의 실수로 잘못된 상품·사이즈·색상을 주문한 경우 최대 200달러까지 보상하는 'Boski Protection' 정책을 제공합니다. 비교할 선택지만 늘려주는 기존 쇼핑 앱과 달리 구매 전 과정을 대행하며, 향후 마켓플레이스와 전용 결제 카드 기능도 추가로 선보일 예정입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/boski",
+   "comment_summary": "댓글에서는 브랜드별 사이즈 편차로 신발이 맞지 않을 때 200달러 보상 정책(Boski Protection)이 적용되는지 여부가 핵심 쟁점으로 다뤄졌습니다. 메이커는 Boski의 과실로 요청과 다른 사이즈나 상품이 주문된 경우에만 최대 200달러를 환불하며, 요청대로 주문됐지만 맞지 않는 경우에는 브랜드 반품·환불 절차를 대행한다고 명확히 답했습니다. 그 외에도 폴란드어로 '훌륭하다'는 뜻에서 유래한 브랜드명의 배경, 유니클로 페이지에서 다른 도구보다 잘 작동했다는 실제 사용 후기, 그리고 긍정적인 반응이 이어졌습니다.",
+   "warnings": [
+    "일부 댓글 텍스트가 원문 수집 단계에서 절단됨",
+    "price_detail 정보 없음"
+   ],
+   "comments": [
+    {
+     "author": "Wiktoria Wójtowicz",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, I'm Wiktoria. I work on growth at Boski and hunted today's launch. Most shopping apps give you more to compare. Boski does the shopping for you. Boski is a personal shopper you text on WhatsApp, iMessage or Telegram, with apps for iOS, Android, Mac and the web. You tell it what you need once: what you want, your budget, and when you need it. Boski finds the best price, completes the purchase and tracks the delivery. If something doesn't fit, it handles the return. Give it the ",
+     "kr": "📌 안녕하세요 Product Hunt 여러분, 저는 Boski에서 그로스를 담당하고 오늘 런칭을 헌트한 Wiktoria입니다. 대부분의 쇼핑 앱은 비교할 선택지만 더 늘려주지만, Boski는 여러분을 대신해 직접 쇼핑을 해줍니다. Boski는 WhatsApp, iMessage, Telegram으로 문자를 주고받을 수 있는 개인 쇼퍼이며 iOS, Android, Mac, 웹 앱도 지원합니다. 원하는 상품, 예산, 필요한 시점만 한 번 알려주면 Boski가 최저가를 찾아 구매를 완료하고 배송을 추적하며, 맞지 않으면 반품까지 처리해 줍니다..."
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": false,
+     "text": "Shoes will test that $200 cover. Boski orders my usual size, the brand runs small, and now the correct size doesn't fit. Who pays for the return?",
+     "kr": "신발 구매가 그 200달러 보장의 진짜 시험대가 될 것 같네요. Boski가 제 평소 사이즈를 주문했는데 그 브랜드가 작게 나와서 제대로 주문한 사이즈인데도 안 맞으면 반품 비용은 누가 부담하나요?"
+    },
+    {
+     "author": "Wojciech Kulikowski",
+     "is_maker": true,
+     "text": "@mykyta\\_chernenko Thanks for the question! We want to cover every situation where Boski's action was different from your intent. If you need size 44 but get 43 we will refund you up to $200. If you received the same size that you asked for this is not Boski fault and we will not refund, but Boski will help you with sending the shoes back and getting the refund from the brand",
+     "kr": "@mykyta_chernenko 질문 감사합니다! 저희는 Boski의 처리가 사용자 의도와 달랐던 모든 상황을 보상하고자 합니다. 44 사이즈가 필요한데 43이 왔다면 최대 200달러까지 환불해 드립니다. 반면 요청하신 것과 동일한 사이즈를 받으신 경우에는 Boski의 과실이 아니므로 직접 환불해 드리지는 않지만, 신발을 반송하고 브랜드로부터 환불받는 절차를 Boski가 도와드립니다."
+    },
+    {
+     "author": "Wojciech Kulikowski",
+     "is_maker": true,
+     "text": "Hi Product Hunt! We have been working for boski since 6 months. We iterated a ton, shipped 4 different products and this is the first one that we are really proud of. We are building the best agent for buying and selling things online. It knows your taste and style, searches the internet for the best deals and tries to save you as much money as possible. We are shipping some exciting things like marketplace and payment card soon. Please try Boski and let us know what you think! It's free",
+     "kr": "안녕하세요 Product Hunt 여러분! 저희는 6개월 전부터 Boski를 만들어 왔습니다. 수많은 시행착오 끝에 4개의 제품을 출시했고, 이번 제품이 처음으로 진심으로 자부심을 느끼는 결과물입니다. 온라인에서 물건을 사고파는 최고의 에이전트를 만들고 있습니다. 사용자의 취향과 스타일을 파악해 인터넷에서 최적의 딜을 찾고 최대한 많은 돈을 아껴주려 합니다. 조만간 마켓플레이스와 결제 카드 같은 흥미로운 기능도 출시할 예정입니다. 무료이니 꼭 Boski를 써 보시고 의견 들려주세요!"
+    },
+    {
+     "author": "Miłosz Jankiewicz",
+     "is_maker": false,
+     "text": "great product!! How did you came up with the name?",
+     "kr": "멋진 제품이네요!! 이름은 어떻게 짓게 되셨나요?"
+    },
+    {
+     "author": "Wojciech Kulikowski",
+     "is_maker": true,
+     "text": "@jaaneek Thanks bro! We wanted to have a short memorable polish name and boski means great",
+     "kr": "@jaaneek 고마워요! 짧고 기억에 남는 폴란드어 이름을 짓고 싶었는데, boski가 '훌륭하다(멋지다)'라는 뜻이거든요."
+    },
+    {
+     "author": "Fryderyk Wiatrowski",
+     "is_maker": false,
+     "text": "It's good! Instinct didn't work for me on the uniqlo page. Boski did.",
+     "kr": "좋네요! 유니클로 페이지에서 Instinct는 제대로 안 됐는데 Boski는 잘 작동했습니다."
+    },
+    {
+     "author": "Wojciech Kulikowski",
+     "is_maker": true,
+     "text": "@fwiatrowski awesome",
+     "kr": "@fwiatrowski 최고네요!"
+    },
+    {
+     "author": "Wiktor Kluska",
+     "is_maker": true,
+     "text": "Hi all, I handle operations at Boski. @wojkuli and I built the rules Boski shops by: Boski Protection and our shopping policies - now Boski does the work. Hit me up if you have any questions.",
+     "kr": "안녕하세요 여러분, Boski에서 운영을 맡고 있습니다. @wojkuli와 함께 Boski Protection과 쇼핑 정책 등 Boski가 쇼핑할 때 따르는 규칙들을 설계했고, 이제는 Boski가 실제 일을 처리합니다. 궁금한 점이 있으시면 언제든 물어봐 주세요."
+    },
+    {
+     "author": "Kamil Kyzo",
+     "is_maker": false,
+     "text": "maaamma miaaa opaaa",
+     "kr": "맘마미아 오파!"
+    }
+   ],
+   "slug": "boski"
+  },
+  {
+   "rank": 5,
+   "name": "Pitch",
+   "tagline_en": "Create slides that win",
+   "tagline_kr": "성과를 만드는 프레젠테이션 슬라이드 제작",
+   "image": "https://ph-files.imgix.net/149b6a63-3a8e-4796-bcfe-aa01b93fab03.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://pitch.com/&utm_source=producthunt",
+   "categories": [
+    "Team collaboration software",
+    "Presentation Software",
+    "AI Presentation Software"
+   ],
+   "upvotes": 134,
+   "comments_count": 6,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Pitch는 전문가와 팀이 브랜드 일관성을 유지하면서 완성도 높은 슬라이드 덱을 빠르게 공동 제작·발표할 수 있는 AI 프레젠테이션 워크스페이스입니다. 테크, 미디어, 크리에이티브 분야의 팀들이 AI 기반 기능과 실시간 협업 워크플로를 활용해 몇 분 만에 수준 높은 발표 자료를 완성할 수 있도록 지원합니다. 디지털 세일즈 룸, 참여도 분석, 다양한 외부 도구 연동 기능을 함께 제공해 고객 미팅과 세일즈 클로징까지 한 흐름으로 연결합니다. 이번 12번째 Product Hunt 런칭에서는 Pitch MCP 서버를 선보이며, 기존 업무 도구의 컨텍스트를 AI 클라이언트와 연동해 더욱 빠르게 슬라이드를 생성할 수 있도록 확장했습니다. 직관적인 인터페이스와 세련된 템플릿, 빠른 속도를 바탕으로 Keynote나 Google Slides의 현대적 대안으로 자리매김하고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/pitch",
+   "comment_summary": "댓글에서는 기존 Pitch 사용자들의 MCP 서버 출시 환영과 함께 Claude와 ChatGPT 중 어떤 플랫폼 연동이 더 활발한지에 대한 궁금증이 공유되었습니다. 또한 MCP로 슬라이드를 생성할 때 기존 브랜드 템플릿 반영 비중, 슬라이드 내 주장의 원본 문서 출처 추적 가능 여부, 발표자 노트(speaker notes) 동시 작성 지원 여부 등 실무 중심의 기능 질문이 이어졌습니다.",
+   "warnings": [
+    "top5 런칭명은 'Pitch MCP'이나 제품 대표 페이지 기준 name·tagline·desc는 Pitch 전체 소개로 수집됨",
+    "is_maker=true 댓글 없음",
+    "price_model 및 price_detail 정보 없음",
+    "5번째 댓글에 리뷰 요약 블록이 혼입 및 절단됨"
+   ],
+   "comments": [
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "Top Product Hunter 📌 been using @Pitch since the early days. it’s fun, collaborative, and fast. even faster now using the mcp server. love it! ``` 𝚑𝚝𝚝𝚙𝚜://𝚖𝚌𝚙.𝚙𝚒𝚝𝚌𝚑.𝚌𝚘𝚖/𝚖𝚌𝚙 ```",
+     "kr": "Top Product Hunter 📌 초창기부터 @Pitch를 써왔습니다. 재미있고 협업하기 좋으며 빠르죠. 이제 MCP 서버까지 쓰니 훨씬 더 빨라졌네요. 정말 마음에 듭니다! ``` https://mcp.pitch.com/mcp ```"
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "Congrats with the launch! I also made an MCP for my app and it's interesting how it goes for you Recently I submitted it as a plugin to Claude and ChatGPT Claude approved it very quick, and I'm still waiting for ChatGPT What do people connect more, Claude or ChatGPT?",
+     "kr": "런칭 축하드립니다! 저도 제 앱용 MCP를 만들어서 어떻게 진행되고 있는지 궁금하네요. 최근에 Claude와 ChatGPT에 플러그인으로 제출했는데 Claude는 아주 빨리 승인되었고 ChatGPT는 아직 대기 중입니다. 사람들은 Claude와 ChatGPT 중 어느 쪽을 더 많이 연결해서 쓰나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Pulling context from the tools where the work already lives is the right starting point — my decks usually die in the copy-paste stage before design even starts. When the MCP generates a deck, how much does it lean on an existing on-brand template versus laying slides out from scratch? And can you trace a claim on a slide back to the source doc it came from, so you can sanity-check it before presenting?",
+     "kr": "실제 업무가 이뤄지는 도구에서 컨텍스트를 끌어오는 게 올바른 출발점이죠. 제 슬라이드들은 보통 디자인을 시작하기도 전에 복사·붙여넣기 단계에서 막히곤 하거든요. MCP가 덱을 생성할 때 기존의 브랜드 템플릿을 얼마나 활용하고, 반대로 처음부터 새로 레이아웃을 잡는 비중은 어느 정도인가요? 그리고 발표 전에 팩트 체크를 할 수 있도록 슬라이드의 특정 내용이 어떤 원본 문서에서 왔는지 추적할 수 있나요?"
+    },
+    {
+     "author": "arjun sah",
+     "is_maker": false,
+     "text": "I was wondering, Can it write speaker notes along with the slides, or only the slides?",
+     "kr": "궁금한 점이 있는데, 슬라이드와 함께 발표자 노트(speaker notes)도 작성해 주나요, 아니면 슬라이드만 만들어 주나요?"
+    },
+    {
+     "author": "fmerian",
+     "is_maker": false,
+     "text": "used Pitch to build Specify instead of Keynote, Google Slides •26 reviews user-friendly interface (12)real-time collaboration (6)beautiful templates (12)presentation analytics (2) Pitch isn't just blazingly fast, collaborative, and fun to use. Pitch also helps you create stunning presentations in minutes and get valuable insights from them. Compared to its alternatives, @Pitch is **blazingly fast, more collaborative, and more fun** to use. Ratings Ease of use Reliability Value for money Customiz",
+     "kr": "Keynote와 Google Slides 대신 Pitch로 Specify 자료를 제작함 • 리뷰 26개: 사용자 친화적 인터페이스(12), 실시간 협업(6), 아름다운 템플릿(12), 프레젠테이션 분석(2). Pitch는 단순히 엄청나게 빠르고 협업에 강하며 쓰기 재미있는 것에 그치지 않습니다. 몇 분 만에 멋진 프레젠테이션을 만들고 유용한 인사이트까지 얻을 수 있게 도와줍니다. 대안 도구들과 비교해 @Pitch는 **압도적으로 빠르고, 협업에 더 강하며, 더 재미있게** 쓸 수 있습니다. 평점: 사용 편의성, 신뢰성, 가성비, 커스터마이..."
+    }
+   ],
+   "slug": "pitch"
+  }
+ ]
+}
