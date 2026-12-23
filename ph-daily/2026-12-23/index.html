@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-23</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-23 · Top 5 · 수집 댓글 54개 · 수집 2026-12-23 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-23",
+ "collected_at": "2026-12-23 12:30 KST",
+ "summary": "오늘은 파운데이션 AI 모델(Claude Opus 5.6)을 중심으로 이커머스 리뷰 검증, 의료 AI 음성 예약, 광고 맞춤형 랜딩 페이지 자동화, AI 빌더용 모션 UI 키트까지 실무·버티컬 영역 전반에 걸친 제품들이 고르게 상위권을 차지했습니다. 단순한 AI 기능 소개보다 가짜·AI 리뷰 판별, 획일화된 AI 웹사이트 개선, 기존 병원 EHR 및 광고 계정과의 연동처럼 AI 시대의 신뢰성과 완성도 문제를 푸는 접근이 두드러집니다. 댓글에서도 미표기 협찬 탐지 기준, 변형 페이지의 noindex 기본 처리, 45개 EHR 연동과 음성 현지화, 장기 에이전트 작업에서의 토큰 효율 등 실제 도입과 검증에 직결된 구체적인 질의응답이 공통으로 이어졌습니다.",
+ "notable": [
+  {
+   "slug": "honestly",
+   "why": "AI·가짜 리뷰가 범람하는 가운데 쇼핑 페이지에서 소셜 후기를 바로 모아 광고·협찬을 가려주는 실용성으로 1위에 올랐습니다. 댓글에서는 미표기 협찬 탐지 방식과 언급량이 적은 신제품 표시 여부에 대한 질문이 이어졌고, 메이커가 자막·이미지·영상 텍스트와 계정 이력 분석 구조를 상세히 답하며 피드백을 수용하는 모습이 돋보였습니다."
+  },
+  {
+   "slug": "claude",
+   "why": "비전·공간 인지 능력을 끌어올린 Claude Opus 5.6 런칭으로, 코드만으로 3D 모델과 시각화·영상을 구현하는 역량과 개선된 글쓰기 품질이 커뮤니티의 주목을 받았습니다. 댓글에서는 코드 기반 그래픽 품질에 대한 감탄과 함께, 장기 에이전트 실행에서 컨텍스트 소모를 줄이는 토큰 효율 개선과 빨라진 도구 호출 체감에 대한 기대가 핵심 논점으로 꼽혔습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Honestly",
+   "tagline_en": "Honest reviews from social media, right where you shop",
+   "tagline_kr": "쇼핑하는 바로 그 자리에서 만나는 소셜 미디어의 솔직한 리뷰",
+   "image": "https://ph-files.imgix.net/0ba35110-d01e-44e8-989b-94dc65fa49f1.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://shop.usehonestly.com/&utm_source=producthunt",
+   "categories": [
+    "Data analysis tools",
+    "Platforms",
+    "Ecommerce"
+   ],
+   "upvotes": 265,
+   "comments_count": 80,
+   "maker": [
+    "Scott Davidson Jr."
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Shop Honestly는 온라인 쇼핑에서 부족한 신뢰 문제를 해결하기 위해 만들어진 무료 크롬 확장 프로그램입니다. 별점에만 의존하거나 여러 플랫폼을 직접 검색할 필요 없이 쇼핑몰 상품 페이지에서 Reddit, TikTok, YouTube, Instagram의 실제 제품 후기를 바로 확인할 수 있습니다. 광고, 협찬 콘텐츠, AI로 생성된 게시물을 자동으로 라벨링해 원클릭으로 진정성 있는 실사용자 의견을 가려낼 수 있도록 돕습니다. 특히 본문·자막·이미지·영상 내 텍스트와 계정 이력까지 분석해 표기되지 않은 숨은 광고와 제휴·협찬 게시물도 탐지합니다. Honestly 팀의 세 번째 Product Hunt 런칭으로, 구매 전 리뷰 검증 시간을 줄여 주는 소셜 리뷰 통합 도구입니다.",
+   "launch_url_used": "https://www.producthunt.com/products/honestly",
+   "comment_summary": "댓글에서는 가짜 리뷰와 AI 생성 리뷰가 넘쳐나는 상황에서 광고·협찬과 AI 콘텐츠를 구분해 주는 기능에 대한 높은 공감이 이어졌습니다. 사용자들은 언급량이 적은 신제품 처리 방식과 미표기 협찬 리뷰 탐지 기준에 대해 구체적으로 질문했습니다. 메이커 Scott Davidson Jr.는 텍스트·자막·이미지·영상·계정 이력 기반 탐지 방식을 상세히 설명하며, 소수 언급 표시 등 피드백을 향후 개발에 반영하겠다고 활발히 소통했습니다.",
+   "warnings": [
+    "top5.json 제품명(Shop Honestly)과 compact 제품명(Honestly) 상이",
+    "일부 댓글에 'Likely AI' 표기 포함 및 메이커 첫 댓글 말미 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I'm Scott, part of the team that created Shop Honestly. **Why we built it:** Before buying something, you can spend an hour digging through Reddit threads, TikToks, and YouTube reviews or trust a 4.7-star rating without knowing who's behind it. People share their honest experiences with products every day, but finding those conversations and separating organic opinions from sponsored content isn't easy. We knew there needed to be a better way. **What Shop Honestly is:** Shop",
+     "kr": "📌 안녕하세요 Product Hunt 👋 Shop Honestly를 만든 팀의 Scott입니다. **만든 이유:** 물건을 사기 전에 Reddit 스레드, TikTok, YouTube 리뷰를 한 시간씩 뒤지거나 누가 남겼는지도 모르는 4.7점 별점을 믿어야 하는 경우가 많습니다. 사람들은 매일 제품에 대한 솔직한 경험을 공유하지만, 그런 대화를 찾아내고 순수한 의견과 협찬 콘텐츠를 구분하기는 쉽지 않습니다. 더 나은 방법이 필요하다고 생각했습니다. **Shop Honestly 소개:** Shop"
+    },
+    {
+     "author": "Kamal Bothra",
+     "is_maker": false,
+     "text": "Likely AI @scott\\_davidson\\_jr congrats on launching again, and on the #2 finish last time. To answer your first question, I usually go to Reddit threads first and skim TikTok and YouTube comments after, because the specific complaints show up there and not in star ratings. My biggest frustration is not knowing which opinions are organic and which are sponsored, so labelling ads in one click is the part I like most. Curious how you handle a product with very few mentions so far?",
+     "kr": "(AI 작성 추정) @scott_davidson_jr 재런칭과 지난번 2위 달성을 축하합니다. 첫 번째 질문에 답하자면, 별점에는 나오지 않는 구체적인 불만 사항이 올라오기 때문에 저는 보통 Reddit 스레드를 먼저 보고 그다음 TikTok과 YouTube 댓글을 훑어봅니다. 가장 답답한 점은 어떤 의견이 순수 후기이고 어떤 것이 협찬인지 알기 어렵다는 점이라, 원클릭으로 광고를 라벨링해 주는 기능이 가장 마음에 듭니다. 지금까지 언급이 아주 적은 제품은 어떻게 처리하는지 궁금하네요?"
+    },
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "@kamal\\_bothra Thanks Kamal! It depends on how many posts exist across Reddit, TikTok, YouTube and Instagram - we pull in whatever we can. What niche item would you check first for such a product?",
+     "kr": "@kamal_bothra 감사합니다, Kamal! Reddit, TikTok, YouTube, Instagram에 게시물이 얼마나 존재하는지에 따라 다르며, 저희가 가져올 수 있는 것은 최대한 모두 수집합니다. 그런 제품이라면 어떤 틈새 아이템을 가장 먼저 확인해 보고 싶으신가요?"
+    },
+    {
+     "author": "Kamal Bothra",
+     "is_maker": false,
+     "text": "@scott\\_davidson\\_jr thanks, that makes sense, and falling back to adjacent products is a good workaround. I'd try it first on a small-brand gadget that just launched, like a new desk accessory, since those have a handful of threads at best. Does it flag when a product has only a couple of mentions so people know how much weight to give them?",
+     "kr": "@scott_davidson_jr 답변 감사합니다. 이해가 되네요. 인접 제품으로 보완하는 것도 좋은 해결책인 것 같습니다. 저는 새로 나온 데스크 액세서리처럼 막 출시된 소규모 브랜드 가젯에 먼저 써보고 싶어요. 그런 제품은 많아야 스레드 몇 개뿐이니까요. 제품 언급이 몇 건밖에 없을 때 사용자가 어느 정도 비중을 두고 봐야 할지 알 수 있게 별도로 표시해 주나요?"
+    },
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "@kamal\\_bothra That's a great approach. There is not a flag so to speak more than just a thinner analysis of what exists since we count the number of posts and mentions. You bring. up an interesting point we will keep in mind though for future development - thanks Kamal!!!",
+     "kr": "@kamal_bothra 좋은 접근이네요. 게시물과 언급 수를 집계하기 때문에 존재하는 데이터만큼 간략한 분석이 제공될 뿐, 별도의 플래그가 있는 것은 아닙니다. 하지만 향후 개발 시 참고할 만한 아주 흥미로운 포인트를 짚어 주셨네요. 감사합니다 Kamal!!!"
+    },
+    {
+     "author": "Shivam👾",
+     "is_maker": false,
+     "text": "@scott\\_davidson\\_jr How doy you detect sponsored reviews that aren't disclosed?",
+     "kr": "@scott_davidson_jr 협찬 표기가 없는 협찬 리뷰는 어떻게 탐지하나요?"
+    },
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "@shivam696 Great question! We flag posts that look Paid, Gifted, Affiliate or Store based on the text in the transcript, description, caption, and even text in the actual image/video of the post as well as look at the account history to determine what kind of content is usually produced. This happens often in social media, but we are able to pick up on any of the triggers a human taking time to analyze a post for an ad can. What are the dead giveaways that you see for undisclosed ads?",
+     "kr": "@shivam696 좋은 질문입니다! 자막(트랜스크립트), 설명, 캡션은 물론 실제 게시물의 이미지·영상 속 텍스트까지 분석하고, 계정 이력을 살펴 평소 어떤 유형의 콘텐츠를 제작하는지 파악해 유료 광고, 제품 제공, 제휴, 스토어 홍보로 보이는 게시물에 플래그를 표시합니다. 소셜 미디어에서는 이런 경우가 흔하지만, 사람이 시간을 들여 광고 여부를 분석할 때 포착할 수 있는 단서들을 저희도 잡아낼 수 있습니다. 미표기 광고를 볼 때 가장 확실한 신호라고 느끼시는 점은 무엇인가요?"
+    },
+    {
+     "author": "Vivek Chand",
+     "is_maker": false,
+     "text": "@scott\\_davidson\\_jr Congrats on the launch. Real verified opinions where you shop is exactly right, fake reviews everywhere. Excited see Honestly grow.",
+     "kr": "@scott_davidson_jr 런칭을 축하합니다. 가짜 리뷰가 넘쳐나는 상황에서 쇼핑하는 자리에서 바로 진짜 검증된 의견을 본다는 콘셉트가 딱 맞네요. Honestly의 성장이 기대됩니다."
+    },
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "@vivek\\_chand Really appreciate the words of encouragement Vivek! What sort of platforms are you excited to see real reviews on the most?",
+     "kr": "@vivek_chand 따뜻한 응원 말씀 정말 감사합니다, Vivek! 어떤 플랫폼의 실제 리뷰를 가장 기대하고 계신가요?"
+    },
+    {
+     "author": "Paolo from Honestly",
+     "is_maker": false,
+     "text": "@scott\\_davidson\\_jr @vivek\\_chand Thanks for the support, Vivek! Really appreciate you cheering us on, hope you enjoy the product!! 😊",
+     "kr": "@scott_davidson_jr @vivek_chand 응원 감사합니다, Vivek! 격려해 주셔서 정말 감사하고 제품을 즐겁게 사용하시길 바랍니다!! 😊"
+    },
+    {
+     "author": "Christian Hamann",
+     "is_maker": false,
+     "text": "@scott\\_davidson\\_jr The AI generated part changed it most for me. Reviews all read the same now, same phrases and same clean grammar. I check who wrote something before I trust what it says, which feels backwards. Knowing what is a real person and what's generated, that's the part I'd actually want.",
+     "kr": "@scott_davidson_jr 제게 가장 큰 차이를 만들어 준 부분은 AI 생성 여부 판별입니다. 요즘 리뷰는 다 똑같은 표현과 매끈한 문법으로 읽히거든요. 내용을 믿기 전에 누가 썼는지부터 확인해야 하니 주객이 전도된 기분입니다. 실제 사람이 쓴 글인지 AI가 생성한 글인지 알 수 있는 점이 바로 제가 진짜 원하는 기능입니다."
+    },
+    {
+     "author": "Scott Davidson Jr.",
+     "is_maker": true,
+     "text": "@visualfusion Hi Christian, great point and this is a lot of the feedback we get! AI generated content is only becoming more & more prevalent, so being able to differentiate it without having to put the effort in to do so is not only important but a high value point for our current users. Thanks for the comment :)",
+     "kr": "@visualfusion 안녕하세요 Christian, 핵심을 짚어 주셨고 실제로 가장 많이 받는 피드백 중 하나입니다! AI 생성 콘텐츠가 갈수록 늘어나는 만큼, 별도 수고 없이 이를 구분할 수 있다는 점이 중요할 뿐 아니라 현재 사용자들에게도 높은 가치를 주고 있습니다. 댓글 감사합니다 :)"
+    }
+   ],
+   "slug": "honestly"
+  },
+  {
+   "rank": 2,
+   "name": "Claude by Anthropic",
+   "tagline_en": "A family of foundational AI models",
+   "tagline_kr": "파운데이션 AI 모델 패밀리",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/f3bba059-205a-4397-922c-c7d3902d4627/896f2ec8ea50ca83506ceb3179c834fdc3ea0b8c58bf16cbe4bb28a9a9a54576.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=419",
+   "website": "https://claude.com/product/claude-duet&utm_source=producthunt",
+   "categories": [
+    "LLMs",
+    "AI Chatbots"
+   ],
+   "upvotes": 236,
+   "comments_count": 9,
+   "maker": [],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Claude는 신뢰성 있고 해석 가능하며 제어 가능한 AI 시스템을 연구하는 Anthropic의 대표적인 AI 어시스턴트이자 파운데이션 모델 패밀리입니다. 이번 51번째 Product Hunt 런칭으로 소개된 Claude Opus 5.6은 비전과 공간 인지 능력에서 가장 큰 도약을 이뤘습니다. 코드를 작성해 시뮬레이션, 시각화, 3D 모델은 물론 이미지와 영상까지 직접 만들어 낼 수 있습니다. Anthropic의 직소 퍼즐 테스트에서 Opus 5.5가 한 번도 완수하지 못한 과제를 5회 모두 13~17분 내에 해결했으며, Artificial Analysis Intelligence Index에서 65점으로 1위를 기록했습니다. 코딩 효율과 글쓰기 품질, 토큰 효율성까지 전반적으로 개선되어 다양한 규모의 실무와 장기 에이전트 작업에 폭넓게 활용됩니다.",
+   "launch_url_used": "https://www.producthunt.com/products/claude",
+   "comment_summary": "헌터 KP가 Claude Opus 5.6의 공간 인지, 코드 기반 그래픽 생성, 벤치마크 성과를 소개하며 토론을 열었습니다. 댓글에서는 코드만으로 구현하는 그래픽 품질에 대한 감탄과 함께 통합 이미지·오디오 생성 지원에 대한 기대가 나왔습니다. 또한 글쓰기 품질 개선, Claude Code·Claude Design·에이전트를 아우르는 워크플로우 만족도, 적은 토큰 소모와 빠른 도구 호출에 대한 긍정적 반응이 이어졌습니다.",
+   "warnings": [
+    "top5.json 런칭명(Claude Opus 5.6)과 compact 제품명(Claude by Anthropic) 상이",
+    "메이커(is_maker=true) 댓글 없음",
+    "헌터 첫 댓글 말미 잘림"
+   ],
+   "comments": [
+    {
+     "author": "KP",
+     "is_maker": false,
+     "text": "Hunter 📌 Hey PH community 👋 Excited to hunt Claude Opus 5.6 today. Anthropic just released Claude Opus 5.6, and the biggest leap is in vision and spatial awareness. It builds simulations, visualizations and 3D models, and it makes its own images and videos by writing code. In Anthropic's jigsaw test, Opus 5.6 finished all five runs in 13 to 17 minutes while Opus 5.5 didn't finish once, and it also tops the Artificial Analysis Intelligence Index with a score of 65. Anthropic announced it on X \\he",
+     "kr": "헌터 📌 안녕하세요 PH 커뮤니티 👋 오늘 Claude Opus 5.6을 소개하게 되어 기쁩니다. Anthropic이 방금 Claude Opus 5.6을 출시했으며, 가장 큰 도약은 비전과 공간 인지 능력입니다. 시뮬레이션, 시각화, 3D 모델을 제작하고 코드를 작성해 자체적으로 이미지와 영상까지 만듭니다. Anthropic의 직소 퍼즐 테스트에서 Opus 5.5는 단 한 번도 완료하지 못한 반면 Opus 5.6은 5회 모두 13~17분 만에 마쳤으며, Artificial Analysis Intelligence Index에서도 65점으로 1위에 올랐습니다. Anthropic은 X에서 이를 발표했습니다 \\he"
+    },
+    {
+     "author": "Gary George",
+     "is_maker": false,
+     "text": "How do graphics work in Opus 5.6? OpenAI has ImageGen, but it seems like Cloud relies on 3D models and vector graphics. Is that the right way to think about it?",
+     "kr": "Opus 5.6에서 그래픽은 어떻게 작동하나요? OpenAI에는 ImageGen이 있지만, Claude는 3D 모델과 벡터 그래픽에 의존하는 것처럼 보이네요. 그렇게 이해하면 맞을까요?"
+    },
+    {
+     "author": "KP",
+     "is_maker": false,
+     "text": "Hunter @garygeo yeah it’s all code",
+     "kr": "헌터 @garygeo 네, 전부 코드로 구현됩니다."
+    },
+    {
+     "author": "Gary George",
+     "is_maker": false,
+     "text": "@thisiskp\\_ It really is amazing how good the quality is getting considering it is only code. I'd love to see the team tackle integrated image and audio generation. Then Claude would really be a \"one stop shop\" for building.",
+     "kr": "@thisiskp_ 오직 코드만으로 이 정도 품질이 나온다는 게 정말 놀랍습니다. 앞으로 팀이 통합 이미지·오디오 생성까지 지원해 주면 좋겠어요. 그러면 Claude가 제작을 위한 진정한 \"원스톱 숍\"이 될 겁니다."
+    },
+    {
+     "author": "Ramin",
+     "is_maker": false,
+     "text": "Writing has also gotten a lot better. Opus 5 was terrible, 5.5 a big step forward, and with 5.6 I'm now pondering going back to Claude for writing as well.",
+     "kr": "글쓰기 품질도 훨씬 좋아졌습니다. Opus 5는 형편없었고 5.5에서 크게 발전했는데, 5.6을 보니 이제 글쓰기 용도로도 다시 Claude로 돌아갈까 고민 중입니다."
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "I'm a big fan of Claude Code, moved to it from Cursor a year ago and never even thought about changing my subscription since then Congrats on the launch! Anthropic products cover pretty much all my tasks now, Claude Design for the design, Claude Code to bring that design to life, and agents for the stuff that repeats",
+     "kr": "Claude Code의 열렬한 팬입니다. 1년 전 Cursor에서 갈아탄 뒤로 구독을 바꿀 생각조차 한 적이 없어요. 런칭을 축하합니다! 이제 디자인은 Claude Design, 구현은 Claude Code, 반복 작업은 에이전트로 Anthropic 제품군이 제 업무 대부분을 커버합니다."
+    },
+    {
+     "author": "Jitesh Ghanchi",
+     "is_maker": false,
+     "text": "i can't wait to skip my sleep to use all 2x usage.",
+     "kr": "2배 사용량을 다 쓰려고 잠을 줄일 생각에 벌써 설레네요."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Lower token use alongside better coding is the combination that actually matters day to day — a smarter model that burns through context faster doesn't help much on longer agent runs. Curious how the faster tool use feels on multi-step tasks where most of the time is spent waiting between calls.",
+     "kr": "토큰 사용량 감소와 코딩 성능 향상은 일상 업무에서 가장 중요한 조합입니다. 똑똑하더라도 컨텍스트를 빠르게 소모하는 모델은 긴 에이전트 실행에는 큰 도움이 되지 않거든요. 호출 사이 대기 시간이 대부분을 차지하는 다단계 작업에서 더 빨라진 도구 사용이 실제로 어떻게 체감될지 궁금합니다."
+    }
+   ],
+   "slug": "claude"
+  },
+  {
+   "rank": 3,
+   "name": "Recupra",
+   "tagline_en": "Win back the revenue your clinic loses to empty slots",
+   "tagline_kr": "빈 진료 슬롯으로 병원이 잃는 매출을 되찾으세요",
+   "image": "https://ph-files.imgix.net/ef0bafd4-9708-4fa6-ab2a-629f1fb6cdb9.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://recupra.com/&utm_source=producthunt",
+   "categories": [
+    "Scheduling software",
+    "Medical",
+    "AI Voice Agents"
+   ],
+   "upvotes": 220,
+   "comments_count": 41,
+   "maker": [
+    "Ian Spektor",
+    "Mateo Sapiurka"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Recupra는 병·의원이 예약 취소, 노쇼, 정기 검진 시기가 지난 환자 등으로 인해 놓치는 진료 방문을 찾아 다시 확보해 주는 AI 음성·문자 에이전트 서비스입니다. 추가 접수 인력 없이 적절한 환자에게 직접 전화와 문자를 보내 재예약을 유도하고, 병원의 EHR(전자의무기록) 시스템에 바로 일정을 등록합니다. 현재 45개 이상의 EHR 연동을 지원하며, 확보된 방문이 실제로 창출하는 매출까지 가시적으로 보여 줍니다. 병원은 예약이 성사된 방문 건당 비용만 지불하는 성과 기반 요금제로 부담 없이 도입할 수 있습니다. 웹사이트 데모에서 환자 입장으로 AI 전화를 직접 체험하고 월간 빈 슬롯의 손실 가치를 계산해 본 뒤 100달러 크레딧으로 시작할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/recupra",
+   "comment_summary": "댓글에서는 의료·클리닉 분야에 특화한 이유, 국가별 음성 현지화 지원 여부, 특정 EHR 연동 및 웹 위젯 제공 여부, 환자 연락 빈도와 반복 노쇼 처리 방식 등 실무적인 질문이 집중되었습니다. 공동 창업자 Ian Spektor와 Mateo Sapiurka는 약 10년간의 헬스케어 경험을 바탕으로 45개 EHR과 깊이 연동하고 있으며, Retell AI 기반으로 미국 외 영국·유럽·캐나다·중남미에서도 다양한 음성을 지원한다고 답했습니다. 또한 문자 전용 옵션을 포함해 연락 주기를 병원별로 유연하게 설정할 수 있음을 안내하며 적극적인 소통을 보였습니다.",
+   "warnings": [
+    "일부 메이커 댓글 말미 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Ian Spektor",
+     "is_maker": true,
+     "text": "📌 **Hi Product Hunt! I'm Ian, cofounder and CTO at Recupra.** Thanks @jonnotie for hunting us. Every clinic loses visits it never sees on a report. A patient cancels at 8 AM and the 10:00 slot sits empty. A no-show never gets rebooked. A patient who was due back in four weeks drifts away. Nobody at the front desk has time to chase all of it, so the revenue just goes. Recupra finds those visits and wins them back. We built it after years of working with healthcare teams at Puppeteer AI, where we ",
+     "kr": "📌 **안녕하세요 Product Hunt! Recupra의 공동 창업자 겸 CTO Ian입니다.** 헌팅해 주신 @jonnotie님 감사합니다. 모든 병원은 리포트에도 잡히지 않는 진료 방문을 잃고 있습니다. 오전 8시에 환자가 취소하면 10시 슬롯은 빈 채로 남고, 노쇼 환자는 다시 예약되지 않으며, 4주 뒤 재방문해야 할 환자는 잊힌 채 이탈합니다. 프런트 직원들은 이를 일일이 챙길 시간이 없어 매출이 그대로 사라집니다. Recupra는 그런 방문을 찾아내 되찾아 줍니다. Puppeteer AI에서 수년간 헬스케어 팀들과 함께 일한 끝에 만들었으며, 그 과정에서 "
+    },
+    {
+     "author": "Anant Gupta",
+     "is_maker": false,
+     "text": "Any reason for you to make it very specific to a use case of clinics versus expanding it to other industries like consultants and other professionals that require calls or meetings or appointments to be booked?",
+     "kr": "컨설턴트나 전화·미팅·예약이 필요한 다른 전문 직종으로 확장하지 않고 병·의원 사례에 아주 특화해 만든 이유가 있나요?"
+    },
+    {
+     "author": "Ankur Jeswani",
+     "is_maker": false,
+     "text": "@iamanantgupta I was exactly going to say this, maybe the clinics as a category are underserved, and hence they decided. Would love to hear from the makers/founders.",
+     "kr": "@iamanantgupta 저도 딱 그 질문을 하려던 참이었어요. 아마 병원 카테고리가 상대적으로 소외되어 있어서 선택한 것 아닐까 싶은데, 메이커와 창업자분들의 생각을 듣고 싶네요."
+    },
+    {
+     "author": "Ian Spektor",
+     "is_maker": true,
+     "text": "@iamanantgupta @ankur\\_jeswani I wouldn't say clinics are underserved, for us it's more about experience: we've spent years working with healthcare teams, so we know their workflows and where visits get lost. Going deep in one industry also lets us integrate properly with their systems (45 EHRs so far) instead of being a generic scheduler.",
+     "kr": "@iamanantgupta @ankur_jeswani 병원이 소외된 시장이라기보다는 저희 경험 때문입니다. 수년간 헬스케어 팀들과 일해 왔기에 병원 워크플로우와 어디서 방문이 누수되는지 잘 알고 있습니다. 한 산업을 깊이 파고들어야 범용 스케줄러에 그치지 않고 병원 시스템과 제대로 연동(현재까지 45개 EHR 연동)할 수 있습니다."
+    },
+    {
+     "author": "Ian Spektor",
+     "is_maker": true,
+     "text": "@iamanantgupta Hi! Great question (and one we've asked ourselves many times over). TLDR: we've been building in healthcare for the better part of a decade and want to keep doing so :) That said, we already work with partners in adjacent industries and are generally open to new use cases where the same problems show up.",
+     "kr": "@iamanantgupta 안녕하세요! 좋은 질문이며 저희 스스로도 여러 번 고민해 본 주제입니다. 요약하자면 거의 10년 가까이 헬스케어 분야에서 제품을 만들어 왔고 계속 이 영역에 집중하고 싶습니다 :) 다만 이미 인접 산업 파트너들과도 협업하고 있으며, 같은 문제가 발생하는 새로운 활용 사례에도 열려 있습니다."
+    },
+    {
+     "author": "Kruti Parekh",
+     "is_maker": false,
+     "text": "Congrats on the launch. Is this localised to a country or location agnostic? Assuming there is voice model involved so wondering if the speech gets localised.",
+     "kr": "런칭을 축하합니다. 특정 국가에 한정되나요, 아니면 지역과 무관한가요? 음성 모델이 포함될 텐데 억양이나 언어도 현지화되는지 궁금합니다."
+    },
+    {
+     "author": "Ian Spektor",
+     "is_maker": true,
+     "text": "@krutiparekh16 thank you! It isn't. We mostly work with partners in the US, but are also already live in the UK, Europe, Canada and LatAm. We use Retell AI under the hood for voice AI and support every voice from every voice provider there (ElevenLabs, Cartesia, Retell's own voices, ...), and work with each clinic to find the perfect one for their population.",
+     "kr": "@krutiparekh16 감사합니다! 특정 국가에 국한되지 않습니다. 주로 미국 파트너들과 일하지만 영국, 유럽, 캐나다, 중남미에서도 이미 서비스 중입니다. 음성 AI 엔진으로 Retell AI를 사용하며 ElevenLabs, Cartesia, Retell 자체 음성 등 연동된 모든 제공업체의 음성을 지원하고, 각 병원의 환자층에 가장 잘 맞는 음성을 함께 찾아 적용합니다."
+    },
+    {
+     "author": "Philip Loyd",
+     "is_maker": false,
+     "text": "Congrats on the launch! I’ve got a doctor’s office client that may love to try out your service to replace their current simple chatbot one they have now. Questions I know they’d have… do you connect to Updox? Is there a website scheduling widget or AI assistance that can intake patients online? Separately, how did you come to decide on using your outcome based revenue model? Has it been successful thus far?",
+     "kr": "런칭 축하합니다! 현재 단순한 챗봇을 쓰고 있는데 여러분 서비스로 교체해 보고 싶어 할 만한 병원 고객사가 있습니다. 그쪽에서 물어볼 만한 질문이 몇 가지 있는데요. Updox와 연동되나요? 웹사이트 예약 위젯이나 온라인 환자 문진을 돕는 AI 기능도 있나요? 별도로 성과 기반 수익 모델을 채택하게 된 배경과 지금까지의 성과도 궁금합니다."
+    },
+    {
+     "author": "Mateo Sapiurka",
+     "is_maker": true,
+     "text": "@philip\\_loyd thanks Philip! Not yet for Updox, but we're open to exploring it for new clients. We've already done that with Tellescope, Charm Connect and a few clinics' own custom systems. Same with a web widget: not there today, but I'd love to hear what your client would want from it. Right now Recupra works over phone and text: it answers patient calls, books straight into the EHR, and can call new patients to go through intake questions. Which EHR do they use? On pricing, clinics are tired ",
+     "kr": "@philip_loyd 감사합니다 Philip! Updox는 아직 미지원이지만 신규 고객을 위해 연동을 검토할 의향이 있습니다. 이미 Tellescope, Charm Connect 및 일부 병원의 자체 시스템도 그렇게 연동했습니다. 웹 위젯도 현재는 없지만 고객사가 어떤 기능을 원하는지 듣고 싶습니다. 현재 Recupra는 전화와 문자로 작동하며 환자 전화를 응대하고 EHR에 바로 예약하며 신규 환자에게 전화를 걸어 문진 질문을 진행할 수도 있습니다. 어떤 EHR을 사용하시나요? 요금제의 경우 병원들이 지쳐 "
+    },
+    {
+     "author": "Eldar Miensutov",
+     "is_maker": false,
+     "text": "lol my dentist needs this badly. how many times does it call a patient before it gives up",
+     "kr": "ㅋㅋ 저희 치과에 이게 정말 절실하네요. 환자에게 포기하기 전까지 몇 번이나 전화를 거나요?"
+    },
+    {
+     "author": "Ian Spektor",
+     "is_maker": true,
+     "text": "@eldarmiensutov I think everyone's does :) Cadence of calls/texts is configurable, we work with each partner to strike a balance between optimizing how fast and effectively we fill their calendar and how insistent we are in reaching out to their patients. Some clinics prefer doing texts only and that's OK (patient receives a link to a white-labeled UI with the appointment offer). And at most we recommend doing 2 or 3 calls/texts spaced over a couple days.",
+     "kr": "@eldarmiensutov 아마 모든 분의 치과가 그럴 거예요 :) 전화와 문자 빈도는 설정 가능하며, 예약을 얼마나 빠르고 효과적으로 채울지와 환자에게 얼마나 적극적으로 연락할지 사이에서 각 파트너와 균형을 맞춥니다. 문자만 보내기를 선호하는 병원도 지원합니다(환자가 화이트라벨 예약 제안 UI 링크를 받습니다). 보통 며칠 간격으로 최대 2~3회 연락하는 것을 권장합니다."
+    },
+    {
+     "author": "Deepak 🏆",
+     "is_maker": false,
+     "text": "How does Recupra handle patients who repeatedly cancel or miss their appointments?",
+     "kr": "예약을 반복적으로 취소하거나 노쇼하는 환자는 Recupra가 어떻게 처리하나요?"
+    }
+   ],
+   "slug": "recupra"
+  },
+  {
+   "rank": 4,
+   "name": "Tinct AI",
+   "tagline_en": "Same ads, more conversions. Tinct builds the pages.",
+   "tagline_kr": "같은 광고로 더 높은 전환율. Tinct가 랜딩 페이지를 만들어 드립니다.",
+   "image": "https://ph-files.imgix.net/fab016a7-8128-4c89-a551-52f31f2b78c0.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.tinct.ai/&utm_source=producthunt",
+   "categories": [
+    "Advertising tools",
+    "Marketing automation platforms",
+    "Landing page builders"
+   ],
+   "upvotes": 191,
+   "comments_count": 34,
+   "maker": [
+    "Aurélia Zambon",
+    "Antony Cohen"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Tinct AI는 이미 집행 중인 광고를 그대로 유지하면서도 전환율을 높일 수 있도록 맞춤형 랜딩 페이지를 자동 생성해 주는 마케팅 자동화 도구입니다. 광고 계정을 연결하면 캠페인, 광고 그룹, 개별 광고의 맥락을 읽어 기존 웹사이트와 브랜드 스타일에 맞는 전용 페이지를 대신 제작합니다. 광고를 클릭한 방문자가 광고에서 약속한 메시지와 정확히 일치하는 페이지로 이동하게 되어 동일한 광고비로 더 높은 전환 성과를 이끌어 냅니다. 자사 사이트를 분석해 톤앤매너·색상·메시지·규정 등을 담은 브랜드북을 구축하며, AI가 근거 없는 수치나 고객 인용문을 임의로 지어내지 않도록 설계되었습니다. 모든 페이지는 블록 단위로 편집·잠금할 수 있고, 사용자의 최종 승인 없이는 게시되지 않습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/tinct-ai",
+   "comment_summary": "댓글에서는 런칭 축하 인사와 함께 도어웨이 페이지 방지를 위한 noindex 기본 설정 여부, 기존 사이트가 일관되지 않을 때 브랜드 가이드라인을 따르는 방식, 게시 전 검토 및 정확성 보장 방법에 대한 질문이 이어졌습니다. 공동 창업자 Antony Cohen과 Aurélia Zambon은 변형 페이지는 기본 noindex로 처리되며, 사이트에서 생성한 브랜드북을 사용자가 직접 수정하면 이후 모든 페이지가 해당 기준을 따른다고 설명했습니다. 또한 블록 단위 편집·잠금과 사전 승인 절차를 통해 브랜드 일관성과 정보 정확성을 지킬 수 있음을 강조했습니다.",
+   "warnings": [
+    "메이커 첫 댓글 말미 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Aurélia Zambon",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt, Aurélia here, CPO and co-founder of Tinct with @antony\\_cohen and @jean\\_bonnenfant\\_tinct .👋 Thanks to @fmerian for hunting Tinct! You already run ads and pay for the clicks. Tinct makes those same ads bring back more, with nothing to build. Connect your account. Tinct reads your campaigns, ads and context hints, and writes a page for each one you tick, from your own site, in your brand. Nothing goes live until you approve it. Why it works: people who click want a page that ",
+     "kr": "📌 안녕하세요 Product Hunt, @antony_cohen 및 @jean_bonnenfant_tinct와 함께 Tinct를 공동 창업한 CPO Aurélia입니다. 👋 Tinct를 헌팅해 주신 @fmerian님 감사합니다! 이미 광고를 집행하고 클릭 비용을 지불하고 계실 텐데요, Tinct는 따로 페이지를 만들지 않고도 같은 광고에서 더 많은 성과를 끌어냅니다. 계정을 연결하면 Tinct가 캠페인, 광고, 맥락 힌트를 읽어 선택한 항목마다 자사 사이트와 브랜드에 맞는 페이지를 작성합니다. 승인하기 전에는 아무것도 게시되지 않습니다. 효과가 있는 이유는 클릭한 사람들이 원하는 페이지가 "
+    },
+    {
+     "author": "Sylvain Utard",
+     "is_maker": false,
+     "text": "@antony\\_cohen @jean\\_bonnenfant\\_tinct @fmerian @aurelia\\_zambon Congrats on the launch!",
+     "kr": "@antony_cohen @jean_bonnenfant_tinct @fmerian @aurelia_zambon 런칭을 축하합니다!"
+    },
+    {
+     "author": "Antony Cohen",
+     "is_maker": true,
+     "text": "@sylvainutard Thanks !!",
+     "kr": "@sylvainutard 감사합니다!!"
+    },
+    {
+     "author": "Kevin Hawkins",
+     "is_maker": false,
+     "text": "@antony\\_cohen @jean\\_bonnenfant\\_tinct @fmerian @aurelia\\_zambon Congratulations on the launch! 🥂",
+     "kr": "@antony_cohen @jean_bonnenfant_tinct @fmerian @aurelia_zambon 런칭 축하드려요! 🥂"
+    },
+    {
+     "author": "Antony Cohen",
+     "is_maker": true,
+     "text": "@kevinhawkinsdc Thanks !!",
+     "kr": "@kevinhawkinsdc 감사합니다!!"
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "@antony\\_cohen @jean\\_bonnenfant\\_tinct @fmerian @aurelia\\_zambon are the pages noindex by default? one page per keyword is close to what Google calls doorway pages once they get indexed",
+     "kr": "@antony_cohen @jean_bonnenfant_tinct @fmerian @aurelia_zambon 생성된 페이지는 기본적으로 noindex인가요? 키워드당 하나의 페이지가 색인되면 Google이 말하는 도어웨이 페이지에 가까워질 수 있어서요."
+    },
+    {
+     "author": "Antony Cohen",
+     "is_maker": true,
+     "text": "@artem\\_fedorovich Yes variants are noindex but the original page is not by default.",
+     "kr": "@artem_fedorovich 네, 변형 페이지는 기본으로 noindex 처리되지만 원본 페이지는 그렇지 않습니다."
+    },
+    {
+     "author": "Aurélia Zambon",
+     "is_maker": true,
+     "text": "Thanks ! Each page is written from two sources at once. The ad. That sets what the page has to say first, so it keeps the promise people clicked on. The brand book. Tinct builds it once from your site, and every page shares it. So the angle changes from one ad to the next, but the voice doesn't. Our agents check that it fits your brand and review the design, and fix it if something's off. Then it's your turn: you review every page before it goes live.",
+     "kr": "감사합니다! 각 페이지는 두 가지 소스를 동시에 바탕으로 작성됩니다. 첫째는 광고로, 클릭한 사용자가 기대한 약속을 지키기 위해 페이지가 가장 먼저 전해야 할 내용을 정합니다. 둘째는 브랜드북으로, Tinct가 사이트에서 한 번 구축해 두면 모든 페이지가 이를 공유합니다. 따라서 광고마다 소구점은 달라져도 브랜드 보이스는 유지됩니다. 에이전트가 브랜드 적합성과 디자인을 검토해 어긋난 부분을 수정하고, 마지막으로 사용자가 게시 전 모든 페이지를 검토하게 됩니다."
+    },
+    {
+     "author": "Kevin Hawkins",
+     "is_maker": false,
+     "text": "Congrats Jean and team! Love that approval and locked blocks are built in. How does Tinct handle a brand whose live site is inconsistent? Does it follow the site or the guidelines?",
+     "kr": "Jean과 팀 여러분 축하합니다! 승인 절차와 블록 잠금 기능이 내장된 점이 마음에 드네요. 현재 운영 중인 사이트가 일관되지 않은 브랜드는 Tinct가 어떻게 처리하나요? 사이트를 따르나요, 아니면 가이드라인을 따르나요?"
+    },
+    {
+     "author": "Aurélia Zambon",
+     "is_maker": true,
+     "text": "@kevinhawkinsdc Great question, and a very common situation! Tinct starts from your live site and turns it into a brand book: positioning, tone of voice, words to use and avoid, colors, compliance rules. Then you have the last word. You can add notes and links before it reads your site, and edit the result directly. So if the site and your guidelines disagree, correct it once in the brand book, and new pages follow that version, not the site.",
+     "kr": "@kevinhawkinsdc 아주 좋은 질문이고 실제로 매우 흔한 상황입니다! Tinct는 운영 중인 사이트에서 출발해 포지셔닝, 톤앤매너, 권장·금지 표현, 색상, 컴플라이언스 규정을 담은 브랜드북으로 정리합니다. 그다음 최종 결정권은 사용자에게 있습니다. 사이트를 읽기 전에 메모와 링크를 추가할 수 있고 결과를 직접 편집할 수도 있습니다. 따라서 사이트와 가이드라인이 다를 경우 브랜드북에서 한 번만 수정해 두면 새 페이지는 사이트가 아니라 수정된 버전을 따릅니다."
+    },
+    {
+     "author": "Sakshi Kushwaha",
+     "is_maker": false,
+     "text": "Love the idea of matching every landing page to the promise of its ad. How does Tinct keep the pages on-brand and accurate when pulling from an existing site? And can we review them before the are published?",
+     "kr": "모든 랜딩 페이지를 광고의 약속에 맞춘다는 아이디어가 정말 좋네요. 기존 사이트에서 내용을 가져올 때 브랜드 일관성과 정확성은 어떻게 유지하나요? 그리고 게시 전에 검토할 수 있나요?"
+    },
+    {
+     "author": "Aurélia Zambon",
+     "is_maker": true,
+     "text": "@sakshi\\_kushwaha6 Yes, you review every page before it's published. You can edit it block by block, and nothing goes live until you approve it. On-brand: Tinct reads your site once and builds a brand book from it (voice, colors, messaging). You can correct anything in it, and every page follows it. Accurate: Tinct works from your own page, campaign and brand book, and our AI is instructed never to invent claims, numbers or customer quotes. You can also lock some blocks",
+     "kr": "@sakshi_kushwaha6 네, 게시 전에 모든 페이지를 검토할 수 있습니다. 블록 단위로 편집 가능하며 승인 전에는 절대 공개되지 않습니다. 브랜드 일관성 측면에서는 사이트를 한 번 읽어 보이스·색상·메시징을 담은 브랜드북을 만들고, 사용자가 수정한 기준을 모든 페이지가 따릅니다. 정확성 측면에서는 자사 페이지·캠페인·브랜드북만을 기반으로 작업하며, AI가 주장·수치·고객 인용문을 절대 임의로 지어내지 않도록 지시되어 있습니다. 특정 블록을 잠글 수도 있습니다."
+    }
+   ],
+   "slug": "tinct-ai"
+  },
+  {
+   "rank": 5,
+   "name": "MotionUIKit",
+   "tagline_en": "The design engineer’s eye your AI agent never had",
+   "tagline_kr": "AI 에이전트에 없던 디자인 엔지니어의 감각",
+   "image": "https://ph-files.imgix.net/0e5fdf47-cc9f-47b0-a1ee-d5d9bb3b582d.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://motionuikit.io/&utm_source=producthunt",
+   "categories": [
+    "Website builders",
+    "Design resources",
+    "UI frameworks"
+   ],
+   "upvotes": 129,
+   "comments_count": 18,
+   "maker": [
+    "Anand Patel",
+    "VAJA DHRUVIN",
+    "Aayush",
+    "Omkar Oza"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "MotionUIKit은 AI로 만든 웹사이트가 모두 비슷해 보이는 문제를 해결하고 모션과 디테일을 직접 코딩하는 시간을 크게 줄여 주는 UI 키트입니다. React, Next.js, Astro, HTML용 시네마틱 섹션, 템플릿, 앱, 컴포넌트, 배경을 제공하며, 선택 전에 실제 움직임을 미리 확인할 수 있습니다. AI 빌더에 프롬프트 한 줄을 붙여넣거나 AI 에디터에서 MCP로 요청하고, 혹은 CLI 명령어 한 번으로 손쉽게 설치할 수 있습니다. AI가 컴포넌트를 어설프게 재구현하는 대신 실제 완성된 컴포넌트를 그대로 설치해 주며, 모든 파일의 소유권은 사용자에게 귀속됩니다. Envato Power Elite Author 출신 팀이 제작했으며 무료로 시작할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/motionuikit",
+   "comment_summary": "메이커 팀원들이 AI 생성 웹사이트의 획일적인 레이아웃 문제를 짚으며 사용자들이 원하는 애니메이션 섹션과 디자인 스타일에 대한 피드백을 적극적으로 요청했습니다. 사용자들은 스크롤 연동 인터랙션 아이디어를 제안하고, MCP 연동으로 AI 에이전트가 모션을 손쉽게 적용해 주는 점과 말로 설명하기 어려운 애니메이션을 바로 활용할 수 있는 실용성을 높이 평가했습니다. 실제 웹사이트에 적용해 만족했다는 후기와 함께 오늘의 1위 제품이 되어야 한다는 응원도 이어졌습니다.",
+   "warnings": [
+    "메이커 첫 댓글 말미 잘림"
+   ],
+   "comments": [
+    {
+     "author": "Anand Patel",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 I'm Anand from the team behind MotionUIKit. **😩 The problem** AI builders like Lovable, v0, Bolt and Cursor can build a site in minutes. But they all look the same: centred hero, three cards, purple gradient. Motion is what makes a site feel premium, and it's almost impossible to describe in words. **💡 Why we built it** We're an Envato Power Elite Author team and have designed UI kits and templates for years. The fix isn't better prompts. It's letting people point at the des",
+     "kr": "📌 안녕하세요 Product Hunt 👋 MotionUIKit 팀의 Anand입니다. **😩 문제점** Lovable, v0, Bolt, Cursor 같은 AI 빌더는 몇 분 만에 사이트를 만들 수 있지만, 가운데 정렬 히어로, 카드 세 개, 보라색 그라데이션 등 모두 똑같이 생겼습니다. 사이트를 고급스럽게 만드는 것은 모션인데, 이를 말로 설명하기는 거의 불가능합니다. **💡 만든 이유** 저희는 수년간 UI 키트와 템플릿을 디자인해 온 Envato Power Elite Author 팀입니다. 해답은 더 나은 프롬프트가 아니라, 사람들이 원하는 디자인을 직접 가리킬 수 있게 하는 것입니다"
+    },
+    {
+     "author": "VAJA DHRUVIN",
+     "is_maker": true,
+     "text": "Our goal with MotionUIKit is to make websites feel more expressive and less repetitive. I’d love to know which design styles and animated sections you want to see next.",
+     "kr": "MotionUIKit의 목표는 웹사이트를 덜 천편일률적이고 더 표현력 있게 만드는 것입니다. 다음에 어떤 디자인 스타일과 애니메이션 섹션을 보고 싶으신지 꼭 알려주세요."
+    },
+    {
+     "author": "Linoy Bar-Gal",
+     "is_maker": false,
+     "text": "@vaja\\_dhruvin I'd love a demo where the phone stays put as you scroll. A hat flies off the model's head into the cart, and when you scroll back up it lands right back on her head 😄",
+     "kr": "@vaja_dhruvin 스크롤할 때 휴대폰 화면은 고정된 채 모델 머리에서 모자가 날아가 장바구니에 담기고, 다시 위로 스크롤하면 모델 머리 위로 되돌아가는 데모가 있으면 좋겠어요 😄"
+    },
+    {
+     "author": "Daxesh Italiya",
+     "is_maker": false,
+     "text": "MCP connection is amazing. It's reduced lots of work. Now AI agent can read by themselves and create a creative motion. There is no extra skill I need to add from my side. That's an amazing part.",
+     "kr": "MCP 연동이 정말 훌륭합니다. 작업량이 크게 줄었어요. 이제 AI 에이전트가 스스로 읽고 창의적인 모션을 만들어 주니 제가 따로 스킬을 추가할 필요가 없습니다. 정말 멋진 부분이에요."
+    },
+    {
+     "author": "Anand Patel",
+     "is_maker": true,
+     "text": "@daxesh\\_italiya Daxesh! We wanted to make the whole process this simple. Really happy it's saving you time! 😄",
+     "kr": "@daxesh_italiya Daxesh님! 저희가 딱 이렇게 단순한 과정을 만들고 싶었습니다. 시간을 아껴 드려 정말 기쁘네요! 😄"
+    },
+    {
+     "author": "Aayush",
+     "is_maker": true,
+     "text": "Most AI-built sites look identical because the model only knows the same handful of layouts. MotionUIKit gives it something better to pull from. Tell us which sections you're always rebuilding by hand - those are what we'll add next.",
+     "kr": "대부분의 AI 제작 사이트가 똑같아 보이는 이유는 모델이 아는 레이아웃이 몇 가지뿐이기 때문입니다. MotionUIKit은 모델이 참고할 더 나은 레퍼런스를 제공합니다. 늘 손수 다시 만들게 되는 섹션이 무엇인지 알려주시면 다음 업데이트에 추가하겠습니다."
+    },
+    {
+     "author": "kalariya hiren",
+     "is_maker": false,
+     "text": "I personally used MotionUIKit for one of my websites and absolutely loved the experience. Really happy to see you guys launch this on Product Hunt. Congratulations, team! ❤️",
+     "kr": "제 웹사이트 중 하나에 MotionUIKit을 직접 써봤는데 사용 경험이 정말 만족스러웠습니다. Product Hunt 런칭을 보니 너무 기쁘네요. 팀 여러분 축하합니다! ❤️"
+    },
+    {
+     "author": "Anand Patel",
+     "is_maker": true,
+     "text": "@hiren\\_kalariya Thank you so much, Hiren! ❤️ Really glad to hear that you had a great experience using MotionUIKit for your website. Your support means a lot to us, and we're excited to bring it to the Product Hunt community. 🙌",
+     "kr": "@hiren_kalariya 정말 감사합니다, Hiren님! ❤️ 웹사이트에 MotionUIKit을 쓰시며 좋은 경험을 하셨다니 무척 기쁩니다. 응원이 큰 힘이 되며, Product Hunt 커뮤니티에 선보이게 되어 설렙니다. 🙌"
+    },
+    {
+     "author": "Omkar Oza",
+     "is_maker": true,
+     "text": "We are building MotionUIKit for everyone from independent developers to creative agencies. I'm particularly excited to see how people combine our components, sections and templates in their own projects.",
+     "kr": "저희는 독립 개발자부터 크리에이티브 에이전시까지 모두를 위해 MotionUIKit을 만들고 있습니다. 여러분이 각자의 프로젝트에서 저희 컴포넌트와 섹션, 템플릿을 어떻게 조합하실지 특히 기대됩니다."
+    },
+    {
+     "author": "Alexander Osso",
+     "is_maker": false,
+     "text": "Congrats on the launch Anand! This is priceless I always had to describe animations to Claude in words, and spent hours on CodePen looking for the motion I'd love to have in my apps Definitely going to use your kit in my projects It should be #1 Product of the Day",
+     "kr": "런칭 축하합니다 Anand! 정말 값진 도구네요. 늘 Claude에게 애니메이션을 말로 설명하고 앱에 넣고 싶은 모션을 찾느라 CodePen에서 몇 시간씩 보냈거든요. 제 프로젝트에 꼭 활용해 보겠습니다. 오늘의 1위 제품이 되어야 합니다."
+    }
+   ],
+   "slug": "motionuikit"
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>
