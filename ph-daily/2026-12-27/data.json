@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-27",
+ "collected_at": "2026-12-27 12:30 KST",
+ "summary": "오늘 Top 5는 생성형 영상(AI Generative Media)과 협업 디자인(Figma) 같은 빅테크의 채팅 기반 에이전트 워크플로 확장과, LLM 영구 메모리(Second Brain for AI)·에이전트 관측성(Polylane) 등 실전 AI 인프라 도구가 나란히 상위권을 차지했습니다. 댓글에서는 단순 생성 성능보다 기존 자산과의 공존 및 제어 가능성에 관심이 집중되어, Figma의 기존 컴포넌트·변수 보존 여부, Second Brain의 기본 메모리 비침해와 맥락 오염 방지, Polylane의 읽기 전용 권한과 로그 노이즈 제어 같은 실무 질문이 공통으로 이어졌습니다. 전반적으로 에이전트가 영상 편집·디자인 스펙 작성·장애 디버깅까지 전 과정을 수행하는 흐름 속에서, 셀프 호스팅과 세밀한 편집·검증 장치를 요구하는 사용자들의 현실적인 기준이 뚜렷하게 드러났습니다.",
+ "notable": [
+  {
+   "slug": "second-brain-cloudflare",
+   "why": "Claude·ChatGPT·Cursor 등 여러 AI 도구 간 맥락을 MCP 기반으로 공유하면서도 개인 Cloudflare 계정에 무료 셀프 호스팅할 수 있어 데이터 소유권 문제를 현실적으로 풀었습니다. 실제 일상 사용자인 Roberto Vázquez González가 칸반 뷰와 링크 기능을 직접 기여했다는 댓글과, 메이커 Rahil Pirani가 기존 Claude 메모리를 덮어쓰지 않고 병행 동작하며 Markdown 내보내기까지 지원한다고 구체적으로 답한 소통이 제품 완성도와 신뢰도를 높였습니다."
+  },
+  {
+   "slug": "polylane",
+   "why": "로그·트레이스·메트릭을 OpenTelemetry 기반으로 통합해 사람과 코딩 에이전트가 대시보드를 오가지 않고 동일한 근거로 장애를 추적하게 만든 에이전트 우선 관측성 접근이 돋보입니다. 댓글에서도 Neeraj Nathany가 기본 읽기 전용(read-only) 권한 설계를 합리적이라고 호평했고, JC·Igor Martynyuk·Taha Zemmouri가 Cloudflare/R2 셀프 호스팅 난이도, 로그 폭주 시 노이즈 차단, LLM 토큰·지연시간 스팬 지원 등 실전 도입 관점의 구체적 질문을 쏟아내며 높은 관심을 보였습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Google Flow",
+   "tagline_en": "AI-powered filmmaking with Veo 3",
+   "tagline_kr": "Veo 3 기반 AI 영화 제작 도구",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/3d486b68-794b-43cd-9d42-e6a9294634b9.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://flow.google.com/&utm_source=producthunt",
+   "categories": [
+    "AI Generative Media"
+   ],
+   "upvotes": 193,
+   "comments_count": 5,
+   "maker": [],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Google Flow는 Google의 Veo, Imagen, Gemini 기술을 결합해 크리에이터를 위해 설계된 AI 영화 제작 도구입니다. 이번 4번째 런칭인 Google Flow Agent는 단일 클립 생성을 넘어 1분 분량의 완성도 높은 영상을 하나의 흐름으로 제작하는 데 초점을 맞췄습니다. 사용자가 채팅창에 아이디어를 입력하면 에이전트가 샷 기획, 클립 생성, 보이스오버 작성, 배경음악 추가까지 전 과정을 일괄 처리합니다. 특히 특정 자막이 틀렸거나 한 장면이 아쉬울 때 영상 전체를 다시 만들지 않고 대화로 해당 부분만 수정할 수 있는 편집 기능이 강점입니다. 캐릭터 일관성을 위해 채팅에 레퍼런스 이미지를 업로드할 수 있으며, 완성된 영상은 16:9, 9:16, 1:1 등 다양한 화면비로 내보낼 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/google-flow",
+   "comment_summary": "헌터 Kshitij Mishra는 단일 클립이 아닌 1분 길이의 일관된 영상을 기획부터 편집·음향까지 한 채팅에서 처리하는 Flow 에이전트의 강점을 소개했습니다. 댓글에서는 캐릭터 얼굴 고정(face lock) 지원 여부와 세로형(9:16) 내보내기 시 샷별 리프레이밍 대신 단순 크롭인지에 대한 실무적 질문이 이어졌습니다. 헌터는 레퍼런스 이미지 업로드는 가능하지만 완전한 얼굴 고정이나 리프레이밍 여부는 Google이 명시하지 않아 게시 전 확인이 필요하다고 답했으며, 마지막 댓글은 타사 서비스(HakkoAI)의 AWS 보안 관련 리뷰성 내용이 혼입되어 있습니다.",
+   "warnings": [
+    "제품 대표 페이지(ph_url)가 수집되어 top5 런칭명('Google Flow Agent')과 compact name('Google Flow')이 일부 다름",
+    "공식 메이커(is_maker=true) 댓글 없음 (헌터 소개 댓글만 존재)",
+    "일부 댓글 텍스트가 수집 단계에서 말줄임(잘림) 상태이며, 마지막 댓글(Oratis)은 타 서비스 보안 문구 리뷰가 포함됨"
+   ],
+   "comments": [
+    {
+     "author": "Kshitij Mishra",
+     "is_maker": false,
+     "text": "Hunter 📌 Hey Product Hunt 👋 Making one AI clip is easy now. Making a full minute that feels like one video is still the hard part. The character changes, the music doesn't fit, and you end up fixing it all in an editor. The new Flow agent takes on that whole job. You tell it the idea, and it plans the shots, makes the clips, writes the voiceover and adds music, all in the same chat. The editing is the part that stands out to me. If one title is wrong or one shot is weak, you ask for that change ",
+     "kr": "헌터 📌 안녕하세요 Product Hunt 여러분 👋 이제 AI 클립 하나를 만드는 건 쉽습니다. 하지만 하나의 완성된 영상처럼 느껴지는 1분짜리 영상을 만드는 일은 여전히 어렵습니다. 캐릭터가 바뀌고 음악이 어울리지 않아 결국 편집기에서 전부 다시 고치게 되죠. 새로운 Flow 에이전트는 그 전체 과정을 도맡습니다. 아이디어를 말하면 같은 채팅 안에서 샷을 기획하고, 클립을 만들고, 보이스오버를 작성하고, 음악까지 추가합니다. 제게 가장 인상적인 부분은 편집입니다. 제목 하나가 틀렸거나 샷 하나가 아쉬우면 그 부분만 수정을 요청할 수 있습니다."
+    },
+    {
+     "author": "Kshitij Mishra",
+     "is_maker": false,
+     "text": "Hunter @mohamed\\_khairy\\_5i Same pain here, you can upload reference images in the chat so I'd start with one of your character, but I haven't seen Google promise a full face lock yet.",
+     "kr": "헌터 @mohamed_khairy_5i 저도 같은 고민입니다. 채팅에 레퍼런스 이미지를 업로드할 수 있으니 캐릭터 이미지 하나로 시작해 보는 걸 추천하지만, Google이 완전한 얼굴 고정(face lock)을 보장한다고 밝힌 내용은 아직 보지 못했습니다."
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Likely AI Asking the Flow agent to swap one weak shot or fix a title without redoing the whole video is the part of generating a minute long video that usually burns the most time. Since it can export the same cut in 16:9, 9:16 or 1:1, does it reframe each shot for the vertical version, or does it just crop the widescreen edit?",
+     "kr": "Likely AI 영상 전체를 다시 만들지 않고 Flow 에이전트에게 아쉬운 샷 하나를 교체하거나 제목을 고치라고 요청할 수 있다는 점이, 1분짜리 영상 생성에서 보통 가장 많은 시간을 잡아먹는 부분을 해결해 주네요. 동일한 편집본을 16:9, 9:16, 1:1로 내보낼 수 있다고 하는데, 세로 버전의 경우 각 샷을 새로 리프레이밍하나요, 아니면 와이드스크린 편집본을 단순히 크롭하나요?"
+    },
+    {
+     "author": "Kshitij Mishra",
+     "is_maker": false,
+     "text": "Hunter @karimbenkeroum Good question, Google only says it resizes the finished cut and doesn't mention reframing, so I'd check the vertical version before posting.",
+     "kr": "헌터 @karimbenkeroum 좋은 질문입니다. Google은 완성된 편집본의 크기를 조정(resize)한다고만 밝히고 리프레이밍에 대해서는 언급하지 않아서, 게시 전에 세로 버전을 직접 확인해 보시는 게 좋겠습니다."
+    },
+    {
+     "author": "Oratis",
+     "is_maker": false,
+     "text": "used Google Flow to build HakkoAI •5 reviews HakkoAI leverages Amazon Web Services (AWS) to host its services on highly secure and resilient cloud infrastructure located in the United States. All data, both in transit and at rest, is protected using strong encryption protocols, ensuring confidentiality and integrity. Our deployment on AWS complies with major international privacy and security standards, including GDPR, CCPA, and SOC 2, providing users with assurance that their data is handled in",
+     "kr": "HakkoAI 구축에 Google Flow 사용 •리뷰 5개 HakkoAI는 미국에 위치한 고보안·고복원력 클라우드 인프라인 AWS(Amazon Web Services)를 활용해 서비스를 호스팅합니다. 전송 중 및 저장 상태의 모든 데이터는 강력한 암호화 프로토콜로 보호되어 기밀성과 무결성을 보장합니다. AWS 배포 환경은 GDPR, CCPA, SOC 2 등 주요 국제 개인정보 보호 및 보안 표준을 준수하여 사용자 데이터가 안전하게 처리된다는 신뢰를 제공합니다."
+    }
+   ],
+   "slug": "google-flow"
+  },
+  {
+   "rank": 2,
+   "name": "Second Brain for AI",
+   "tagline_en": "Persistent memory for Claude, ChatGPT & Cursor. Free.",
+   "tagline_kr": "Claude, ChatGPT, Cursor를 위한 무료 영구 메모리",
+   "image": "https://ph-files.imgix.net/bc45e4cb-a640-46ee-901d-d5f1728d8ed1.gif?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://github.com/rahilp/second-brain-cloudflare&utm_source=producthunt",
+   "categories": [
+    "Team collaboration software",
+    "Knowledge base software",
+    "LLM Memory"
+   ],
+   "upvotes": 186,
+   "comments_count": 27,
+   "maker": [
+    "Rahil Pirani"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Second Brain for AI는 대화를 닫으면 프로젝트 맥락과 의사결정, 선호도가 사라지는 AI 채팅의 한계를 해결하는 오픈소스(MIT 라이선스) 영구 메모리 레이어입니다. Claude, ChatGPT, Cursor, GitHub Copilot 등 모든 MCP 클라이언트와 연동되어 한 도구에서 저장한 맥락을 다른 AI 도구에서도 그대로 공유하고 활용할 수 있습니다. 키워드뿐 아니라 의미 기반 시맨틱 검색과 최신성 가중치(recency decay), 중복 감지 기능을 제공하며, 웹 UI를 통해 칸반 뷰와 일반 Markdown 내보내기도 지원합니다. Cloudflare 기반으로 사용자의 개인 계정에 직접 셀프 호스팅하므로 무료 티어로 운영 가능하고 데이터 소유권을 온전히 유지할 수 있습니다. 5번째 런칭인 4.2 버전에서는 커뮤니티 피드백을 반영해 메모리 충돌 시 이력 보존 및 병합 취소(undo), 정본(canonical) 보호 기능 등을 강화했습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/second-brain-cloudflare",
+   "comment_summary": "메이커 Rahil Pirani는 커뮤니티와 GitHub 이슈 피드백을 반영한 4.2 업데이트를 소개하며, 모든 질문에 빠르고 구체적으로 답변하며 활발히 소통했습니다. 사용자들은 Claude 기본 메모리와의 공존 및 팀 플랜 이전 가능성, 장기 누적 시 오래된 프로젝트의 맥락 오염 방지 방식, 여러 도구 간 상충되는 사실 저장 시 충돌 해결 로직에 대해 깊이 있게 질문했습니다. 이에 메이커는 MCP 서버로 병행 동작해 기존 메모리를 덮어쓰지 않으며, 시맨틱 검색·최신성 감쇠·프로젝트별 필터링과 이력 링크·되돌리기·정본 잠금으로 안전하게 관리된다고 설명해 긍정적인 반응을 얻었습니다.",
+   "warnings": [
+    "제품 대표 페이지(ph_url)가 수집되어 top5 런칭명('Second Brain for AI 4.2')과 compact name('Second Brain for AI')이 일부 다름",
+    "top5 기준 총 댓글 수는 27개이나 compact 파일에는 상위 12개만 포함됨",
+    "일부 댓글 텍스트가 수집 단계에서 말줄임(잘림) 상태임"
+   ],
+   "comments": [
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, Rahil here. Some of you have seen Second Brain here before, in May, July, and September. Thank you for the votes and for being honest with me in the comments. A good chunk of this version came from your feedback and from people opening issues on GitHub. The idea is still the same. You save something in one AI tool, and the next tool you open already knows it. Claude, ChatGPT, Cursor, GitHub Copilot and other MCP apps all read the same memory. It lives in your own Cloudflare ac",
+     "kr": "📌 안녕하세요 Product Hunt 여러분, Rahil입니다. 지난 5월, 7월, 9월에 여기서 Second Brain을 보신 분들도 계실 텐데요. 투표해 주시고 댓글로 솔직한 의견을 주셔서 감사합니다. 이번 버전의 상당 부분은 여러분의 피드백과 GitHub에 올라온 이슈들에서 비롯되었습니다. 핵심 아이디어는 여전히 같습니다. 한 AI 도구에 무언가를 저장하면, 다음에 여는 다른 도구도 이미 그 내용을 알고 있는 것이죠. Claude, ChatGPT, Cursor, GitHub Copilot 등 여러 MCP 앱이 모두 같은 메모리를 읽으며, 데이터는 여러분 본인의 Cloudflare 계정에 저장됩니다."
+    },
+    {
+     "author": "Mike Ivars",
+     "is_maker": false,
+     "text": "Congratulations on the launch! Does it create a duplicate memory, or does it replace the existing one? If I were to stop using it, would Claude continue to function as before? Also, can it be used to migrate from Claude Pro to Teams without losing anything? And what are the advantages compared to using Notion as a backup?",
+     "kr": "런칭 축하드립니다! 기존 메모리를 대체하는 방식인가요, 아니면 별도로 중복 생성되나요? 나중에 사용을 중단하더라도 Claude는 이전처럼 그대로 작동하나요? 또한 Claude Pro에서 Teams로 데이터를 잃지 않고 이전하는 데 활용할 수 있을까요? Notion을 백업 용도로 쓰는 것과 비교했을 때 어떤 장점이 있는지도 궁금합니다."
+    },
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "@ivarsmas Thanks Mike! It doesn't replace anything. Second Brain connects to Claude as an MCP server and runs alongside Claude's built-in memory, so what Claude already has stays put. If you ever disconnect it, Claude works exactly like before, and your memories stay in your own Cloudflare account where you can export them from the dashboard. For Claude Pro to Teams, everything in Second Brain comes with you as soon as you connect it to the new account. Anything that only lives in Claude's built",
+     "kr": "@ivarsmas 감사합니다 Mike! 기존 메모리를 전혀 대체하지 않습니다. Second Brain은 Claude에 MCP 서버로 연결되어 Claude의 기본 내장 메모리와 함께 동작하므로, Claude가 이미 갖고 있던 내용은 그대로 유지됩니다. 나중에 연결을 끊더라도 Claude는 이전과 똑같이 작동하며, 메모리는 본인의 Cloudflare 계정에 남아 대시보드에서 내보낼 수 있습니다. Claude Pro에서 Teams로 이전할 때도 새 계정에 연결하자마자 Second Brain의 모든 내용이 그대로 따라옵니다. 다만 Claude 기본 내장 메모리에만 저장된 내용은..."
+    },
+    {
+     "author": "Mike Ivars",
+     "is_maker": false,
+     "text": "@rahilpirani Thanks for the response. Very useful!",
+     "kr": "@rahilpirani 답변 감사합니다. 정말 유용하네요!"
+    },
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "@ivarsmas Glad it helped, Mike. Let me know how it goes once you've got it set up.",
+     "kr": "@ivarsmas 도움이 되셨다니 다행입니다, Mike. 설정해 보신 뒤 어떤지 알려 주세요."
+    },
+    {
+     "author": "Roberto Vázquez González",
+     "is_maker": false,
+     "text": "💡 Bright idea Congrats on the launch! I use it every day as the shared memory for my agents, so I can switch tools without losing the context. I liked it enough to contribute a couple of features to this release (the Kanban view and the clickable links), and the community was very welcoming. What I value most is that it runs on my own Cloudflare account, and I can export everything to plain Markdown.",
+     "kr": "💡 좋은 아이디어 런칭 축하드립니다! 저는 에이전트들의 공유 메모리로 매일 사용하고 있어서, 도구를 바꿔도 맥락을 잃지 않습니다. 너무 마음에 들어서 이번 릴리스에 몇 가지 기능(칸반 뷰와 클릭 가능한 링크)을 직접 기여하기도 했는데 커뮤니티가 매우 따뜻하게 맞아주었습니다. 무엇보다 제 개인 Cloudflare 계정에서 실행되고 모든 내용을 일반 Markdown으로 내보낼 수 있다는 점이 가장 마음에 듭니다."
+    },
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "@robertovg Thanks Roberto! The Kanban view and clickable links both made 4.2 better, and it's been great having you in the community. Glad it's part of your daily setup now.",
+     "kr": "@robertovg 고마워요 Roberto! 칸반 뷰와 클릭 가능한 링크 덕분에 4.2 버전이 훨씬 좋아졌고, 커뮤니티에 함께해 주셔서 정말 기쁩니다. 일상 작업 환경의 일부로 잘 쓰이고 있다니 다행이네요."
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "after a few months of saving everything across tools, does old project stuff start polluting unrelated chats",
+     "kr": "몇 달 동안 여러 도구에서 모든 내용을 저장하다 보면, 오래된 프로젝트 내용이 무관한 채팅까지 오염시키지 않나요?"
+    },
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "@igorblink It shouldn't. Second Brain doesn't dump your whole memory into every chat. Each recall searches by meaning and keyword, then reranks with recency decay, so notes from an old project usually don't make the cut unless you're talking about something close to them. You can also filter recall by project when you want a chat locked to one repo. When a fact gets replaced or stops being true, it's either superseded with an end date or marked deprecated, which takes it out of normal recall but",
+     "kr": "@igorblink 그렇지 않도록 설계했습니다. Second Brain은 모든 채팅에 전체 메모리를 한꺼번에 쏟아붓지 않습니다. 회상할 때마다 의미와 키워드로 검색한 뒤 최신성 감쇠(recency decay)를 적용해 재정렬하므로, 밀접한 주제를 이야기하지 않는 한 오래된 프로젝트 메모는 보통 제외됩니다. 특정 저장소에만 채팅을 한정하고 싶다면 프로젝트별 필터링도 가능합니다. 어떤 사실이 대체되거나 더 이상 유효하지 않게 되면 종료일과 함께 대체 처리되거나 폐기(deprecated)로 표시되어 일반 회상에서는 제외됩니다."
+    },
+    {
+     "author": "Leo Heo",
+     "is_maker": false,
+     "text": "what happens when claude and cursor save two different versions of the same fact?",
+     "kr": "Claude와 Cursor가 같은 사실에 대해 서로 다른 두 버전을 저장하면 어떻게 되나요?"
+    },
+    {
+     "author": "Rahil Pirani",
+     "is_maker": true,
+     "text": "@leoheo Hey Leo, thanks for stopping by! Every write gets checked against similar memories first. If the new one contradicts the old one, the newer version becomes current and the old one stays as history with a link between them, so nothing gets overwritten. If it isn't sure, it keeps both. Anything you marked canonical can't be overwritten by an agent, and you can undo any merge if the wrong version wins.",
+     "kr": "@leoheo 안녕하세요 Leo, 들러 주셔서 감사합니다! 모든 저장 작업은 먼저 유사한 메모리와 대조됩니다. 새 내용이 기존 내용과 모순되면 최신 버전이 현재 값으로 채택되고 기존 값은 둘 사이의 링크와 함께 이력으로 남으므로 아무것도 덮어쓰여 사라지지 않습니다. 확신할 수 없는 경우에는 두 버전을 모두 유지합니다. 정본(canonical)으로 표시한 항목은 에이전트가 덮어쓸 수 없으며, 잘못된 버전이 채택되었을 때는 언제든 병합을 되돌릴 수 있습니다."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "As a solo dev I mostly live in per-repo CLAUDE instruction files and scattered local notes, which works until I switch tools and have to re-explain the same decisions all over again. The undo and per-memory history here are what make shared memory feel safe to actually trust, since a wrong fact saved by one tool won't quietly poison every other tool. When two tools update the same memory in conflicting ways, does it keep both versions for you to pick from, or does the latest write win?",
+     "kr": "1인 개발자로서 보통 저장소별 CLAUDE 지침 파일과 흩어진 로컬 메모에 의존하는데, 도구를 바꿀 때마다 같은 의사결정을 처음부터 다시 설명해야 하는 게 번거롭습니다. 한 도구에서 잘못 저장된 사실이 다른 모든 도구를 조용히 오염시키지 않도록 해주는 되돌리기(undo)와 메모리별 이력 기능 덕분에 공유 메모리를 실제로 믿고 쓸 수 있을 것 같습니다. 두 도구가 같은 메모리를 상충되게 업데이트할 때 사용자가 고를 수 있도록 두 버전을 모두 보관하나요, 아니면 마지막 쓰기가 우선하나요?"
+    }
+   ],
+   "slug": "second-brain-cloudflare"
+  },
+  {
+   "rank": 3,
+   "name": "OpenAI, Inc.",
+   "tagline_en": "Non-profit artificial intelligence research company",
+   "tagline_kr": "비영리 인공지능 연구 기업",
+   "image": "https://ph-files.imgix.net/b7782924-561a-4890-8555-1bab56ad7877.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=182",
+   "website": "https://openai.com/blog/introducing-openai&utm_source=producthunt",
+   "categories": [],
+   "upvotes": 155,
+   "comments_count": 3,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "OpenAI, Inc.는 인공지능 연구 및 모델 개발을 선도하는 조직으로, top5 목록에는 이번 런칭 항목으로 'GPT-6.2 Cyber'가 올라와 있습니다. 다만 수집된 Product Hunt 페이지가 개별 런칭 페이지가 아닌 구형 OpenAI 대표 제품 페이지로 연결되어 있어, 태그라인과 웹사이트가 초기 비영리 연구 기업 소개 시점의 정보로 남아 있습니다. 본문 설명에는 정밀하고 사실적인 출력이 가능한 네이티브 멀티모달 이미지 생성 모델 관련 문구와 외부 제품(Jumper) 리뷰 인용이 혼재되어 있습니다. 카테고리, 가격 모델, 최신 런칭 세부 기능 및 공식 메이커 설명은 수집 데이터에서 확인되지 않아 원문 런칭 페이지의 추가 확인이 필요합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/openai",
+   "comment_summary": "top5 집계상 3개의 댓글이 기록되어 있으나 수집된 데이터에는 2년 전 작성된 리뷰성 댓글 1건만 포함되어 있습니다. 해당 댓글(Max Lund)은 OpenAI를 Jumper 개발에 활용했다며 오픈소스 ML 모델이 훌륭하다는 짧은 긍정 평가를 남겼을 뿐, 이번 GPT-6.2 Cyber 런칭에 대한 논의는 확인되지 않습니다.",
+   "warnings": [
+    "제품 대표 페이지(ph_url)로 폴백 수집되어 top5 런칭명('GPT-6.2 Cyber')과 compact 정보('OpenAI, Inc.', 구형 태그라인·이미지 생성 설명·2년 전 리뷰)가 불일치함",
+    "categories 및 price_model 정보 누락(빈 배열/null)",
+    "top5 기준 댓글 수는 3개이나 compact에는 2년 전 리뷰 1개만 포함되며 공식 메이커 댓글 없음"
+   ],
+   "comments": [
+    {
+     "author": "Max Lund",
+     "is_maker": false,
+     "text": "used OpenAI, Inc. to build Jumper •4 reviews Fantastic open source ML models! Helpful 10 views2yr ago",
+     "kr": "Jumper 구축에 OpenAI, Inc. 사용 •리뷰 4개 환상적인 오픈소스 ML 모델입니다! 도움됨 조회수 10 2년 전"
+    }
+   ],
+   "slug": "openai"
+  },
+  {
+   "rank": 4,
+   "name": "Polylane",
+   "tagline_en": "AI agents that fix issues before they become incidents",
+   "tagline_kr": "장애로 번지기 전에 문제를 해결하는 AI 에이전트",
+   "image": "https://ph-files.imgix.net/66e9252b-45a1-4ebf-b0a3-03712fc671c4.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://polylane.com/&utm_source=producthunt",
+   "categories": [
+    "Predictive AI",
+    "Code Review Tools",
+    "AI Engineer"
+   ],
+   "upvotes": 138,
+   "comments_count": 5,
+   "maker": [
+    "Matanya Loewenthal"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Polylane은 코드, 인프라, 관측성(observability) 데이터를 연결해 장애가 발생하기 전에 AI 에이전트가 문제를 조사하고 수정 PR까지 생성해 주는 엔지니어링 플랫폼입니다. 14번째 런칭이자 이번 top5에 오른 'Loglane'은 느린 요청을 디버깅할 때 여러 대시보드를 오가며 텔레메트리를 복사해야 하는 불편을 없애기 위해 개발되었습니다. OpenTelemetry 기반의 로그, 트레이스, 메트릭을 한곳에 통합하여 지연 원인이 된 서비스나 의존성, 최근 배포 이후 변경 사항을 한눈에 추적할 수 있습니다. 이를 통해 사람뿐 아니라 코딩 에이전트도 최초 오류 탐지부터 수정 검증까지 동일한 근거 데이터를 바탕으로 디버깅을 수행할 수 있습니다. 에이전트 기본 읽기 전용(read-only) 권한 정책과 Cloudflare/R2 기반 셀프 호스팅 옵션을 지원하며 무료로 시작할 수 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/polylane",
+   "comment_summary": "메이커 Matanya Loewenthal은 코딩 에이전트가 로그·트레이스·메트릭을 한곳에서 직접 조회하며 디버깅할 수 있도록 만든 Loglane의 개발 배경을 소개했습니다. 댓글에서는 에이전트 기본 읽기 전용 권한 설정과 통합 관측성 접근 방식에 대한 호평이 이어졌으며, 잘못된 배포로 로그가 폭주할 때의 노이즈 차단 방식, Cloudflare/R2 셀프 호스팅 설정 난이도, LLM 호출의 토큰·지연시간 스팬(span) 지원 여부 등 기술적 질문이 제기되었습니다. 한편 기존 사용자(Ben Vinegar)의 한 달 전 긍정적 리뷰와 이에 대한 메이커의 감사 인사가 함께 포함되어 있습니다.",
+   "warnings": [
+    "제품 대표 페이지(ph_url)가 수집되어 top5 런칭명('Loglane')과 compact name('Polylane')이 다름",
+    "top5 기준 댓글 수는 5개이나 compact에는 기존 제품 리뷰 및 답글 포함 7개가 수집됨",
+    "메이커 첫 댓글 텍스트가 수집 단계에서 말줄임(잘림) 상태이며, 일부 댓글에 'Likely AI' 배지 표기가 포함됨"
+   ],
+   "comments": [
+    {
+     "author": "Matanya Loewenthal",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 We built Loglane at Polylane because debugging a slow request still means jumping between dashboards and copying bits of telemetry into a chat. We wanted our coding agents to be able to follow the same evidence we do, from the first error to checking whether a fix worked. Loglane puts your OpenTelemetry logs, traces, and metrics in one place. Start with a slow request, see which service or dependency held it up, and check what changed after the last deploy. Your coding agent",
+     "kr": "📌 안녕하세요 Product Hunt 여러분 👋 느린 요청을 디버깅할 때 여전히 여러 대시보드를 오가며 텔레메트리 조각을 채팅창에 복사해 넣어야 하는 문제를 해결하기 위해 Polylane에서 Loglane을 만들었습니다. 최초 오류 발생부터 수정이 제대로 작동했는지 확인하는 과정까지, 코딩 에이전트도 우리와 똑같은 근거 데이터를 따라갈 수 있기를 바랐습니다. Loglane은 OpenTelemetry 로그, 트레이스, 메트릭을 한곳에 모아 줍니다. 느린 요청에서 시작해 어떤 서비스나 의존성이 지연을 유발했는지 확인하고, 마지막 배포 이후 무엇이 바뀌었는지 살펴볼 수 있습니다. 이제 코딩 에이전트도..."
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "congrats!! when a bad deploy floods logs nonstop, how does it stop an agent from pulling way too much noise",
+     "kr": "축하합니다!! 잘못된 배포로 로그가 쉴 새 없이 폭주할 때, 에이전트가 지나치게 많은 노이즈를 끌어오지 않도록 어떻게 막나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "Letting the coding agent query logs, traces and metrics in one place is the right shape — jumping between dashboards is exactly where debugging context dies for me. Curious how much setup the self-hosted Cloudflare/R2 route takes for a small side project: is it basically deploy + point OTel at it, or is there schema/config work first?",
+     "kr": "코딩 에이전트가 로그, 트레이스, 메트릭을 한곳에서 조회할 수 있게 한 방향이 딱 맞네요. 대시보드를 오가는 순간 디버깅 맥락이 끊기는 게 저도 가장 큰 문제였습니다. 작은 사이드 프로젝트에서 Cloudflare/R2 셀프 호스팅 방식으로 구성하려면 설정 작업이 얼마나 드는지 궁금합니다. 배포 후 OTel만 연결하면 되는 수준인가요, 아니면 스키마나 사전 설정 작업이 필요한가요?"
+    },
+    {
+     "author": "Taha Zemmouri",
+     "is_maker": false,
+     "text": "Likely AI do the LLM calls show up as normal spans in there, with tokens and latency per model? in a lot of AI apps the slow part of a request is the model call, so that's the first thing I'd want to see",
+     "kr": "Likely AI LLM 호출도 모델별 토큰 수와 지연 시간(latency)과 함께 일반 스팬(span)으로 표시되나요? 많은 AI 앱에서 요청이 느려지는 원인은 모델 호출이기 때문에 가장 먼저 확인하고 싶은 부분입니다."
+    },
+    {
+     "author": "Neeraj Nathany",
+     "is_maker": false,
+     "text": "Likely AI read-only by default for the agent is the right call, I'd be nervous giving it write access to prod telemetry on day one",
+     "kr": "Likely AI 에이전트에 기본적으로 읽기 전용(read-only) 권한을 부여한 건 옳은 결정이네요. 첫날부터 프로덕션 텔레메트리에 쓰기 권한을 주기는 부담스러울 테니까요."
+    },
+    {
+     "author": "Ben Vinegar",
+     "is_maker": false,
+     "text": "used Polylane to build Modem •3 reviews Polylane is an agent-first take on systems observability. Helpful 194 views1mo ago",
+     "kr": "Modem 구축에 Polylane 사용 •리뷰 3개 Polylane은 시스템 관측성에 대한 에이전트 우선(agent-first) 접근 방식입니다. 도움됨 조회수 194 1개월 전"
+    },
+    {
+     "author": "Matanya Loewenthal",
+     "is_maker": false,
+     "text": "Let's go! working with modem is a pleasure, y'all rock!",
+     "kr": "가봅시다! Modem 팀과 함께 일하는 건 정말 즐거운 일이에요, 다들 최고입니다!"
+    }
+   ],
+   "slug": "polylane"
+  },
+  {
+   "rank": 5,
+   "name": "Figma",
+   "tagline_en": "The collaborative interface design tool",
+   "tagline_kr": "협업 인터페이스 디자인 도구",
+   "image": "https://ph-files.imgix.net/58ec9cb2-8e22-44b9-b644-76da42f8bc7f.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&frame=1&h=56&w=56",
+   "website": "https://www.figma.com/&utm_source=producthunt",
+   "categories": [
+    "Team collaboration software",
+    "Wireframing",
+    "Interface design tools",
+    "Graphic design tools"
+   ],
+   "upvotes": 118,
+   "comments_count": 3,
+   "maker": [],
+   "price_model": null,
+   "price_detail": null,
+   "desc_kr": "Figma는 벡터 편집, 프로토타이핑, 버전 관리 기능을 클라우드 기반으로 제공하는 대표적인 협업 UI·UX 디자인 플랫폼입니다. 이번 35번째 런칭인 'Figma for ChatGPT'는 기존에 Figma 안에서 ChatGPT를 부르던 방식과 반대로, ChatGPT 대화창 안에 Figma 라이브 캔버스를 직접 통합한 공식 플러그인입니다. 사용자는 ChatGPT에서 Figma 파일을 열어 디자인 변형(variation)을 요청하고, 생성된 결과물을 캔버스에서 직접 손으로 수정하며 팀 피드백을 수집할 수 있습니다. 또한 Figma 에이전트가 대화 중 쌓인 피드백과 메모를 핵심 요구사항으로 정리하고, 목표와 인터페이스 세부 사항 및 미해결 질문을 담은 스펙(Spec) 문서 작성까지 지원합니다. 라이브 캔버스와 정리된 스펙을 코드 에이전트로 바로 넘길 수 있어 디자인 리뷰에서 실제 개발 PR로 이어지는 간극을 줄여 줍니다.",
+   "launch_url_used": "https://www.producthunt.com/products/figma",
+   "comment_summary": "헌터 Rohan Chaubey는 이번 런칭이 2023년 플러그인과 달리 ChatGPT 안에 Figma 캔버스를 넣은 공식 연동임을 강조하며 디자인 탐색, 피드백 정리, 스펙 작성 기능을 소개했습니다. 댓글에서는 단순 스크린샷·프롬프트 반복을 넘어 라이브 캔버스에서 직접 편집하고 스펙을 코드 에이전트에 전달할 수 있다는 점에 높은 기대감을 보였습니다. 동시에 디자인 변형 생성 시 기존 컴포넌트·변수를 유지하는지 여부와 기존 프레임을 수정하는지 별도 프레임으로 나란히 비교할 수 있는지에 대한 구체적인 질문이 제기되었습니다.",
+   "warnings": [
+    "제품 대표 페이지(ph_url)가 수집되어 top5 런칭명('Figma for ChatGPT')과 compact name('Figma')이 다름",
+    "price_model 정보 누락(null) 및 공식 메이커(is_maker=true) 댓글 없음",
+    "헌터 소개 댓글이 수집 단계에서 말줄임(잘림) 상태이며, 일부 댓글에 'Likely AI' 배지 표기가 포함됨"
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Figma just put its canvas inside ChatGPT. Heads up on the name: this is Figma's own plugin, not the older 2023 \"Figma ChatGPT Plugin\" that runs the other way (ChatGPT inside Figma). Here's what Figma says you can do, all from the chat: * **Explore designs:** open a Figma file in ChatGPT and ask for design variations on the canvas. Edit them by hand and gather team feedback from the chat. * **Organize feedback:** the Figma agent can sort feedback and notes into key requirements. * **Writ",
+     "kr": "헌터 📌 Figma가 자사 캔버스를 ChatGPT 안에 바로 넣었습니다. 이름을 참고하세요: Figma 안에서 ChatGPT를 실행하던 2023년의 구형 'Figma ChatGPT Plugin'이 아니라 반대 방향으로 동작하는 Figma의 공식 플러그인입니다. Figma에 따르면 채팅 안에서 모두 할 수 있는 기능은 다음과 같습니다: * **디자인 탐색:** ChatGPT에서 Figma 파일을 열고 캔버스에 디자인 변형을 요청할 수 있습니다. 이를 직접 손으로 편집하고 채팅에서 팀 피드백을 모을 수 있습니다. * **피드백 정리:** Figma 에이전트가 피드백과 메모를 핵심 요구사항으로 분류해 줍니다. * **작성...**"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The live canvas part matters more than the chat wrapper to me — asking for variations and then editing them by hand beats the usual screenshot-and-prompt loop where everything drifts. When it generates a variation, does it stay on your existing components and variables, or does it create fresh layers you have to clean up?",
+     "kr": "제게는 단순한 채팅 래퍼보다 라이브 캔버스 부분이 훨씬 중요합니다. 디자인 변형을 요청한 뒤 직접 손으로 수정할 수 있다는 점이, 결과물이 계속 어긋나는 기존의 스크린샷-프롬프트 반복 방식보다 훨씬 낫네요. 변형을 생성할 때 기존의 컴포넌트와 변수를 그대로 유지하나요, 아니면 나중에 정리해야 하는 새 레이어를 만들어 내나요?"
+    },
+    {
+     "author": "Kareem Ben",
+     "is_maker": false,
+     "text": "Likely AI Turning chat feedback into a Spec with the goal, interface details and open questions, then handing that plus the live canvas to a code agent, sounds like it closes the gap between a design review and the pull request. When ChatGPT suggests design variations on the canvas, do those land as a separate frame I can compare side by side with the original, or do they change the existing frames?",
+     "kr": "Likely AI 채팅 피드백을 목표, 인터페이스 세부 사항, 미해결 질문이 담긴 스펙으로 변환한 뒤 라이브 캔버스와 함께 코드 에이전트에 넘겨준다면, 디자인 리뷰와 PR 사이의 간극을 메워 줄 것 같습니다. ChatGPT가 캔버스에 디자인 변형을 제안할 때 원본과 나란히 비교할 수 있는 별도 프레임으로 생성되나요, 아니면 기존 프레임을 직접 변경하나요?"
+    }
+   ],
+   "slug": "figma"
+  }
+ ]
+}
