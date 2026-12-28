@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-28",
+    "url": "2026-12-28/",
+    "top_product": "Product Hunt Wrapped 2025",
+    "count": 5,
+    "upvotes_total": 828,
+    "comments_total": 50
+  },
+  {
     "date": "2026-12-27",
     "url": "2026-12-27/",
     "top_product": "Google Flow",
