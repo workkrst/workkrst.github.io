@@ -1,0 +1,473 @@
+{
+ "date": "2026-12-29",
+ "collected_at": "2026-12-29 12:30 KST",
+ "summary": "오늘 Product Hunt Top 5는 AI 기초 교육(Online learning)부터 업무·청구 자동화, AI 출판, 에이전틱 커머스 보안, LLM 협업 기능까지 서로 다른 5개 실무 카테고리에 고르게 분포했습니다. 댓글에서는 단순 기능 소개보다 자동화 과정의 신뢰성과 통제권을 어떻게 확보할지가 공통 논점으로 떠올라, 핵심 단계의 사람 승인(Conjuro), 프로젝트별 권한 제어(Claude), 결제 전 에이전트 오작동 차단(World Model for Agentic Commerce) 등 실무 리스크 대응 방식에 질문이 집중됐습니다. 한편 프레임워크 뒤에 숨은 원리를 직접 구현해 익히려는 오픈소스 학습 수요도 뚜렷해, AI Engineering from Scratch가 229 업보트로 1위를 차지했습니다.",
+ "notable": [
+  {
+   "slug": "ai-engineering-from-scratch",
+   "why": "542개 레슨을 무료 오픈소스로 공개해 파이토치 이전에 신경망과 코딩 에이전트를 밑바닥부터 구현하게 한 커리큘럼으로, 오늘 Top 5 중 가장 많은 229 업보트를 기록했습니다. 댓글에서도 'AI 커리어 전환 시 유일하게 의지할 종합 자료'라는 호평과 함께 미래형 LeetCode 같다는 반응이 나왔고, 메이커가 직접 /practice 챌린지 페이지와 지속적인 무료·오픈소스 운영 방침을 확인해 주었습니다."
+  },
+  {
+   "slug": "gordon-world-model",
+   "why": "AI 에이전트가 실제 결제까지 수행하는 환경에서 기존 정상 경로(happy path) 테스트나 인간 기준 사기 탐지가 놓치는 의도 이탈·숨겨진 수수료 리스크를 사전 시뮬레이션으로 정조준했습니다. 댓글에서도 오염된 상품 페이지나 외부 리뷰의 영향 범위와 실패 시 단계별 트레이스 제공 여부에 대한 구체적인 기술 질문이 이어졌고, 메이커가 KYA·과거 거래 이력 결합과 자금 이동 전 차단 구조를 직접 설명하며 높은 관심을 끌었습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "AI Engineering from Scratch",
+   "tagline_en": "From neural nets to production AI in 542 free lessons",
+   "tagline_kr": "542개 무료 레슨으로 신경망 기초부터 프로덕션 AI까지",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/e38be2af-fc41-41d9-b5b0-7627603d6073/50758742957c3ead14faea1597b52d6bc7caf7e1dd4ad1ec2c5feb35f3c8fe2d.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=368",
+   "website": "https://aiengineeringfromscratch.com/&utm_source=producthunt",
+   "categories": [
+    "Online learning"
+   ],
+   "upvotes": 229,
+   "comments_count": 20,
+   "maker": [
+    "Rohit Ghumare"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "AI Engineering from Scratch는 파이토치(PyTorch) 같은 프레임워크를 다루기 전에 파이썬으로 직접 신경망을 구현하며 원리를 익히는 무료 오픈소스 AI 엔지니어링 커리큘럼입니다. 토크나이저 작성부터 소형 GPT 학습, 그리고 파일을 편집하고 테스트를 실행하는 코딩 에이전트 구축까지 실전 프로덕션 AI의 전 과정을 단계적으로 다룹니다. 총 542개의 레슨과 79개의 프로젝트, 6권의 교재로 구성되어 있으며, 이 중 452개 레슨은 별도 회원가입 없이 브라우저에서 바로 실행해 볼 수 있습니다. 논문·블로그·프레임워크 문서에 흩어져 있던 핵심 원리를 한곳에 모아 엔터 키를 누른 뒤 첫 토큰이 출력되기까지 내부에서 벌어지는 과정을 직접 만들어 보도록 설계했습니다. 이미 깃허브에서 8만 3천 개 이상의 스타와 1만 5천 개 이상의 포크를 기록하며 AI 커리어 전환자와 입문자들에게 폭넓게 추천되고 있습니다.",
+   "launch_url_used": "https://www.producthunt.com/products/ai-engineering-from-scratch",
+   "comment_summary": "댓글에서는 깃허브 8만 3천 스타를 기록한 무료 오픈소스 커리큘럼의 완성도와, PyTorch 이전에 신경망을 직접 구현하게 하는 실습 중심 접근 방식에 대한 찬사가 이어졌습니다. 또한 AI 분야로 커리어를 전환할 때 추천할 만한 최고의 종합 학습 자료라는 평가와 함께, /practice 페이지를 통해 LeetCode 스타일의 챌린지도 풀 수 있다는 메이커의 안내가 오갔습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Rohit Ghumare",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt, Rohit here. I put an entire AI engineering curriculum on GitHub for free. It now has **83,000+ stars and 15,000+ forks.** You can ship a chatbot in an afternoon. But what actually happens between hitting Enter and seeing the first token come back? I built AI Engineering from Scratch because the answer was scattered across papers, blog posts and framework docs. I wanted one place where you could build each piece yourself. Here’s one path through the 542 lessons: 1. Write a tok",
+     "kr": "📌 안녕하세요 Product Hunt 여러분, Rohit입니다. AI 엔지니어링 전체 커리큘럼을 GitHub에 무료로 공개했는데 현재 **스타 83,000개 이상, 포크 15,000개 이상**을 기록하고 있습니다. 챗봇 하나를 오후 만에 배포할 수는 있지만, 엔터 키를 누르고 첫 번째 토큰이 돌아오기까지 실제로 어떤 일이 벌어질까요? 그 답이 논문, 블로그 글, 프레임워크 문서 곳곳에 흩어져 있었기 때문에 각 구성 요소를 직접 만들어 볼 수 있는 한 곳을 만들고자 AI Engineering from Scratch를 제작했습니다. 542개 레슨을 따라가는 한 가지 학습 경로는 다음과 같습니다: 1. 토크나이저 작성..."
+    },
+    {
+     "author": "Enrique Salazar",
+     "is_maker": false,
+     "text": "sounds like Leetcode of the future, did I get that right? congrats on the launch!! 👏🏻",
+     "kr": "미래의 LeetCode 같은 느낌이네요, 제가 제대로 이해한 게 맞나요? 런칭 축하드립니다!! 👏🏻"
+    },
+    {
+     "author": "Rohit Ghumare",
+     "is_maker": true,
+     "text": "@nrique Yes, correct - you can actually do leetcode like challenges on /practice page.",
+     "kr": "@nrique 네, 맞습니다. 실제로 /practice 페이지에서 LeetCode 같은 챌린지를 풀어볼 수 있어요."
+    },
+    {
+     "author": "Shivay Lamba",
+     "is_maker": false,
+     "text": "absolutely loved this I share this resource with almost every person that wants to get started with learning AI agents' inference. This is by far the most comprehensive AI resource that you can get.",
+     "kr": "정말 마음에 들어요. AI 에이전트 추론 학습을 시작하려는 거의 모든 사람에게 이 자료를 공유하고 있습니다. 단연코 구할 수 있는 가장 포괄적인 AI 학습 자료입니다."
+    },
+    {
+     "author": "Rohit Ghumare",
+     "is_maker": true,
+     "text": "@shivaylamba Appreciate your words, This is why I want to keep it open source and free.",
+     "kr": "@shivaylamba 좋은 말씀 감사합니다. 바로 이런 이유 때문에 계속 오픈소스와 무료로 유지하고 싶습니다."
+    },
+    {
+     "author": "SAROJ",
+     "is_maker": false,
+     "text": "@shivaylamba the only resource I would read and reply on if I had to make a career switch from any field into AI@rohit\\_ghumare",
+     "kr": "@shivaylamba 어떤 분야에서든 AI로 커리어를 전환해야 한다면 제가 유일하게 읽고 의지할 자료입니다 @rohit_ghumare"
+    },
+    {
+     "author": "Rishi Bajpai",
+     "is_maker": false,
+     "text": "the only resource I would read and reply on if I had to make a career switch from any field into AI",
+     "kr": "어떤 분야에서든 AI로 커리어를 전환해야 한다면 제가 유일하게 읽고 의지할 자료입니다"
+    },
+    {
+     "author": "Rohit Ghumare",
+     "is_maker": true,
+     "text": "@buildwithrishi Glad to hear that, that's the goal.",
+     "kr": "@buildwithrishi 그렇게 말씀해 주시니 기쁩니다. 바로 그게 목표였습니다."
+    },
+    {
+     "author": "Ms. Harita Kanuri",
+     "is_maker": false,
+     "text": "The 'prove it, don't just say it' bit is what got me — building the neural net before PyTorch makes the later stuff feel earned. Congrats on the launch, Rohit!",
+     "kr": "'말만 하지 말고 직접 증명하라'는 부분이 마음에 와닿았어요. PyTorch를 쓰기 전에 신경망을 먼저 만들어 보니까 이후 내용이 훨씬 더 값지게 느껴지네요. 런칭 축하해요, Rohit!"
+    },
+    {
+     "author": "Developer Harsh",
+     "is_maker": false,
+     "text": "One of the best resource with well curated structure to master ai enginnering in 6-12 months if done honestly with lot of perks hidden. And it's all free, rohit sir is doing some really great work 💯 Highly recommend to anyone.",
+     "kr": "성실하게 따라가면 6~12개월 안에 AI 엔지니어링을 마스터할 수 있도록 잘 구성되고 숨은 혜택도 많은 최고의 자료 중 하나입니다. 게다가 전부 무료라니, Rohit님이 정말 대단한 일을 하고 계시네요 💯 누구에게나 강력 추천합니다."
+    },
+    {
+     "author": "Rohit Ghumare",
+     "is_maker": true,
+     "text": "@developer\\_hs14 Thanks Harsh, making education f⁠⁠⁠ree is the best resource.⁠⁠⁠⁠",
+     "kr": "@developer_hs14 고마워요 Harsh, 교육을 무료로 제공하는 것이야말로 최고의 자원이라고 생각합니다."
+    },
+    {
+     "author": "Shivam Singh",
+     "is_maker": false,
+     "text": "Hey @rohit\\_ghumare, 83k stars on a free curriculum is crazy 🔥 Starting from what happens between Enter and the first token is the right way to learn this. Congrats on launch :)",
+     "kr": "안녕하세요 @rohit_ghumare, 무료 커리큘럼에 스타 8만 3천 개라니 정말 대단하네요 🔥 엔터 키를 누른 뒤 첫 토큰이 나오기까지 무슨 일이 일어나는지부터 배우는 게 제대로 된 학습 방식입니다. 런칭 축하해요 :)"
+    }
+   ],
+   "slug": "ai-engineering-from-scratch"
+  },
+  {
+   "rank": 2,
+   "name": "Conjuro",
+   "tagline_en": "Client calls to tasks to invoices, nothing goes unbilled",
+   "tagline_kr": "고객 통화에서 태스크, 청구서까지 누락되는 청구 시간 없이 한 번에",
+   "image": "https://ph-files.imgix.net/mcp-draft-media/41a94b0b-36b2-4109-ba5a-b58873f4184d.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://conjuro.app/&utm_source=producthunt",
+   "categories": [
+    "Project management software",
+    "Time tracking apps",
+    "Invoicing tools"
+   ],
+   "upvotes": 185,
+   "comments_count": 46,
+   "maker": [
+    "Dennis Lewis"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Conjuro는 고객과의 통화를 녹음하고, 대화 중 약속한 내용을 담당자가 지정된 태스크로 자동 전환한 뒤 작업 시간을 추적해 승인된 시간을 청구서에 반영해 주는 업무 관리 플랫폼입니다. 1993년부터 비즈니스 소프트웨어를 개발해 온 메이커가 외주 개발사 Ratio.dev를 운영하며 겪은 '통화 속 약속 누락 및 미청구 시간 발생' 문제를 해결하기 위해 직접 만들고 사내에서 약 1년간 실전 검증했습니다. 통화 녹취록에서 약속 사항을 자동으로 추출해 신규 태스크로 제안하며, 완료된 태스크의 작업 시간은 담당자의 확인을 거쳐 청구서로 매끄럽게 이어집니다. 또한 MCP(Model Context Protocol)를 지원해 Claude나 Codex 같은 사용자 보유 AI 도구를 연동할 수 있으며, 모든 변경 사항은 사용자의 승인을 거쳐 안전하게 적용됩니다. 프로젝트별·표준 시급 설정과 청구 항목별 단가 수정도 지원해 프리랜서와 에이전시의 청구 누수를 줄여 줍니다.",
+   "launch_url_used": "https://www.producthunt.com/products/conjuro",
+   "comment_summary": "댓글에서는 통화에서 나온 약속이 태스크에서 빠지거나 청구서에 반영되지 않는 현실적인 페인 포인트에 공감하는 반응이 많았습니다. 사용자들은 녹취록에서 약속을 자동 추출하는 방식, API 및 MCP 연동 지원 여부, 그리고 시간 추적이 개발자 근무 시간인지 AI 토큰 기준인지 등 구체적인 작동 방식을 질문했습니다. 이에 메이커는 자동 추출 후 핵심 단계에 사람의 승인을 두는 구조와 이미 준비된 MCP 서버, 직원 시간 기반의 유연한 과금 체계를 상세히 설명하며 1:1 온보딩 지원도 제안했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "📌 Hi Product Hunt, I'm Dennis, the makers of Conjuro, together with my son Tony. I have been building business software since 1993, and through our company Ratio.dev we build and maintain software for clients. We kept seeing the same gap in our own work: a promise made on a call, a task that quietly slips, and hours that never reach the invoice. So we built Conjuro to close that gap for ourselves first, and we now run Ratio on it every day. Conjuro records client calls, turns each promise into a",
+     "kr": "📌 안녕하세요 Product Hunt 여러분, 아들 Tony와 함께 Conjuro를 만든 Dennis입니다. 저는 1993년부터 비즈니스 소프트웨어를 만들어 왔고, 저희 회사 Ratio.dev를 통해 고객사 소프트웨어를 개발·유지보수하고 있습니다. 저희 업무에서도 늘 같은 빈틈이 보였습니다. 통화에서 한 약속, 슬그머니 누락되는 태스크, 그리고 끝내 청구서에 오르지 못하는 작업 시간들이었죠. 그래서 먼저 저희 스스로의 문제를 해결하기 위해 Conjuro를 만들었고, 지금은 매일 Ratio를 운영하는 데 사용하고 있습니다. Conjuro는 고객 통화를 녹음하고 각 약속을..."
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@somesh\\_nimkar We've been using Conjuro internally for almost a year now. Lots of cool features coming out over the next few weeks! Thanks for commenting! Stopping important tasks from dropping through the cracks is what really motivates us to keep making the system better.",
+     "kr": "@somesh_nimkar 저희는 거의 1년 동안 내부에서 Conjuro를 사용해 왔습니다. 앞으로 몇 주에 걸쳐 멋진 기능들이 많이 출시될 예정이에요! 댓글 감사합니다! 중요한 태스크가 틈새로 빠져나가지 않게 막아 주는 것이 이 시스템을 계속 발전시키는 가장 큰 원동력입니다."
+    },
+    {
+     "author": "Somesh Nimkar",
+     "is_maker": false,
+     "text": "@dennishlewis Yeah, those little things are often the ones that get missed. Good to see you're solving a problem you've faced yourselves. Looking forward to seeing what's next!",
+     "kr": "@dennishlewis 맞아요, 그런 사소한 것들이 가장 자주 놓치게 되죠. 직접 겪은 문제를 해결하고 계시다니 보기 좋습니다. 앞으로 어떤 기능이 나올지 기대되네요!"
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@somesh\\_nimkar you bet!",
+     "kr": "@somesh_nimkar 당연하죠!"
+    },
+    {
+     "author": "Ryan Rudin",
+     "is_maker": false,
+     "text": "@dennishlewis In an adjacent space myself, will check out! Looks good on the site and like the wizard at top.",
+     "kr": "@dennishlewis 저도 인접한 분야에 있는데 한번 살펴보겠습니다! 사이트도 깔끔하고 상단의 마법사 캐릭터도 마음에 드네요."
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@ryan\\_rudin1 Thanks man - appreciate your feedback! Hopefully, Dumbledore would approve. (Or Gandalf). 🧙🪄",
+     "kr": "@ryan_rudin1 고맙습니다, 피드백 감사해요! 덤블도어(아니면 간달프)도 흡족해했으면 좋겠네요. 🧙🪄"
+    },
+    {
+     "author": "Neeraj Nathany",
+     "is_maker": false,
+     "text": "Likely AI hours that never reach the invoice is a very specific pain. does it pull the promise out of the call transcript on its own or do you tag it?",
+     "kr": "청구서에 반영되지 못하는 작업 시간은 정말 구체적인 고충이네요. 통화 녹취록에서 약속 내용을 스스로 추출하나요, 아니면 직접 태그를 달아야 하나요?"
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@neerajnathany the promise out of the call transcript on its own and will then suggest them as new tasks. Then completed tasks are automatically available to have their hours assigned and passed into invoices. It's pretty much all automated, but with human intervention at the moments that we felt were required.",
+     "kr": "@neerajnathany 통화 녹취록에서 약속 내용을 스스로 추출해 새 태스크로 제안합니다. 그런 다음 완료된 태스크는 자동으로 시간을 배정해 청구서로 넘길 수 있게 준비되죠. 거의 대부분 자동화되어 있지만, 꼭 필요하다고 판단한 순간에는 사람이 직접 개입하도록 설계했습니다."
+    },
+    {
+     "author": "BetterCallJohn",
+     "is_maker": false,
+     "text": "Hi Dennis, Congrats for the launch! I started using it, it's a great app. Did you plan to implement an API or MCP access for smooth integration with any third-party tools?",
+     "kr": "안녕하세요 Dennis, 런칭 축하드립니다! 써보기 시작했는데 정말 훌륭한 앱이네요. 서드파티 도구들과 매끄럽게 연동할 수 있도록 API나 MCP 접근 기능을 구현할 계획이 있으신가요?"
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@bettercallj0hn there's already an MCP server ready for you to set up and go! If you'd like a one-on-one onboarding session with Tony or me. Just let me know, and we'll be happy to set it up for you.",
+     "kr": "@bettercallj0hn 바로 설정해서 쓰실 수 있는 MCP 서버가 이미 준비되어 있습니다! 저나 Tony와 1:1 온보딩 세션을 원하시면 편하게 말씀해 주세요. 기꺼이 설정을 도와드리겠습니다."
+    },
+    {
+     "author": "Yosri Ouni",
+     "is_maker": false,
+     "text": "Congrats on the launch. I wonder how does the invoicing get automated here? Is it part of the setup of each project? You also mentioned time tracking, does that cover developer's time or AI tokens?",
+     "kr": "런칭 축하드립니다. 여기서는 청구서 발행이 어떻게 자동화되는지 궁금합니다. 각 프로젝트 설정의 일부인가요? 또 시간 추적을 언급하셨는데, 개발자의 작업 시간을 뜻하나요 아니면 AI 토큰을 뜻하나요?"
+    },
+    {
+     "author": "Dennis Lewis",
+     "is_maker": true,
+     "text": "@yosrio Thanks, Yosri. Time tracking is for employee hours. We aren't tracking AI tokens for invoicing. You can have a standard rate per hour, or set it by projects. You can also arbitrarily change the pricing on specific invoice lines. Feel free to reach out if you'd like some onboarding help.",
+     "kr": "@yosrio 감사합니다, Yosri. 시간 추적은 직원의 작업 시간을 대상으로 하며, 청구를 위해 AI 토큰을 추적하지는 않습니다. 표준 시급을 설정하거나 프로젝트별로 단가를 지정할 수 있고, 특정 청구서 항목의 가격을 임의로 수정할 수도 있습니다. 온보딩 도움이 필요하시면 언제든 연락해 주세요."
+    }
+   ],
+   "slug": "conjuro"
+  },
+  {
+   "rank": 3,
+   "name": "AIWriteBook",
+   "tagline_en": "Write, edit, format and distribute books in your voice",
+   "tagline_kr": "나만의 문체로 책 집필부터 편집, 포맷팅, 출간 유통까지 한 번에",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/2dafe5be-dbaa-4b61-8f41-b63a07c7185e/b2c7d5e32b31f112dcd13a325a60ede483a343a11980715c5915b84a5e2937b1.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=368",
+   "website": "https://aiwritebook.com/&utm_source=producthunt",
+   "categories": [
+    "Note and writing apps",
+    "AI Generative Media",
+    "Writing assistants"
+   ],
+   "upvotes": 179,
+   "comments_count": 113,
+   "maker": [
+    "Mykyta Chernenko"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "AIWriteBook은 첫 아이디어 구상이나 워드 초고 단계부터 아마존 출간 등록까지 작가 본인의 문체로 책을 완성할 수 있게 돕는 올인원 AI 출판 워크스페이스입니다. 집필 앱, 편집기, 조판 도구, 표지 제작 툴을 따로 오갈 필요 없이 30개 이상의 언어(총 37개 집필 언어 지원)로 공동 집필하고 원고 전체를 검토하며 수정 제안을 개별 수락·거절할 수 있습니다. 인쇄용 PDF, 표지 랩(wrap cover), EPUB 내보내기를 지원하며, 무료 크롬 확장 프로그램을 통해 아마존 KDP 등록 양식도 자동으로 채울 수 있습니다. 일반 도서뿐만 아니라 그림책, 만화, 오디오북 제작까지 아우르며 현재 5만 명 이상의 작가가 이용하고 있습니다. 또한 SNS 게시물 등을 바탕으로 작가의 문체를 학습하거나 시리즈 후속작 집필 시 전작의 인물과 설정을 이어받는 기능도 제공합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/aiwritebook",
+   "comment_summary": "댓글에서는 초보 작가와 다작 시리즈 작가의 리텐션 전략, 지원 언어 범위, 시리즈 간 설정 일관성 유지, 문체 학습, 단편집 활용 가능성 등 실무적인 질문이 활발히 이어졌습니다. 메이커는 37개 집필 언어 지원, 1권 전체를 읽어 2권 집필에 인물·관계·배경을 반영하는 방식, 기존 SNS 글을 활용한 문체 학습 방법 등을 구체적으로 답변했습니다. 또한 사이트 기능이 많아 복잡하다는 피드백에 공감하며 AI와 사람이 함께 응대하는 지원 채팅을 안내하고, 완결된 시리즈 간 모순 검사 기능은 공개 로드맵 제안으로 연결했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Nikhil Gupta",
+     "is_maker": false,
+     "text": "Congrats! Most people write one book, then stop. How do you think about retention: is your core customer the first-time author, or the person publishing several titles a year?",
+     "kr": "축하드립니다! 대부분 사람들은 책 한 권을 쓰고 멈추곤 하잖아요. 리텐션을 어떻게 보고 계신가요? 핵심 고객이 첫 책을 쓰는 입문 작가인가요, 아니면 일 년에 여러 권을 출간하는 다작 작가인가요?"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "@nikhilgupta\\_ Thanks, Nikhil. Both show up, and they need different things. A first-time author mostly needs help getting to the end. Someone publishing several titles a year cares more about a series staying consistent and about getting each book formatted and onto KDP quickly. The retention for people that want one book is not high, but we have a lot of series authors as well!",
+     "kr": "@nikhilgupta_ 감사합니다, Nikhil. 두 유형 모두 찾아오시며 필요로 하는 바가 다릅니다. 첫 책을 쓰는 작가는 주로 끝까지 완고하도록 돕는 기능을 필요로 하고, 연 여러 권을 출간하는 분은 시리즈의 일관성 유지와 각 도서를 빠르게 포맷팅해 KDP에 올리는 데 더 관심이 많습니다. 한 권만 쓰려는 분들의 리텐션은 높지 않지만, 시리즈 작가분들도 아주 많이 계십니다!"
+    },
+    {
+     "author": "Elizabeth Elizabeth",
+     "is_maker": false,
+     "text": "What are the limitations when it comes to languages?? Are some of the languages \"more suitable\" for your tool than others?",
+     "kr": "언어 측면에서 어떤 한계가 있나요?? 이 도구에 '더 적합한' 언어들이 따로 있을까요?"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "@elizabeth\\_elizabeth3 You can write a book in any of 37 languages, Elizabeth, including Hindi, Arabic, Chinese, Vietnamese, Thai, Hebrew and Ukrainian. The app menus come in 8, but that doesn't limit what the book is written in. If you plan to translate it later, I'd write the original in English. Which language do you have in mind?",
+     "kr": "@elizabeth_elizabeth3 Elizabeth님, 힌디어, 아랍어, 중국어, 베트남어, 태국어, 히브리어, 우크라이나어를 포함해 37개 언어 중 어떤 언어로도 책을 쓸 수 있습니다. 앱 메뉴는 8개 언어로 제공되지만 그것이 책의 집필 언어를 제한하지는 않습니다. 나중에 번역할 계획이라면 원문은 영어로 작성하는 것을 권장합니다. 어떤 언어를 염두에 두고 계신가요?"
+    },
+    {
+     "author": "Thami Benjelloun",
+     "is_maker": false,
+     "text": "reading the whole manuscript before suggesting anything is the right call, paragraph editors never notice a name spelled two diffrent ways what about a series??? if book 2 contradicts something from book 1, can it read both or only one manuscript at a time",
+     "kr": "제안을 하기 전에 원고 전체를 읽는 방식이 정말 올바른 접근이네요. 문단 단위 편집기는 이름이 두 가지 철자로 다르게 쓰인 걸 절대 못 잡아내니까요. 그런데 시리즈물은 어떤가요??? 2권이 1권의 내용과 모순되면 두 권을 다 읽을 수 있나요, 아니면 한 번에 원고 한 권만 읽나요?"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "The editor takes one manuscript at a time. Series are handled at the writing stage: when you start book 2, we read all of book 1 first, so names, relationships, places and who's already dead carry over into the new chapters. A contradiction check across two finished books is a good idea. You can add it to our public roadmap so other series writers can vote on it: https://aiwritebook.com/app/publ...",
+     "kr": "편집기는 한 번에 원고 한 권씩 처리합니다. 시리즈는 집필 단계에서 다루어지는데, 2권을 시작할 때 1권 전체를 먼저 읽기 때문에 이름, 관계, 장소, 이미 사망한 인물 등이 새 챕터로 자연스럽게 이어집니다. 완성된 두 권 사이의 모순 검사 기능은 좋은 아이디어네요. 다른 시리즈 작가분들도 투표할 수 있도록 저희 공개 로드맵에 추가해 주실 수 있습니다: https://aiwritebook.com/app/publ..."
+    },
+    {
+     "author": "Tanya Zhdanova",
+     "is_maker": false,
+     "text": "I like the idea itself. But there's just too much on the site. Is there an agent there who can help me figure out a specific situation involving a specific author?",
+     "kr": "아이디어 자체는 마음에 듭니다. 하지만 사이트에 내용이 너무 많네요. 특정 작가와 관련된 구체적인 상황을 파악하는 데 도움을 줄 에이전트가 사이트 안에 있나요?"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "@tanya\\_n0\\_fate Fair point, there is a lot on there. Yes, the chat at https://aiwritebook.com/support answers right away with AI and a person follows up. Tell it who the author is writing for, what they have so far and where they're stuck, and it can point you to the part that matters. Or describe it here in general terms and I'll answer.",
+     "kr": "@tanya_n0_fate 타당한 지적이세요, 확실히 사이트에 기능이 많습니다. 네, https://aiwritebook.com/support 의 채팅에서 AI가 즉시 답변하고 이어서 사람이 후속 응대를 해 드립니다. 작가가 누구를 위해 쓰는지, 현재 어디까지 진행됐고 어디서 막혔는지 알려주시면 꼭 필요한 부분으로 안내해 드릴 거예요. 아니면 여기에 개략적으로 말씀해 주셔도 제가 답변드리겠습니다."
+    },
+    {
+     "author": "Lera Belousova",
+     "is_maker": false,
+     "text": "Such a cool idea! I've always dreamed of writing a book, but all I have so far is hundreds of social media posts. Can it learn my style from those? And can I interview my main character first, to check if she even wants to be in it? 😄",
+     "kr": "정말 멋진 아이디어예요! 늘 책을 쓰는 게 꿈이었는데 지금까지 가진 건 수백 개의 SNS 게시물뿐이에요. 그걸로 제 문체를 학습할 수 있을까요? 그리고 주인공이 아예 책에 나오고 싶어 하는지부터 확인해 보려고 주인공과 먼저 인터뷰할 수도 있나요? 😄"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "@new\\_user\\_21128077ed Yes to the style, Lera. Paste a few of your favourite posts into the Author Writing Style field and the chapters are written to match them. There's no interview chat with characters inside the book flow, but she gets her own card with her arc, conflicts and voice, and you can rewrite it until she sounds like someone who'd agree to be in it 😄 Who is she?",
+     "kr": "@new_user_21128077ed Lera님, 문체 학습은 가능합니다. 마음에 드는 게시물 몇 개를 Author Writing Style(작가 문체) 입력란에 붙여넣으면 그 스타일에 맞춰 챕터가 작성됩니다. 집필 흐름 안에서 캐릭터와 인터뷰하는 채팅 기능은 없지만, 캐릭터별 서사 아크·갈등·말투가 담긴 전용 카드가 만들어져서 출연에 동의할 법한 인물이 될 때까지 직접 다듬어 볼 수 있어요 😄 어떤 캐릭터인가요?"
+    },
+    {
+     "author": "Daniel Nwankwo",
+     "is_maker": false,
+     "text": "Would it suit a short story collection, I want to know how you guys handle 10 separate stories that needs to feel like they are together. Congrats on your launch‼️",
+     "kr": "단편 소설집에도 적합할까요? 서로 독립적이면서도 하나로 어우러지는 느낌을 줘야 하는 10개의 이야기를 어떻게 처리하는지 알고 싶습니다. 런칭 축하드립니다‼️"
+    },
+    {
+     "author": "Mykyta Chernenko",
+     "is_maker": true,
+     "text": "@daniel\\_nwankwo Yes, it can, Daniel. Make it a fiction book where each chapter is one story, and say in each chapter's plan who it's about and that it stands on its own. Put whatever links the ten (a town, a theme, an object that keeps turning up) in the book description so the outline is built around it. What links yours?",
+     "kr": "@daniel_nwankwo 네, 가능합니다 Daniel님. 각 챕터가 하나의 단편이 되도록 소설 도서를 만들고, 각 챕터 계획에 누구에 관한 이야기인지와 독립된 이야기임을 명시하시면 됩니다. 그리고 열 편을 하나로 잇는 요소(특정 마을, 주제, 반복 등장하는 사물 등)를 도서 설명에 넣어 두시면 그에 맞춰 전체 구성이 짜입니다. 어떤 요소로 이야기를 잇고 계신가요?"
+    }
+   ],
+   "slug": "aiwritebook"
+  },
+  {
+   "rank": 4,
+   "name": "World Model for Agentic Commerce",
+   "tagline_en": "Stress-test your store checkout with AI agents before launch",
+   "tagline_kr": "출시 전 AI 에이전트로 스토어 결제 과정을 스트레스 테스트",
+   "image": "https://ph-files.imgix.net/3fc26c9b-3f2b-499e-9d70-44fbde43fb16.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://withgordon.ai/models&utm_source=producthunt",
+   "categories": [
+    "Payment processors",
+    "Security software"
+   ],
+   "upvotes": 172,
+   "comments_count": 24,
+   "maker": [
+    "Ankit Srivastava"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "World Model for Agentic Commerce(Gordon AI)는 실제 결제가 발생하기 전에 AI 에이전트가 온라인 스토어에서 쇼핑하고 결제하는 과정을 사전에 시뮬레이션하는 에이전틱 커머스용 월드 모델입니다. x402, ACP, AP2, UCP, A2A 등 다양한 에이전트 프로토콜과 카드·스테이블코인 결제 레일, KYA(Know Your Agent) 제공자, 월렛 정책 전반을 포괄해 테스트합니다. 이를 통해 과다 지출, 사용자 의도 이탈, 결제 단계에서의 기만이나 숨겨진 수수료 유도 등 기존 인간 중심 사기 탐지 도구가 놓치기 쉬운 '에이전틱 사기' 위험을 사전에 포착합니다. 5,200만 건의 실제 프로덕션 거래 데이터로 학습된 리스크 모델이 모든 거래를 점수화해 취약 지점을 정확히 보여주며, 실패 시 에이전트의 단계별 행동 트레이스를 제공해 문구·UI·모델 중 원인을 규명할 수 있게 합니다. 실제 에이전트 거래 환경에서는 이 트레이스를 월렛과 결제 처리사에 전달해 자금이 빠져나가기 전에 결제를 차단하거나 지출 규칙을 적용할 수 있도록 지원합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/gordon-world-model",
+   "comment_summary": "댓글에서는 AI 에이전트가 사용자 의도와 다른 상품을 구매하거나 애매한 결제 UI에 걸려 실패하는 새로운 유형의 커머스 리스크에 대해 높은 관심과 공감이 나타났습니다. 사용자들은 오염된 상품 페이지나 외부 리뷰 페이지의 영향 범위, 시뮬레이션 실패 시 단계별 트레이스 제공 여부 등 기술적 디테일을 집중적으로 질문했습니다. 이에 메이커는 현재 시뮬레이터가 가맹점 스토어와 결제 흐름에 초점을 맞추되 KYA·결제 파트너로부터 확보한 에이전트 과거 거래 이력을 결합하며, 단계별 트레이스를 통해 자금 이동 전에 위험을 차단할 수 있다고 설명했습니다.",
+   "warnings": [],
+   "comments": [
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt! I'm Ankit, co-founder and CEO of Gordon AI 👋 **The problem** AI agents are already shopping on real stores with real money. They search, check out and pay on their own, across new protocols (x402, ACP, AP2, UCP, A2A) and new rails (cards and stablecoins). Merchants are letting them in without knowing what happens next. Today's fraud tools were built for human shoppers. They learn from chargebacks after the money is gone. They can't tell when an agent buys something its user n",
+     "kr": "📌 안녕하세요 Product Hunt 여러분! Gordon AI의 공동창업자 겸 CEO Ankit입니다 👋 **문제의식:** AI 에이전트들은 이미 실제 돈으로 실제 온라인 스토어에서 쇼핑하고 있습니다. 새로운 프로토콜(x402, ACP, AP2, UCP, A2A)과 새로운 결제 레일(카드 및 스테이블코인)을 넘나들며 스스로 검색하고 결제까지 마칩니다. 가맹점들은 그다음에 무슨 일이 벌어질지 모르는 채 이들을 받아들이고 있습니다. 오늘날의 사기 탐지 도구는 인간 쇼핑객을 기준으로 만들어졌기 때문에 돈이 빠져나간 뒤 차지백이 발생해야 비로소 학습합니다. 에이전트가 사용자가 원하지 않은 물건을 살 때 이를 알아채지 못하죠..."
+    },
+    {
+     "author": "Somesh Nimkar",
+     "is_maker": false,
+     "text": "@ank3it Never really thought about the possibility of an AI agent buying something the user never asked for. That's a whole different kind of problem. Interesting what you're building here.",
+     "kr": "@ank3it AI 에이전트가 사용자가 요청하지도 않은 물건을 사 버릴 가능성은 정말 미처 생각해 보지 못했네요. 완전히 새로운 차원의 문제군요. 지금 만들고 계신 게 아주 흥미롭습니다."
+    },
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "@somesh\\_nimkar Thanks Somesh! Yeah, this is a big issue, and it completely changes how we think about risk and insurance in agentic commerce.",
+     "kr": "@somesh_nimkar 감사합니다 Somesh! 네, 이건 매우 큰 문제이며 에이전틱 커머스에서 리스크와 보험을 바라보는 방식을 완전히 바꿔 놓습니다."
+    },
+    {
+     "author": "Artem Fedorovich",
+     "is_maker": false,
+     "text": "Likely AI @ank3it poisoned product pages is the part i keep thinking about. is that only text on the merchants own site or does the simulator also follow what the agent read before it got there? review pages and comparison lists do a lot of the choosing before checkout",
+     "kr": "@ank3it 오염된(poisoned) 상품 페이지 부분이 계속 마음에 걸리네요. 이건 가맹점 자체 사이트의 텍스트만 다루나요, 아니면 에이전트가 거기 도달하기 전에 읽었던 내용도 시뮬레이터가 따라가나요? 결제 전에 리뷰 페이지나 비교 목록이 선택에 큰 영향을 미치니까요."
+    },
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "@artem\\_fedorovich Great question and you're right that a lot of the choosing happens before the agent reaches the store. For now, the simulator focuses on the merchant's side: your store, your product pages and your checkout. But it also draws on how agents have actually transacted in the past for certain products. We get that history by partnering with the agents themselves, the platforms that host them, KYA (know your agent) providers and payment processors. That history is how we assign each",
+     "kr": "@artem_fedorovich 훌륭한 질문입니다. 말씀하신 대로 에이전트가 스토어에 도달하기 전에 이미 많은 선택이 이루어지죠. 현재 시뮬레이터는 가맹점 측, 즉 스토어와 상품 페이지, 결제 과정에 초점을 맞추고 있습니다. 하지만 특정 상품에 대해 에이전트들이 과거에 실제로 어떻게 거래했는지의 이력도 활용합니다. 이 이력은 에이전트 자체, 이를 호스팅하는 플랫폼, KYA(Know Your Agent) 제공자, 결제 처리사와의 파트너십을 통해 확보합니다. 이 데이터를 바탕으로 각 에이전트에..."
+    },
+    {
+     "author": "Amirul",
+     "is_maker": false,
+     "text": "I spent some time exploring Gordon and i like how it approaches understand AI agent behavior in a simulated world. It took me a little time to understand the concept but the potential use cases are quite interesting.",
+     "kr": "Gordon을 잠시 살펴봤는데 시뮬레이션된 세계에서 AI 에이전트의 행동을 이해하려는 접근 방식이 마음에 듭니다. 개념을 이해하는 데 시간이 조금 걸렸지만 잠재적인 활용 사례가 꽤 흥미롭네요."
+    },
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "@1mirul Thanks Amirul for taking the time to explore it! Simulation is merely the way in. It lets merchants see for themselves how AI agents behave in their store. The bigger focus for us is risk and fraud: catching when an agent buys the wrong thing or gets pushed into a hidden fee, before the money moves.",
+     "kr": "@1mirul 시간 내어 살펴봐 주셔서 감사합니다 Amirul! 시뮬레이션은 어디까지나 진입점일 뿐입니다. 가맹점이 자기 스토어에서 AI 에이전트가 어떻게 행동하는지 직접 눈으로 볼 수 있게 해 주죠. 저희의 더 큰 핵심은 리스크와 사기 방지입니다. 돈이 움직이기 전에 에이전트가 잘못된 물건을 사거나 숨겨진 수수료에 떠밀리는 상황을 잡아내는 것이죠."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The pre-launch framing makes sense to me — a normal checkout test checks the happy path, but an agent can pick the wrong variant, misread a promo, or get nudged by an ambiguous option and still technically complete the flow. Scoring that risk before real transactions is the interesting part. When a simulated agent fails, do you surface a step-by-step trace of what it saw and chose, so a dev can tell whether it was a copy problem, a UI ambiguity, or the model itself?",
+     "kr": "출시 전 검증이라는 관점이 아주 납득이 가네요. 일반적인 결제 테스트는 정상 경로(happy path)만 확인하지만, 에이전트는 잘못된 옵션을 고르거나 프로모션을 오독하거나 모호한 선택지에 휩쓸리면서도 기술적으로는 결제 흐름을 완료해 버릴 수 있으니까요. 실제 거래 전에 그 리스크를 점수화한다는 점이 흥미롭습니다. 시뮬레이션된 에이전트가 실패했을 때, 개발자가 문구 문제인지 UI 모호성인지 모델 자체 문제인지 구분할 수 있도록 에이전트가 보고 선택한 단계별 트레이스를 제공하나요?"
+    },
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "@jcbuilds Exactly, technically completing the flow is what makes these so easy to miss. And yes, when an agent fails, simulated or real, we surface a step-by-step trace of what it did and where it drifted from what the customer asked for. That helps a dev work out whether it was the copy, the UI or the model. With real agents the trace also goes to the wallet and the payment processor, so they can act on it before the money moves. They may block the payment, enforce a spending rule or check with",
+     "kr": "@jcbuilds 맞습니다. 기술적으로는 흐름을 완료해 버리기 때문에 이런 문제를 놓치기가 아주 쉽죠. 그리고 네, 시뮬레이션이든 실제든 에이전트가 실패하면 에이전트가 무엇을 했고 고객의 요청에서 어디서 벗어났는지 단계별 트레이스를 제공합니다. 덕분에 개발자는 문구, UI, 모델 중 무엇이 원인인지 파악할 수 있습니다. 실제 에이전트의 경우 이 트레이스가 월렛과 결제 처리사에도 전달되어 자금이 이동하기 전에 조치를 취할 수 있습니다. 결제를 차단하거나 지출 규칙을 적용하거나 사용자에게 확인을..."
+    },
+    {
+     "author": "Chris Guest",
+     "is_maker": false,
+     "text": "Yes please. It blows my mind so many stores fail at checkout. The very point you someone is trying to give you money and your checkout fails? After all the other work you did to get them to the checkout!?!",
+     "kr": "정말 필요해요. 그렇게 많은 스토어가 결제 단계에서 실패한다는 게 믿기지 않습니다. 누군가 돈을 내려고 하는 바로 그 순간에 결제가 실패하다니요? 결제 단계까지 데려오려고 온갖 노력을 다 해놓고 말이죠!?!"
+    },
+    {
+     "author": "Ankit Srivastava",
+     "is_maker": true,
+     "text": "@guesto Right?! You do all the work to get someone to checkout, and then the checkout is what loses them. We built this so merchants can say yes to AI agent traffic and see the risks upfront, so they win those sales instead of losing them.",
+     "kr": "@guesto 그렇죠?! 고객을 결제 단계까지 데려오느라 온갖 수고를 다 했는데 정작 결제에서 놓쳐 버리니까요. 가맹점이 AI 에이전트 트래픽을 받아들이면서도 위험을 사전에 파악해, 매출을 잃지 않고 확보할 수 있도록 이 제품을 만들었습니다."
+    },
+    {
+     "author": "Shivam Singh",
+     "is_maker": false,
+     "text": "Hey @ank3it, merchants letting AI agents shop without knowing who's behind them is a real gap. Crazy space to build in. Congrats on launch :)",
+     "kr": "안녕하세요 @ank3it, 가맹점이 배후에 누가 있는지도 모른 채 AI 에이전트의 쇼핑을 허용하는 건 정말 큰 빈틈이네요. 도전할 만한 엄청난 영역입니다. 런칭 축하해요 :)"
+    }
+   ],
+   "slug": "gordon-world-model"
+  },
+  {
+   "rank": 5,
+   "name": "Claude by Anthropic",
+   "tagline_en": "A family of foundational AI models",
+   "tagline_kr": "신뢰할 수 있는 파운데이션 AI 모델 패밀리",
+   "image": "https://ph-files.imgix.net/167724c2-2015-46e0-a87d-d8f8378d6d25.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://claude.com/product/claude-duet&utm_source=producthunt",
+   "categories": [
+    "LLMs",
+    "AI Chatbots"
+   ],
+   "upvotes": 160,
+   "comments_count": 6,
+   "maker": [],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Anthropic의 53번째 Product Hunt 런칭으로 소개된 이번 기능은 Claude 내에서 서로 다른 프로젝트 간에 맥락을 주고받을 수 있는 'Claude Cross-Project Messaging'입니다. 기존에는 제품 리서치, 마케팅 전략, 런칭 콘텐츠처럼 여러 프로젝트 대화에 흩어진 정보를 활용하려면 사용자가 직접 찾아 복사해 붙여넣어야 했던 불편함을 해소해 줍니다. 프로젝트별로 일회성 승인, 지속 승인, 또는 메시징 완전 비활성화 같은 세밀한 권한 제어를 지원해 민감한 맥락이 의도치 않게 공유되는 것을 방지합니다. Anthropic의 신뢰할 수 있고 제어 가능한 AI 어시스턴트 Claude의 유료 플랜 생태계를 확장하며, 코드베이스 프로젝트와 문서 프로젝트 간 교차 확인 같은 멀티 워크플로우 협업을 가능하게 합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/claude",
+   "comment_summary": "헌터가 여러 AI 대화와 프로젝트 사이에 흩어진 정보를 매번 복사해야 했던 워크플로우 문제를 소개하며 논의를 열었고, 사용자들은 프로젝트 공유 메모리와의 차이점을 질문했습니다. 특히 일회성·상시 승인 및 완전 비활성화를 지원하는 프로젝트별 권한 제어 기능이 실무에 유용하다는 평가와 함께, 코드베이스 프로젝트가 문서 프로젝트에 실제 사용자 약속 사항을 질의하는 활용 사례가 호응을 얻었습니다.",
+   "warnings": [
+    "compact 입력의 name·tagline·desc가 개별 런칭(Claude Cross-Project Messaging)이 아닌 상위 제품 페이지(Claude by Anthropic) 기준으로 수집됨",
+    "댓글 중 is_maker=true 항목이 없어 maker가 빈 배열임"
+   ],
+   "comments": [
+    {
+     "author": "Shivam👾",
+     "is_maker": false,
+     "text": "Hunter 📌 Hey Product Hunt! 👋 I'm excited to hunt Claude Cross-Project Messaging by Anthropic today. As someone who manages multiple product launches, marketing campaigns and content workflows, I often find myself working across several different AI conversations. One conversation might contain product research, another might have the marketing strategy, and a third might contain the launch content. Whenever I need something from another conversation, I have to find it, copy the relevant informat",
+     "kr": "Hunter 📌 안녕하세요 Product Hunt 여러분! 👋 오늘 Anthropic의 Claude Cross-Project Messaging을 헌팅하게 되어 기쁩니다. 여러 제품 런칭, 마케팅 캠페인, 콘텐츠 워크플로우를 관리하는 사람으로서 저는 종종 여러 개의 서로 다른 AI 대화를 오가며 작업하곤 합니다. 한 대화에는 제품 리서치가, 다른 대화에는 마케팅 전략이, 또 다른 대화에는 런칭 콘텐츠가 담겨 있을 수 있죠. 다른 대화에서 무언가가 필요할 때마다 직접 찾아서 관련 정보를 복사해야 했는데..."
+    },
+    {
+     "author": "Richard Acheampong",
+     "is_maker": false,
+     "text": "Wow, Claude keeps raising the bar. Please how does this feature differ from project shared memory?",
+     "kr": "와, Claude가 계속 기준을 높이고 있네요. 이 기능이 프로젝트 공유 메모리(project shared memory)와 어떻게 다른지 알려주실 수 있나요?"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The per-project permission controls are what make this usable for me — one-time versus ongoing approval, and being able to disable messaging entirely, matters a lot when one project holds context another shouldn't see. The first pair I'd connect is a codebase project asking a docs project what we actually promised users.",
+     "kr": "저에게 이 기능을 쓸 만하게 만들어 주는 건 바로 프로젝트별 권한 제어입니다. 일회성 승인과 상시 승인을 선택하고, 메시징을 아예 비활성화할 수 있다는 점이 한 프로젝트에 다른 프로젝트가 봐서는 안 될 맥락이 있을 때 정말 중요하거든요. 제가 가장 먼저 연결해 볼 조합은 코드베이스 프로젝트가 문서 프로젝트에 우리가 사용자들에게 실제로 무엇을 약속했는지 물어보는 방식입니다."
+    },
+    {
+     "author": "Shivam👾",
+     "is_maker": false,
+     "text": "Hunter @jcbuilds Love that use case I’d probably start with one-time approvals too. Curious how often the code and docs would disagree",
+     "kr": "Hunter @jcbuilds 정말 멋진 활용 사례네요. 저도 처음에는 일회성 승인으로 시작할 것 같아요. 코드와 문서가 얼마나 자주 어긋나는지 궁금해지네요."
+    },
+    {
+     "author": "Madalina B",
+     "is_maker": false,
+     "text": "interesting",
+     "kr": "흥미롭네요"
+    },
+    {
+     "author": "Shivam👾",
+     "is_maker": false,
+     "text": "Hunter @madalina\\_barbu yeh",
+     "kr": "Hunter @madalina_barbu 네, 그렇죠"
+    }
+   ],
+   "slug": "claude"
+  }
+ ]
+}

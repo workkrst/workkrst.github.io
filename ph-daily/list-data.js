@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-29",
+    "url": "2026-12-29/",
+    "top_product": "AI Engineering from Scratch",
+    "count": 5,
+    "upvotes_total": 925,
+    "comments_total": 54
+  },
+  {
     "date": "2026-12-28",
     "url": "2026-12-28/",
     "top_product": "Product Hunt Wrapped 2025",
