@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH 데일리 2026-12-30</title>
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1a1d23;--sub:#5c6470;--line:#e6e9ee;--acc:#da552f;--chip:#eef1f5;--badge:#fdeee8;}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaee;--sub:#9aa3af;--line:#2a2f38;--acc:#ff6b3d;--chip:#262b33;--badge:#3a2a22;}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+.topbtn{position:fixed;top:14px;right:14px;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbtn:hover{border-color:var(--acc);color:var(--acc)}
+header h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
+header .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:15px}
+.summary b{color:var(--acc)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.chip{background:var(--chip);border:none;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--acc);color:#fff}
+.spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card .head{display:flex;gap:12px;align-items:center}
+.card img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:var(--chip)}
+.card .name{font-size:17px;font-weight:800}
+.card .tag{font-size:13px;color:var(--sub)}
+.up{color:var(--acc);font-weight:800;font-size:14px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--chip);color:var(--sub);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+.badge.price{background:var(--badge);color:var(--acc)}
+.desc{font-size:13.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--sub);margin-top:auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note h3{font-size:16px;margin-bottom:8px}
+.note p{font-size:14px;color:var(--sub)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow-y:auto;padding:24px}
+.modal h2{font-size:20px;display:flex;align-items:center;gap:12px}
+.modal .m-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.modal .m-head img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--chip)}
+.close{position:sticky;top:0;float:right;background:var(--chip);border:none;color:var(--ink);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer}
+.sect{margin-top:18px}
+.sect h4{font-size:15px;margin-bottom:8px;color:var(--acc)}
+.warn{background:var(--badge);color:var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:10px}
+.cmt{border-top:1px solid var(--line);padding:12px 0}
+.cmt .who{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.cmt .mk{background:var(--acc);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px;font-weight:700}
+.cmt .orig-btn{background:var(--chip);border:none;color:var(--sub);font-size:11px;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:auto}
+.cmt .kr{font-size:14px;margin-top:4px}
+.cmt .en{display:none;font-size:13px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.cmt.show-en .en{display:block}
+.orig-all{background:var(--chip);border:none;color:var(--ink);font-size:12px;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;transition:.25s;opacity:0;z-index:99}
+.toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:30px}
+a{color:var(--acc)}
+.visit{background:var(--acc);color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;margin-left:8px}
+.visit.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.visit:hover{filter:brightness(1.08)}
+.foot .lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;margin-left:6px;white-space:nowrap}
+.foot .lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+.dq-divider{border:none;border-top:1px solid var(--line);margin:36px 0 24px 0}
+.dq-header{margin-bottom:14px}
+.dq-header h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.dq-header .dq-sub{color:var(--sub);font-size:13px;margin-top:4px}
+.dq-card .dq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dq-card .dq-name{font-size:16px;font-weight:800;line-height:1.3}
+.dq-card .dq-tag{font-size:13px;color:var(--sub);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dq-card .dq-cmt{background:var(--chip);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink)}
+.dq-card .dq-foot{font-size:12px;color:var(--sub);margin-top:auto}
+.dq-lnk{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.dq-lnk:hover{border:1px solid var(--acc);padding:2px 11px}
+</style>
+</head>
+<body>
+<a class="topbtn" href="../">☰ 목록</a>
+<div class="wrap">
+<header>
+<h1>🚀 Product Hunt 데일리</h1>
+<div class="meta">2026-12-30 · Top 5 · 수집 댓글 39개 · 수집 2026-12-30 12:30 KST</div>
+</header>
+<div class="summary" id="summary"></div>
+<div class="toolbar" id="toolbar"></div>
+<div class="grid" id="grid"></div>
+<div id="notables"></div>
+<div id="dqsec"></div>
+<footer>workkrst.github.io/ph-daily · 데이터 출처: Product Hunt · Disquiet · 자동 수집</footer>
+</div>
+<div class="modal-bg" id="mbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {
+ "date": "2026-12-30",
+ "collected_at": "2026-12-30 12:30 KST",
+ "summary": "오늘은 LLMs·AI 챗봇과 검색 기반의 에이전트·보안 런치를 비롯해 예방 헬스케어, 개발자 관측 도구, 하드웨어까지 실무 중심 제품이 고르게 Top 5에 올랐습니다. 댓글 전반에서는 AI 에이전트와 민감 데이터를 다룰 때의 보안·프라이버시 경계(결제·설정 페이지 접근 범위, 2FA 처리, 건강 데이터 보호)와 실제 운영 환경에서의 효용성이 공통 논점으로 부각되었습니다. 특히 메이커가 직접 단위 변환이나 최적화 디테일에 응답한 런치는 높은 신뢰를 얻은 반면, 대형 기업 런치에서는 공식 메이커 부재 속 프라이버시 우려나 런치 메타데이터 불일치가 눈에 띄었습니다.",
+ "notable": [
+  {
+   "slug": "claude",
+   "why": "브라우저가 비밀번호를 직접 입력하고 에이전트에게는 숨기는 설계로 실제 업무 계정 자동화의 문턱을 낮추려 했다는 점에서 주목받았으며, 댓글에서도 자격 증명과 세션을 분리한 구조가 긍정적으로 평가되었습니다. 반면 로그인 이후 결제·설정 페이지 접근 범위와 SMS·이메일 일회용 인증 코드(2FA) 처리 방식에 대한 실무 질문과 함께, Anthropic의 프라이버시·데이터 추적 논란을 지적하는 비판도 뚜렷하게 나타났습니다."
+  },
+  {
+   "slug": "cloudy-7",
+   "why": "대형 AI·하드웨어 기업 런치 사이에서 567 KB 초경량 오픈소스 macOS 메뉴 바 도구로 3위에 오르며, 에이전시 실무에서 다수의 고객사 배포와 20개 가까운 Cloudflare Worker를 관리하던 불편함을 간결하게 풀어냈습니다. 댓글에서는 파란색(빌드 통과)과 초록색(실제 트래픽 반영) 체크마크를 분리한 디테일과 738 KB에서 567 KB로 줄인 최적화에 호평이 이어졌고, 메이커가 직접 배경과 피드백에 응답하며 높은 호응을 얻었습니다."
+  }
+ ],
+ "products": [
+  {
+   "rank": 1,
+   "name": "Claude by Anthropic",
+   "tagline_en": "A family of foundational AI models",
+   "tagline_kr": "파운데이션 AI 모델 패밀리",
+   "image": "https://ph-files.imgix.net/648209eb-bc9c-4d2d-9d1b-eb5641bc4ae0.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=385",
+   "website": "https://claude.com/product/claude-duet&utm_source=producthunt",
+   "categories": [
+    "LLMs",
+    "AI Chatbots"
+   ],
+   "upvotes": 242,
+   "comments_count": 9,
+   "maker": [],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "Anthropic이 개발하는 Claude는 신뢰성, 해석 가능성, 제어 가능성에 초점을 맞춘 파운데이션 AI 모델 기반의 AI 어시스턴트입니다. 이번 런치인 'Claude Saved Logins'는 브라우저 작업 도중 별도 설정 없이 로그인 정보를 저장해 두고 활용할 수 있는 기능으로, Claude by Anthropic의 54번째 Product Hunt 런치입니다. 브라우저가 직접 비밀번호를 입력하며 비밀번호 입력란은 Claude에게 숨겨져 에이전트가 자격 증명 자체를 볼 수 없도록 설계되었습니다. 기본 설정에서는 저장된 비밀번호가 패스키(passkey)로 잠겨 있어 사용자가 매 로그인을 승인해야 하며, 사이트별로 '항상 허용(Always allow)' 옵션을 설정할 수도 있습니다. 현재 미국 내 유료 플랜 사용자 대상 베타로 제공되며, 실제 업무 계정에서도 브라우저 자동화를 보다 안전하게 활용하려는 수요를 겨냥합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/claude",
+   "comment_summary": "헌터가 패스키 잠금과 비밀번호 숨김 처리 등 보안 구조를 설명하며 논의를 시작했고, 일부 사용자는 자격 증명과 세션을 분리한 설계가 실무 계정에 꼭 필요한 기능이라며 긍정적으로 평가했습니다. 반면 로그인 후 결제·설정 페이지 접근 범위, SMS·이메일 등 일회용 코드 기반 추가 인증(2FA) 처리 방식, 미국 외 국가 출시 일정에 대한 실질적인 질문도 이어졌습니다. 동시에 Anthropic의 프라이버시 및 데이터 추적 논란을 언급하며 신뢰 문제를 제기하는 비판적 의견도 뚜렷하게 나타났습니다.",
+   "warnings": [
+    "top5.json의 런치명('Claude Saved Logins')과 compact 메타데이터(제품 대표 페이지 'Claude by Anthropic')가 다름(댓글은 신규 런치 기준).",
+    "공식 메이커(is_maker=true) 댓글이 없으며 일부 댓글 원문이 끝부분에서 잘림."
+   ],
+   "comments": [
+    {
+     "author": "Kate Ramakaieva",
+     "is_maker": false,
+     "text": "Hunter 📌 Hey Product Hunt! 👋 A few more details on Claude Saved Logins, since passwords are a sensitive topic: * You save a login during a browser task by ticking \"Save for next time\". There's no separate setup. * The browser enters the password, and the password field is hidden from Claude. * By default, saved passwords are locked with your passkey, and you approve each sign-in. * \"Always allow\" is set per login. For those logins, Anthropic holds the encryption key, so choose the sites carefull",
+     "kr": "헌터 📌 안녕하세요, Product Hunt! 👋 비밀번호는 민감한 주제인 만큼 Claude Saved Logins에 대해 몇 가지 세부 사항을 공유합니다. * 브라우저 작업 중 '다음에 다시 사용하도록 저장(Save for next time)'에 체크하면 로그인이 저장되며 별도 설정은 필요 없습니다. * 비밀번호는 브라우저가 입력하며, 비밀번호 입력란은 Claude에게 보이지 않습니다. * 기본적으로 저장된 비밀번호는 패스키로 잠겨 있으며, 로그인할 때마다 직접 승인해야 합니다. * '항상 허용(Always allow)'은 로그인별로 설정됩니다. 이 설정을 적용한 로그인은 Anthropic이 암호화 키를 보관하므로 사이트를 신중히 선택하..."
+    },
+    {
+     "author": "Amirul",
+     "is_maker": false,
+     "text": "I haven't tried Saved Logins yet since it's US-only beta for paid plans. Any timeline for other countries? I'm also curious how it handles sites that ask for an SMS or email code.",
+     "kr": "유료 플랜 대상 미국 한정 베타라 아직 Saved Logins를 써보지 못했습니다. 다른 국가 출시 일정이 있나요? SMS나 이메일 인증 코드를 요구하는 사이트는 어떻게 처리하는지도 궁금합니다."
+    },
+    {
+     "author": "Mohamed Khairy",
+     "is_maker": false,
+     "text": "if the password field is hidden, can it still read the account pages after it signs in, like billing or settings? that's where I'd want the line drawn.",
+     "kr": "비밀번호 입력란이 숨겨져 있더라도, 로그인한 뒤에 결제나 설정 같은 계정 페이지를 읽을 수는 있나요? 바로 그 지점에 선을 긋고 싶습니다."
+    },
+    {
+     "author": "Govind",
+     "is_maker": false,
+     "text": "That's a really needed feature. I was skeptical of saving logins in the default browser but now I might trust it a bit more.",
+     "kr": "정말 필요했던 기능입니다. 기본 브라우저에 로그인 정보를 저장하는 건 회의적이었는데, 이제는 조금 더 신뢰할 수 있을 것 같네요."
+    },
+    {
+     "author": "Abijah Kajabika",
+     "is_maker": false,
+     "text": "Shame there’s no downvote button, with all the privacy and blocking issues going on with anthropic, I don’t know why anyone would use this service.",
+     "kr": "비추천 버튼이 없는 게 아쉽네요. Anthropic을 둘러싼 프라이버시와 차단 문제를 생각하면 누가 이 서비스를 쓸지 모르겠습니다."
+    },
+    {
+     "author": "Jitesh Ghanchi",
+     "is_maker": false,
+     "text": "i still have trust issues, as they found tracking so much data!!!",
+     "kr": "너무 많은 데이터를 추적한다는 사실이 드러난 만큼 여전히 신뢰하기 어렵습니다!!!"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The design choice I keep coming back to is that the agent never sees the credential itself — it just gets to act on the signed-in session. That separation is what makes this usable for real work accounts rather than only throwaway ones. How does it handle a site that throws a step-up verification mid-task, like a one-time code prompt — does the whole run pause for the human, or can it hand that single step over and resume?",
+     "kr": "계속 눈길이 가는 설계 선택은 에이전트가 자격 증명 자체를 절대 보지 않고 로그인된 세션에서만 동작한다는 점입니다. 이러한 분리 덕분에 일회용 계정이 아니라 실제 업무 계정에서도 쓸 수 있게 됩니다. 작업 도중 일회용 인증 코드 입력 같은 추가 본인 확인(step-up verification)이 뜨는 사이트는 어떻게 처리하나요? 전체 실행이 멈추고 사람에게 넘어가나요, 아니면 그 한 단계만 넘겨 처리한 뒤 이어서 진행할 수 있나요?"
+    }
+   ],
+   "slug": "claude"
+  },
+  {
+   "rank": 2,
+   "name": "Mito Health: The Preventive Health Store",
+   "tagline_en": "Lab tests, Body Scans and Supplements at Member Prices.",
+   "tagline_kr": "회원가로 이용하는 혈액검사, 신체 스캔 및 영양제.",
+   "image": "https://ph-files.imgix.net/d55c2850-c795-4ee9-8576-e223000defab.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://mitohealth.com/&utm_source=producthunt",
+   "categories": [
+    "Health & Fitness",
+    "Marketplace sites"
+   ],
+   "upvotes": 174,
+   "comments_count": 18,
+   "maker": [
+    "Kenneth Lou"
+   ],
+   "price_model": "Free Options",
+   "price_detail": null,
+   "desc_kr": "Mito Health는 정해진 패키지를 일괄 구매하는 대신 사용자가 필요한 검사만 골라 회원가로 이용할 수 있는 예방 건강 스토어 플랫폼입니다. 미국 전역 4,000여 곳의 검사실과 35개 주 방문 채혈을 통한 1,000종 이상의 혈액검사, 약 1,000개 센터의 DEXA·칼슘 스코어·VO2 max·RMR 스캔, 최대 35% 할인된 12,000종 이상의 영양제와 전장 유전체·장내 미생물·암 선별 검사까지 폭넓게 제공합니다. 모든 검사 결과는 하나의 대시보드에 통합되어 AI 분석과 임상의 검토 해석을 함께 받아볼 수 있으며, 월 9달러 멤버십으로 HSA/FSA 결제를 지원하고 사용자 데이터를 판매하지 않습니다. 이번 5번째 런치인 'Mito Upload'는 기존 건강검진이나 병원 포털 PDF, 출력물 사진 속 10~80개 검사 수치를 약 30초 만에 읽어 이상 항목을 정리해 줍니다. 또한 각 항목별 재검사 사유와 가격을 포함한 맞춤형 재검사 계획을 제시하고, 굳이 반복할 필요 없는 '건너뛰어도 되는 검사' 목록까지 안내해 불필요한 비용을 줄여 줍니다.",
+   "launch_url_used": "https://www.producthunt.com/products/mito-health",
+   "comment_summary": "메이커 Kenneth Lou와 헌터가 기존 혈액검사 PDF를 업로드해 이상 수치와 불필요한 검사를 가려내는 'Mito Upload'의 핵심 가치를 소개하며 대화를 이끌었습니다. 커뮤니티에서는 해외 단위(mmol/L) 및 소수점 쉼표 인식 여부, 주별 가격 책정과 의료진·검사실 제휴 구조, 민감한 건강 데이터 보안 정책, 경쟁 서비스(Function Health)와의 차별점, 임상의 리뷰 포함 여부 등 구체적인 질문이 이어졌습니다. 메이커는 자동 단위 변환, 50개 주 처방 의사와 주요 검사실(Quest·Labcorp·BioReference) 연계, 전송·저장 구간 암호화 및 미가입 시 30일 후 파일 삭제 정책 등을 성실하게 답변하며 활발히 소통했습니다.",
+   "warnings": [
+    "top5.json의 런치명('Mito Upload Your Existing Labs')과 compact 메타데이터(제품 대표 페이지 'Mito Health: The Preventive Health Store')가 다름(댓글은 신규 런치 기준).",
+    "일부 댓글 원문이 끝부분에서 잘림."
+   ],
+   "comments": [
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "📌 Hey Product Hunt 👋 Most people already have bloodwork sitting in a PDF somewhere: last year's physical, a hospital portal, an at-home kit. Then retesting means a new doctor's order, or paying $30 to $60 per test at a direct-to-consumer lab. So we built Mito Upload. You drop in that report and Mito: 1. **Reads every result.** Quest, Labcorp, MyChart-style exports, photos of a printout. Typical reports have 10 to 80 results, and it reads them in about 30 seconds. 2. **Shows what was flagged.** E",
+     "kr": "📌 안녕하세요, Product Hunt 👋 대부분 작년 건강검진, 병원 포털, 가정용 키트 등에서 받은 혈액검사 PDF를 어딘가에 묵혀 두고 있습니다. 그런데 재검사를 받으려면 의사 처방을 새로 받거나 소비자 직접 의뢰(DTC) 검사실에서 항목당 30~60달러를 내야 하죠. 그래서 저희는 Mito Upload를 만들었습니다. 기존 검사 결과지를 올리면 Mito가 다음을 해줍니다. 1. **모든 결과를 판독합니다.** Quest, Labcorp, MyChart 형식 내보내기 파일, 출력물 사진까지 지원합니다. 보통 결과지에는 10~80개 항목이 들어 있는데 약 30초 만에 읽어냅니다. 2. **이상 표시된 항목을 보여줍니다.** ..."
+    },
+    {
+     "author": "Jernej Jan Kočica",
+     "is_maker": false,
+     "text": "labs here in slovenia print cholesterol in mmol/L, so a normal one says 5. curious if it catches that or thinks i'm dead",
+     "kr": "여기 슬로베니아 검사실은 콜레스테롤을 mmol/L 단위로 표기해서 정상 수치가 5로 나옵니다. 이걸 제대로 인식할지, 아니면 제가 죽었다고 판단할지 궁금하네요."
+    },
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "@jernej\\_jan\\_kocica Haha you're very much alive :) it reads the unit next to the number, so 5 mmol/L becomes about 193 mg/dL before we compare it to our ranges. It handles decimal commas too. Our tests are US only for now, but would love for you to try it with your report (on the last screen) and tell me if we get anything wrong!",
+     "kr": "@jernej_jan_kocica 하하, 아주 잘 살아 계십니다 :) 숫자 옆의 단위를 함께 읽기 때문에 5 mmol/L을 약 193 mg/dL로 변환한 뒤 기준 범위와 비교합니다. 소수점 쉼표도 처리할 수 있어요. 현재 실제 검사는 미국에서만 가능하지만, (마지막 화면에서) 결과지를 직접 올려보시고 잘못 인식된 부분이 있으면 알려주시면 감사하겠습니다!"
+    },
+    {
+     "author": "Surya",
+     "is_maker": false,
+     "text": "Hunter Hey Product Hunt 👋 Really happy to hunt **Mito Upload** today. I've been helping @kenneth\\_lou and the team with this launch Think about your last blood test. You got a PDF, checked if anything was marked red and then never opened it again **Mito Upload starts from that old report** → Drop in the PDF or a photo of the printout → It shows what was flagged in about 30 seconds → You get a retest plan with a reason and a price for every test → It also tells you what you can skip That last one",
+     "kr": "헌터 안녕하세요, Product Hunt 👋 오늘 **Mito Upload**를 소개하게 되어 정말 기쁩니다. 이번 런치를 위해 @kenneth_lou와 팀을 도와왔습니다. 마지막으로 받았던 혈액검사를 떠올려 보세요. PDF를 받아 빨간색으로 표시된 게 있는지만 확인하고는 다시는 열어보지 않으셨을 겁니다. **Mito Upload는 바로 그 예전 결과지에서 시작합니다.** → PDF나 출력물 사진을 올리세요 → 약 30초 만에 이상 항목을 보여줍니다 → 모든 검사 항목별 사유와 가격이 담긴 재검사 계획을 받아보세요 → 건너뛰어도 되는 검사까지 알려줍니다. 마지막 항목이..."
+    },
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "@siyingong @mito\\_seb @trulysurya Hey thanks Surya, looking forward to see how this takes flight! And we're really excited to see how we can help people start planning for their 2027 goals from a very targeted bespoke approach vs a generic panel. For me, mine were scattered. I spent over $2,000 across 4 lab companies tracking my own health, and still had to work out what was worth repeating. **That's why the \"what you can skip\" list matters to me.** If anyone tries it, tell me where the plan got",
+     "kr": "@siyingong @mito_seb @trulysurya 고마워요 Surya, 이 서비스가 어떻게 날아오를지 정말 기대됩니다! 천편일률적인 패키지 대신 각자에게 딱 맞춘 방식으로 2027년 건강 목표를 세우도록 도울 수 있어 무척 설렙니다. 제 경우에도 기록이 여기저기 흩어져 있었거든요. 4개 검사 기관에 2,000달러 넘게 쓰며 건강을 추적하면서도 어떤 검사를 다시 받아야 할지 스스로 판단해야 했습니다. **그래서 '건너뛰어도 되는 검사' 목록이 저에게 특히 중요합니다.** 직접 사용해 보신 분이 있다면 계획에서 어떤 부분이..."
+    },
+    {
+     "author": "Richard Acheampong",
+     "is_maker": false,
+     "text": "@kenneth\\_lou @siyingong @mito\\_seb @trulysurya Congratulations guys on your launch. I wish you all the success there is for putting this together. Quick question, when you say \" You get a retest plan with a reason and a price for every test\" do you partner with labs or physicians to determine the retest plan and cost associated? Isn't the location of user also a factor in this determination?",
+     "kr": "@kenneth_lou @siyingong @mito_seb @trulysurya 런치 축하드립니다. 이 서비스를 만드신 만큼 큰 성공을 거두시길 바랍니다. 간단한 질문이 있는데요, '모든 검사 항목별 사유와 가격이 담긴 재검사 계획을 제공한다'고 하셨는데 재검사 계획과 비용 산정을 위해 검사실이나 의사와 제휴하고 계신가요? 사용자 거주 지역도 비용 산정에 영향을 미치나요?"
+    },
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "@richatsealedvault thank you. All across the US, the pricing is pretty standard across most states, except for NY and NJ. We basically use cost-plus pricing, where we let customers directly achieve their targets and goals. We have ordering 50-state MDs that help with the ordering, requisitions and lab networks - Quest, Labcorp and BioReference.",
+     "kr": "@richatsealedvault 감사합니다. 미국 전역에서 뉴욕(NY)과 뉴저지(NJ)를 제외하면 대부분 주의 가격은 거의 동일합니다. 기본적으로 원가 가산(cost-plus) 가격 정책을 적용해 고객이 직접 목표를 달성할 수 있도록 돕고 있습니다. 미국 50개 주에서 처방 가능한 의사들이 검사 주문과 의뢰서를 지원하며, Quest, Labcorp, BioReference 검사실 네트워크와 연계되어 있습니다."
+    },
+    {
+     "author": "Aleksandar Blazhev",
+     "is_maker": false,
+     "text": "Congrats on the launch! How do you protect my data? It's a sensitive topic (health data)?",
+     "kr": "런치 축하합니다! 제 데이터는 어떻게 보호하나요? 건강 데이터는 민감한 주제잖아요."
+    },
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "@byalexai Thanks Aleksandar! Totally fair question. Your data is encrypted in transit and at rest, and we never sell your health data. You don't need an account to try the upload, and if you don't sign up, we delete your file after 30 days. If you become a member, you can ask us to delete your account and data anytime. We make money from the membership, not your data. You can read more about what we believe in here: https://mitohealth.com/manifesto",
+     "kr": "@byalexai 감사합니다, Aleksandar! 당연히 짚고 넘어가야 할 질문입니다. 데이터는 전송 중과 저장 시 모두 암호화되며, 건강 데이터는 절대 판매하지 않습니다. 업로드 기능은 계정 없이도 체험할 수 있고, 가입하지 않으시면 30일 후 파일을 삭제합니다. 멤버십에 가입하신 뒤에도 언제든 계정과 데이터 삭제를 요청하실 수 있습니다. 저희는 데이터가 아니라 멤버십으로 수익을 냅니다. 저희가 지향하는 원칙은 여기에서 더 자세히 보실 수 있습니다: https://mitohealth.com/manifesto"
+    },
+    {
+     "author": "KP",
+     "is_maker": false,
+     "text": "Congrats on the launch! A very interesting concept. Are you planning to attract similar customers to Function Health?",
+     "kr": "런치 축하합니다! 아주 흥미로운 콘셉트네요. Function Health와 비슷한 고객층을 겨냥하고 계신가요?"
+    },
+    {
+     "author": "Kenneth Lou",
+     "is_maker": true,
+     "text": "@thisiskp\\_ Thanks KP! Yes, there's definitely overlap. A ton of people already have a Function report, and you can upload it to see what was flagged and what's worth retesting. The difference is you pick only the tests you want and see each price upfront. Membership is $9/mo, and it's optional. We also want to reach people who've only ever had labs from their annual physical. Have you tried Function yourself? What do you think?",
+     "kr": "@thisiskp_ 감사합니다, KP! 네, 확실히 겹치는 부분이 있습니다. 이미 Function 결과지를 가진 분들이 많고, 그 파일을 업로드해 어떤 항목이 이상으로 표시됐고 무엇을 재검사할 가치가 있는지 확인할 수 있습니다. 차이점은 원하는 검사만 직접 골라 각 가격을 미리 확인할 수 있다는 점입니다. 멤버십은 월 9달러이며 선택 사항입니다. 연례 건강검진으로만 혈액검사를 받아본 분들께도 다가가고 싶습니다. 혹시 Function을 직접 써보셨나요? 어떠셨나요?"
+    },
+    {
+     "author": "Mufti",
+     "is_maker": false,
+     "text": "congrats, its very interesting concept. are clinican reviews included in the monthly membership or charged separately?",
+     "kr": "축하합니다, 정말 흥미로운 콘셉트네요. 임상의 검토(clinician review)는 월 멤버십에 포함되어 있나요, 아니면 별도 요금이 부과되나요?"
+    }
+   ],
+   "slug": "mito-health"
+  },
+  {
+   "rank": 3,
+   "name": "Cloudy",
+   "tagline_en": "Only 567 KB – Cloudflare Workers in your Mac menu bar",
+   "tagline_kr": "단 567 KB – Mac 메뉴 바에서 확인하는 Cloudflare Workers",
+   "image": "https://ph-files.imgix.net/launch-image-uploads/371af414-4e72-4417-bbca-700a7fe55d88/d074a077b36b489b2e6cbe0aecb73e16e3a88492eb4eadf5e7fce239e0516616.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=368",
+   "website": "https://github.com/rezaularif/Cloudy&utm_source=producthunt",
+   "categories": [
+    "Observability tools"
+   ],
+   "upvotes": 149,
+   "comments_count": 18,
+   "maker": [
+    "Rezaul Karim Arif"
+   ],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Cloudy는 단 567 KB의 초경량 크기로 macOS 메뉴 바에서 Cloudflare Workers 상태를 즉시 모니터링할 수 있는 무료 오픈소스 앱입니다. 남은 요청 할당량 확인, 오류 급증의 원인이 된 Worker 탐색, 배포 반영 여부 확인은 물론 여러 Cloudflare 계정을 전환하거나 한꺼번에 조회하는 기능을 지원합니다. 특히 빌드 성공(파란색 체크)과 실제 트래픽을 서빙 중인 라이브 배포(초록색 체크)를 구분해 보여 주고 직전 1시간 대비 오류율 변화도 바로 확인할 수 있습니다. 읽기 전용(read-only)으로 설계되어 오조작 위험을 없앴으며, macOS 15 이상이 설치된 Apple Silicon Mac에서 동작합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/cloudy-7",
+   "comment_summary": "메이커 Rezaul Karim Arif는 에이전시에서 수많은 고객사 배포와 자체 Worker를 관리하던 불편함에서 출발해, 빌드 통과와 실제 트래픽 반영을 두 가지 체크마크로 구분하고 567 KB까지 최적화한 오픈소스 도구를 만들었다고 밝혔습니다. 댓글에서는 대시보드 탭을 열어두지 않아도 되는 메뉴 바 배치, 읽기 전용 설계의 안전성, 빌드·라이브 상태 분리와 초경량 용량에 대한 호평이 주를 이뤘습니다. 더불어 다중 계정 통합 조회 시 최악 상태 표시 방식, 일일 요청 한도 근접 시 아이콘 변화 여부, 셀프 호스팅 지원 계획 등 실사용 중심의 기능 문의도 이어졌습니다.",
+   "warnings": [
+    "일부 댓글 원문에 'Likely AI' 표시가 포함되어 있음."
+   ],
+   "comments": [
+    {
+     "author": "Rezaul Karim Arif",
+     "is_maker": true,
+     "text": "📌 Hi, I’m Rezaul. After I push a change to a Worker, I want to know two things. Is it live yet? Did I break anything? That’s why I gave Cloudy two different checkmarks. Blue means the build passed. Green means the new version is serving traffic. I can then click the Worker and see how its error rate compares with the previous hour. The signed Mac download for v0.0.9 is 567 KB. The code is on GitHub. What’s the first thing you check after a deploy?",
+     "kr": "📌 안녕하세요, Rezaul입니다. Worker에 변경 사항을 푸시한 뒤 제가 알고 싶은 건 두 가지입니다. 실제로 반영되었는가? 뭔가를 망가뜨리지 않았는가? 그래서 Cloudy에 서로 다른 두 가지 체크마크를 넣었습니다. 파란색은 빌드 통과를 뜻하고, 초록색은 새 버전이 실제 트래픽을 처리하고 있음을 뜻합니다. 그런 다음 해당 Worker를 클릭하면 이전 1시간과 비교해 오류율이 어떻게 변했는지 볼 수 있습니다. 서명된 v0.0.9 Mac 다운로드 파일 크기는 567 KB이며 코드는 GitHub에 공개되어 있습니다. 배포 후 가장 먼저 확인하시는 건 무엇인가요?"
+    },
+    {
+     "author": "Carter Parks",
+     "is_maker": false,
+     "text": "I'm curious about the itch you're scratching. What are you using your Cloudflare Workers for that inspires you to take up such precious screen real estate in your menu bar?",
+     "kr": "어떤 불편함을 해결하려고 만드셨는지 궁금합니다. 메뉴 바의 귀중한 공간을 내어줄 만큼 Cloudflare Workers를 어떤 용도로 활용하고 계신가요?"
+    },
+    {
+     "author": "Rezaul Karim Arif",
+     "is_maker": true,
+     "text": "@carterparks At our agency, we manage a lot of client deployments on Cloudflare, plus nearly 20 Workers on our own account. Tracking everything manually involves too much back-and-forth, so I decided to build this small tool. And decided to make it OSS",
+     "kr": "@carterparks 저희 에이전시에서는 Cloudflare로 수많은 클라이언트 배포를 관리하고 있고, 자체 계정에도 20개 가까운 Worker를 운영 중입니다. 수동으로 일일이 추적하자니 오가는 번거로움이 너무 커서 이 작은 도구를 만들게 되었고, 오픈소스로 공개하기로 결정했습니다."
+    },
+    {
+     "author": "Linoy Bar-Gal",
+     "is_maker": false,
+     "text": "@carterparks @rezaulkarimarif I love when a personal frustration turns into a product 😅 What made you realize other people might need it too?",
+     "kr": "@carterparks @rezaulkarimarif 개인적인 불편함이 제품으로 이어지는 이야기가 정말 좋습니다 😅 다른 사람들도 이걸 필요로 하겠다는 걸 언제 깨달으셨나요?"
+    },
+    {
+     "author": "Ashok Nayak",
+     "is_maker": false,
+     "text": "Congrats on the launch, @rezaulkarimarif Everything in the Mac menu bar will now make it pretty easy to check. Any plans to support self-hosting?",
+     "kr": "런치 축하합니다, @rezaulkarimarif! 모든 정보가 Mac 메뉴 바에 있으니 이제 확인하기가 훨씬 쉬워지겠네요. 셀프 호스팅을 지원할 계획도 있으신가요?"
+    },
+    {
+     "author": "Rezaul Karim Arif",
+     "is_maker": true,
+     "text": "@ashok\\_nayak Thank you for your feedback and for using the app. Please let me know if you have any feature requests.",
+     "kr": "@ashok_nayak 피드백과 앱 사용 감사합니다. 원하시는 기능이 있으시면 언제든 알려주세요."
+    },
+    {
+     "author": "Shivam Singh",
+     "is_maker": false,
+     "text": "Hey @rezaulkarimarif, showing a successful build and a live deployment separately is such a useful detail. And 738 KB is crazy 😄 Congrats on launch :)",
+     "kr": "안녕하세요 @rezaulkarimarif님, 빌드 성공과 실제 라이브 배포를 분리해 보여 주는 점이 정말 유용한 디테일이네요. 게다가 738 KB라니 대단합니다 😄 런치 축하해요 :)"
+    },
+    {
+     "author": "Rezaul Karim Arif",
+     "is_maker": true,
+     "text": "@whatshivamdo Thanks mate! It's now at only 567 KB on latest build :) with more performance optimisation",
+     "kr": "@whatshivamdo 고마워요! 최신 빌드에서는 성능 최적화까지 더해 단 567 KB로 더 줄었습니다 :)"
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The blue vs green checkmark distinction is the part I'd actually rely on — \"deploy succeeded\" has burned me before when the old version was still the one serving traffic. When you're viewing multiple Cloudflare accounts together, does the menu bar icon surface the worst state across all of them, or do you need to open it to see which account went red?",
+     "kr": "파란색과 초록색 체크마크를 구분한 점이 제가 실제로 의지하게 될 부분입니다. 예전에 '배포 성공' 표시만 믿었다가 실제로는 이전 버전이 계속 트래픽을 받고 있어 낭패를 본 적이 있거든요. 여러 Cloudflare 계정을 함께 볼 때 메뉴 바 아이콘이 전체 중 가장 심각한 상태를 바로 표시해 주나요, 아니면 열어봐야 어느 계정에 빨간불이 들어왔는지 알 수 있나요?"
+    },
+    {
+     "author": "Neeraj Nathany",
+     "is_maker": false,
+     "text": "Likely AI does the menu bar icon change if you're close to the daily request limit too? being read-only is a good call imo, you'd hate for a quick click up there to restart something by accident.",
+     "kr": "(AI 작성 추정) 일일 요청 한도에 가까워졌을 때도 메뉴 바 아이콘이 바뀌나요? 읽기 전용으로 만든 건 정말 좋은 선택이라고 생각합니다. 메뉴 바를 잘못 클릭해서 무언가를 실수로 재시작하면 끔찍하니까요."
+    },
+    {
+     "author": "Igor Martynyuk",
+     "is_maker": false,
+     "text": "Likely AI menu bar is the right spot for this imo, nobody keeps a dashboard tab open after deploying",
+     "kr": "(AI 작성 추정) 배포 후에 대시보드 탭을 계속 열어두는 사람은 없으니 메뉴 바가 이 도구에 딱 맞는 자리라고 생각합니다."
+    },
+    {
+     "author": "Rezaul Karim Arif",
+     "is_maker": true,
+     "text": "@igorblink Yup, that was my main reason for making this... it’s always there to quickly check on the workers.",
+     "kr": "@igorblink 맞습니다, 바로 그게 이 앱을 만든 주된 이유예요. Worker 상태를 빠르게 확인할 수 있도록 항상 그 자리에 있으니까요."
+    }
+   ],
+   "slug": "cloudy-7"
+  },
+  {
+   "rank": 4,
+   "name": "NVIDIA",
+   "tagline_en": "Geforce RTX 5070 TI",
+   "tagline_kr": "지포스 RTX 5070 Ti",
+   "image": "https://ph-files.imgix.net/e45d9d61-22d9-447e-a72b-2bb83f04fb5f.jpeg?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=391",
+   "website": "https://www.nvidia.com/en-us/geforce/news/rtx-5070-ti-out-now&utm_source=producthunt",
+   "categories": [],
+   "upvotes": 144,
+   "comments_count": 4,
+   "maker": [],
+   "price_model": "Payment Required",
+   "price_detail": null,
+   "desc_kr": "NVIDIA의 제품 페이지에 수집된 이번 데이터는 최신 Blackwell RTX 아키텍처 기반 그래픽카드인 GeForce RTX 5070 Ti를 소개하고 있습니다. 멀티 프레임 생성(Multi Frame Generation)을 지원하는 DLSS 4 기술을 활용해 성능을 대폭 끌어올리고, 애플리케이션 워크플로 가속과 차세대 뉴럴 렌더링 경험을 제공합니다. 게이머, 크리에이터, AI 활용자를 겨냥해 고사양 게임과 영상·시각효과 제작 환경에서 높은 프레임률과 선명한 그래픽 품질을 동시에 구현하는 데 초점을 맞춥니다. 다만 top5 순위 목록에는 'NVIDIA Open Computer Agent (NOCA)'로 등재되어 있는 반면 수집된 상세 데이터는 과거 RTX 5070 Ti 런치 정보를 담고 있어 확인 시 유의가 필요합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/nvidia",
+   "comment_summary": "헌터가 Blackwell 아키텍처와 DLSS 4 멀티 프레임 생성 기능을 앞세워 GeForce RTX 5070 Ti를 소개하자, 일부 사용자들은 AAA 게임 및 AI 워크로드에서의 성능 도약에 기대감을 표했습니다. 다만 공식 메이커의 참여는 없었으며, 무관한 프랑스어 TikTok 홍보 스팸 댓글과 과거 NVIDIA 툴킷 사용 리뷰가 함께 섞여 있어 실질적인 기술 토론은 제한적이었습니다.",
+   "warnings": [
+    "top5.json의 런치명('NVIDIA Open Computer Agent (NOCA)')과 달리 compact 데이터는 NVIDIA 대표 페이지의 과거 런치('Geforce RTX 5070 TI') 메타데이터 및 댓글을 포함하고 있어 런치 불일치 발생.",
+    "categories가 빈 배열이며, 무관한 홍보성 스팸 댓글 및 과거 리뷰 텍스트가 혼재되어 있고 일부 댓글 원문이 끝부분에서 잘림."
+   ],
+   "comments": [
+    {
+     "author": "Kumar Abhishek",
+     "is_maker": false,
+     "text": "Hunter 📌 Hi PH Family, The new GeForce RTX 5070 Ti is here, bringing a major performance boost for gamers, creators, and AI enthusiasts. Built on NVIDIA’s latest Blackwell RTX architecture, this GPU delivers cutting-edge technology, including DLSS 4 with Multi Frame Generation, allowing for stunning visuals and smooth frame rates in the most demanding games. Whether you're exploring vast open worlds, competing in fast-paced esports, or creating detailed visual effects, the RTX 5070 Ti ensures a ",
+     "kr": "헌터 📌 안녕하세요 PH 여러분, 게이머와 크리에이터, AI 애호가들에게 큰 폭의 성능 향상을 가져다줄 새로운 GeForce RTX 5070 Ti가 출시되었습니다. NVIDIA의 최신 Blackwell RTX 아키텍처를 기반으로 한 이 GPU는 멀티 프레임 생성이 적용된 DLSS 4 등 최첨단 기술을 제공해 가장 사양이 높은 게임에서도 놀라운 비주얼과 부드러운 프레임률을 구현합니다. 광활한 오픈 월드를 탐험하든, 빠른 템포의 e스포츠에서 경쟁하든, 정교한 시각 효과를 제작하든 RTX 5070 Ti는..."
+    },
+    {
+     "author": "Erliza. P",
+     "is_maker": false,
+     "text": "Geforce RTX 5070 TI? Looks like NVIDIA’s not slowing down - can’t wait to see how it handles AAA games and AI workloads!",
+     "kr": "GeForce RTX 5070 Ti라니? NVIDIA는 정말 속도를 늦출 생각이 없나 보네요. AAA 게임과 AI 워크로드를 어떻게 소화할지 빨리 보고 싶습니다!"
+    },
+    {
+     "author": "Shivam Singh",
+     "is_maker": false,
+     "text": "This looks like a serious leap in GPU performance! DLSS 4 with Multi Frame Generation is a huge step, especially for pushing higher frame rates without sacrificing visual quality.",
+     "kr": "GPU 성능 면에서 엄청난 도약으로 보이네요! 멀티 프레임 생성이 적용된 DLSS 4는 특히 화질을 희생하지 않으면서 더 높은 프레임률을 끌어올리는 데 큰 진전입니다."
+    },
+    {
+     "author": "Gilbert shonganya",
+     "is_maker": false,
+     "text": "Deviens partenaire de promotion de ton application mobile avec moi ! 📱✨ Salut tout le monde, Je suis Gilbert, un influenceur passionné de TikTok avec une communauté engagée et croissante. 🌟 Je suis à la recherche d'applications mobiles intéressantes à promouvoir auprès de mes abonnés fidèles. Si tu es créateur d'une application mobile innovante et que tu souhaites augmenter ta visibilité, je serais ravi de collaborer avec toi ! 🚀 Ce que je propose : \\- 🎥 Vidéos TikTok créatives et captivantes \\-",
+     "kr": "저와 함께 모바일 앱 홍보 파트너가 되어 보세요! 📱✨ 안녕하세요 여러분, 저는 활발하고 성장 중인 커뮤니티를 보유한 열정적인 TikTok 인플루언서 Gilbert입니다. 🌟 충성도 높은 팔로워들에게 소개할 흥미로운 모바일 앱을 찾고 있습니다. 혁신적인 모바일 앱 개발자이시고 인지도를 높이고 싶으시다면 기꺼이 협업하고 싶습니다! 🚀 제가 제공하는 내용: - 🎥 창의적이고 시선을 사로잡는 TikTok 영상 -"
+    },
+    {
+     "author": "Tanmay Parekh",
+     "is_maker": false,
+     "text": "All the best for the launch @zerotox!",
+     "kr": "@zerotox님, 런치의 성공을 기원합니다!"
+    },
+    {
+     "author": "Katelyn Ho",
+     "is_maker": false,
+     "text": "used NVIDIA to build Broxi AI •3 reviews You can use NVIDIA toolkits at Broxi AI to build your powerful AI Agents with over 280+ tools and AI models available to use. Helpful 1yr ago View all",
+     "kr": "Broxi AI 구축에 NVIDIA를 사용함 • 리뷰 3개 Broxi AI에서 NVIDIA 툴킷을 활용해 280개 이상의 도구와 AI 모델로 강력한 AI 에이전트를 구축할 수 있습니다. 도움됨 · 1년 전 · 모두 보기"
+    }
+   ],
+   "slug": "nvidia"
+  },
+  {
+   "rank": 5,
+   "name": "Perplexity",
+   "tagline_en": "Where Knowledge Begins",
+   "tagline_kr": "지식이 시작되는 곳",
+   "image": "https://ph-files.imgix.net/3c044b57-6550-4593-8ca7-8b3c1da6b9f6.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=max&frame=1&h=220&w=380",
+   "website": "https://www.perplexity.ai/&utm_source=producthunt",
+   "categories": [
+    "Search"
+   ],
+   "upvotes": 121,
+   "comments_count": 2,
+   "maker": [],
+   "price_model": "Free",
+   "price_detail": null,
+   "desc_kr": "Perplexity는 웹과 모바일(Android·iOS) 전반에서 활용할 수 있는 AI 리서치 어시스턴트 플랫폼으로, 이번 런치는 Perplexity의 32번째 Product Hunt 출시입니다. 이번 런치인 'Guardian 1 Decider'는 보안 탐지 환경에서 빠르고 정확한 예/아니오(yes/no) 판별을 수행하도록 특화된 경량 모델입니다. 입력 데이터에 대해 '프롬프트 인젝션인가?', '키 탈취 세션인가?'처럼 평문 질문을 던지면 단일 패스로 확률 값을 반환해 위협 탐지를 자동화합니다. 동일한 입력에 대해 여러 질문을 한 번에 평가할 수 있으며, 모델을 재학습할 필요 없이 프롬프트만 수정해 보안 정책을 유연하게 변경할 수 있습니다. 별도 분류기 내부에 정책이 고정되지 않고 읽기 쉬운 텍스트 형태로 유지되어 AI 에이전트 트래픽 보안 모니터링에 적합합니다.",
+   "launch_url_used": "https://www.producthunt.com/products/perplexity-ai",
+   "comment_summary": "헌터가 재학습 없이 프롬프트 수정만으로 보안 정책을 바꿀 수 있는 경량 보안 판별 모델 'Guardian 1 Decider'의 구조와 용도를 소개했습니다. 이에 대해 한 사용자는 오탐률 1% 기준 재현율(34.4% vs 18.5%) 개선과 가독성 높은 평문 인터페이스에 높은 관심을 보이며, 코딩 에이전트 세션에서의 적절한 임계값 설정 기준을 질문했습니다.",
+   "warnings": [
+    "top5.json의 런치명('Perplexity Guardian 1 Decider')과 compact 메타데이터(제품 대표 페이지 'Perplexity')가 다름(댓글은 신규 런치 기준).",
+    "공식 메이커(is_maker=true) 댓글이 없으며 일부 댓글 원문이 끝부분에서 잘림."
+   ],
+   "comments": [
+    {
+     "author": "Rohan Chaubey",
+     "is_maker": false,
+     "text": "Hunter 📌 Perplexity launched **Guardian 1 Decider**. It's a small model built for one job: making fast yes/no calls in security detection. In simple terms: you ask a question in plain text about an input, like \"Is this a prompt injection?\" or \"Is this session a key compromise?\", and it returns a probability in a single pass. Per Perplexity, you can ask several questions about the same input at once, and you change a policy by editing the prompt, not by retraining. It's aimed at threat detection ",
+     "kr": "헌터 📌 Perplexity가 **Guardian 1 Decider**를 출시했습니다. 보안 탐지에서 빠른 예/아니오 판단을 내리는 한 가지 작업에 특화된 소형 모델입니다. 쉽게 말해 입력값에 대해 '이것이 프롬프트 인젝션인가요?' 또는 '이 세션이 키 유출 상황인가요?'처럼 평문으로 질문하면 단일 패스로 확률을 반환합니다. Perplexity에 따르면 동일한 입력에 여러 질문을 동시에 던질 수 있고, 재학습 없이 프롬프트만 편집해 정책을 변경할 수 있습니다. 위협 탐지를 겨냥한..."
+    },
+    {
+     "author": "JC",
+     "is_maker": false,
+     "text": "The recall number at a 1% false-positive rate is what makes this interesting to me — 34.4% vs 18.5% is the difference between a detector you'd actually leave running on agent traffic and one you mute after a week. The plain-text yes/no question returning a probability is also a nice interface for this, since the policy stays readable instead of being baked into a classifier. Curious how you'd recommend picking a threshold for coding-agent sessions specifically, given that score (0.6799) is notic",
+     "kr": "제게 가장 흥미로운 부분은 오탐률(false-positive rate) 1% 기준 재현율 수치입니다. 34.4% 대 18.5%의 차이는 에이전트 트래픽에 계속 켜 두고 쓸 수 있는 탐지기인지, 일주일 만에 알림을 꺼 버리게 되는 탐지기인지를 가르는 수준이니까요. 평문 예/아니오 질문으로 확률을 돌려주는 방식도 정책이 분류기 안에 숨지 않고 읽을 수 있는 형태로 유지된다는 점에서 좋은 인터페이스입니다. 점수가 유독(0.6799) 눈에 띄는 코딩 에이전트 세션의 경우 임계값을 어떻게 설정하는 걸 권장하시는지 궁금합니다..."
+    }
+   ],
+   "slug": "perplexity-ai"
+  }
+ ]
+};
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#summary').innerHTML='<b>오늘의 요약</b> — '+DATA.summary;
+const cats=[...new Set(DATA.products.flatMap(p=>p.categories||[]))];
+let state={cat:localStorage.getItem('phd_cat_'+DATA.date)||'전체',sort:localStorage.getItem('phd_sort_'+DATA.date)||'up'};
+function renderToolbar(){
+ const tb=$('#toolbar');tb.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(state.cat===c?' on':'');b.textContent=c;b.onclick=()=>{state.cat=c;localStorage.setItem('phd_cat_'+DATA.date,c);renderToolbar();renderGrid()};tb.appendChild(b)});
+ const all=document.createElement('button');all.className='chip'+(state.cat==='전체'?' on':'');all.textContent='전체';all.onclick=()=>{state.cat='전체';localStorage.setItem('phd_cat_'+DATA.date,'전체');renderToolbar();renderGrid()};tb.prepend(all);
+ const sp=document.createElement('div');sp.className='spacer';tb.appendChild(sp);
+ const su=document.createElement('button');su.className='chip'+(state.sort==='up'?' on':'');su.textContent='업보트순';
+ const sn=document.createElement('button');sn.className='chip'+(state.sort==='name'?' on':'');sn.textContent='이름순';
+ su.onclick=()=>{state.sort='up';localStorage.setItem('phd_sort_'+DATA.date,'up');renderToolbar();renderGrid()};
+ sn.onclick=()=>{state.sort='name';localStorage.setItem('phd_sort_'+DATA.date,'name');renderToolbar();renderGrid()};
+ tb.appendChild(su);tb.appendChild(sn);
+ const oa=document.createElement('button');oa.className='chip';oa.id='origall';oa.textContent='원문 모두 보기';oa.onclick=()=>{const on=!document.body.classList.contains('en-all');document.body.classList.toggle('en-all',on);document.querySelectorAll('.cmt').forEach(c=>c.classList.toggle('show-en',on));oa.textContent=on?'번역만 보기':'원문 모두 보기'};tb.appendChild(oa);
+}
+function priceBadge(p){return p.price_model&&p.price_model!=='확인불가'?`<span class="badge price">${p.price_model}${p.price_detail?' · '+p.price_detail:''}</span>`:`<span class="badge price">가격 확인불가</span>`}
+function renderGrid(){
+ const g=$('#grid');g.innerHTML='';
+ let ps=DATA.products.filter(p=>state.cat==='전체'||(p.categories||[]).includes(state.cat));
+ ps.sort((a,b)=>state.sort==='up'?(b.upvotes-a.upvotes):a.name.localeCompare(b.name));
+ ps.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div style="flex:1"><div class="name">${p.name}</div><div class="tag">${p.tagline_kr||''}</div></div><div class="up">▲ ${p.upvotes}</div></div>
+  <div class="row">${(p.categories||[]).slice(0,3).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+  <div class="desc">${p.desc_kr||''}</div>
+  <div class="foot">💬 댓글 ${p.comments?p.comments.length:0}개${p.maker?' · 메이커 '+p.maker:''}${p.website?`<a class="lnk" href="${p.website}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="lnk" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener" onclick="event.stopPropagation()">💬 PH에서 보기</a>`:''}</div>`;
+  c.onclick=()=>openModal(p);g.appendChild(c);
+ });
+}
+function openModal(p){
+ const m=$('#modal');const tot=(p.comments||[]).length;
+ m.innerHTML=`<button class="close" onclick="document.getElementById('mbg').classList.remove('open')">✕</button>
+ <div class="m-head">${p.image?`<img src="${p.image}" onerror="this.style.visibility='hidden'">`:''}<div><h2>${p.name} <span class="up">▲ ${p.upvotes}</span></h2><div class="tag">${p.tagline_kr||''}${p.tagline_en?' — <span style="opacity:.7">'+p.tagline_en+'</span>':''}</div></div>${p.website?`<a class="visit" href="${p.website}" target="_blank" rel="nofollow noopener">🌐 웹사이트</a>`:''}${p.launch_url_used?`<a class="visit ghost" href="${p.launch_url_used}" target="_blank" rel="nofollow noopener">💬 PH에서 보기</a>`:''}</div>
+ <div class="row">${(p.categories||[]).map(x=>`<span class="badge">${x}</span>`).join('')}${priceBadge(p)}</div>
+ <div class="sect"><h4>제품 소개</h4><p style="font-size:14px">${p.desc_kr||''}</p>
+ <p style="font-size:13px;color:var(--sub);margin-top:6px">메이커: ${p.maker||'확인 불가'} · 가격: ${p.price_model||'확인 불가'}${p.price_detail?' ('+p.price_detail+')':''}</p></div>
+ ${(p.comment_summary)?`<div class="sect"><h4>댓글 흐름 한눈에</h4><p style="font-size:14px;color:var(--sub)">${p.comment_summary}</p></div>`:''}
+ ${(p.warnings&&p.warnings.length)?`<div class="warn">⚠ ${p.warnings.join('<br>⚠ ')}</div>`:''}
+ <div class="sect"><h4>댓글 전문 (${tot}개)</h4><div id="cmts">${(p.comments||[]).map((c,i)=>`<div class="cmt" id="c${i}"><div class="who">${c.author}${c.is_maker?'<span class="mk">메이커</span>':''}<button class="orig-btn" onclick="document.getElementById('c${i}').classList.toggle('show-en')">원문</button></div><div class="kr">${c.kr||''}</div><div class="en">${c.text||''}</div></div>`).join('')||'<p style="color:var(--sub);font-size:13px">수집된 댓글 없음</p>'}</div></div>
+ ${p.launch_url_used?`<p style="font-size:11px;color:var(--sub);margin-top:10px">출처: <a href="${p.launch_url_used}" rel="nofollow">${p.launch_url_used}</a></p>`:''}`;
+ $('#mbg').classList.add('open');
+}
+$('#mbg').addEventListener('click',e=>{if(e.target===$('#mbg'))$('#mbg').classList.remove('open')});
+(function(){const n=DATA.notable||[];if(!n.length)return;const by=Object.fromEntries(DATA.products.map(p=>[p.slug||p.name,p]));const box=document.createElement('div');box.className='note';box.innerHTML='<h3>⭐ 주목할 만한 제품</h3>'+n.map(nt=>{const p=by[nt.slug]||{};return `<p style="margin-top:8px"><b style="color:var(--ink)">${p.name||nt.slug}</b> — ${nt.why}</p>`}).join('');$('#notables').appendChild(box)})();
+(function(){
+ const dq=DATA.disquiet;
+ if(!dq||!dq.length)return;
+ const sec=$('#dqsec');
+ const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const hr=document.createElement('hr');
+ hr.className='dq-divider';
+ sec.appendChild(hr);
+ const head=document.createElement('div');
+ head.className='dq-header';
+ head.innerHTML=`<h2>🇰🇷 디스콰이엇 신규 프로덕트 ${dq.length}건</h2><div class="dq-sub">disquiet.io 신규 등록 · 한줄 코멘트는 AI 요약</div>`;
+ sec.appendChild(head);
+ const g=document.createElement('div');
+ g.className='grid';
+ dq.forEach(p=>{
+  const c=document.createElement('div');
+  c.className='card dq-card';
+  const cmtHtml=p.comment?`<div class="dq-cmt">💡 ${esc(p.comment)}</div>`:'';
+  c.innerHTML=`<div class="dq-head"><div class="dq-name">${esc(p.name)}</div><div class="up">▲ ${p.upvotes!=null?p.upvotes:0}</div></div>`+
+   `<div class="dq-tag">${esc(p.tagline)}</div>`+
+   cmtHtml+
+   `<div class="dq-foot"><a class="lnk dq-lnk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">💬 디스콰이엇에서 보기</a></div>`;
+  c.onclick=()=>{if(p.url)window.open(p.url,'_blank','noopener,noreferrer')};
+  g.appendChild(c);
+ });
+ sec.appendChild(g);
+})();
+renderToolbar();renderGrid();
+</script>
+</body>
+</html>

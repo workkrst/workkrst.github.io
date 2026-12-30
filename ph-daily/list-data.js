@@ -1,5 +1,13 @@
 window.PH_DAILY_LIST = [
   {
+    "date": "2026-12-30",
+    "url": "2026-12-30/",
+    "top_product": "Claude by Anthropic",
+    "count": 5,
+    "upvotes_total": 830,
+    "comments_total": 39
+  },
+  {
     "date": "2026-12-29",
     "url": "2026-12-29/",
     "top_product": "AI Engineering from Scratch",
