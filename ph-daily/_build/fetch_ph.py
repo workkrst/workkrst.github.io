@@ -19,12 +19,12 @@ def get_apify_token():
 
 
 def fetch_url_markdown(url, token):
-    endpoint = f"https://api.apify.com/v2/acts/apify~web-fetch/run-sync-get-dataset-items?token={token}&timeout=120"
+    endpoint = f"https://api.apify.com/v2/acts/apify~web-fetch/run-sync-get-dataset-items?token={token}&timeout=300"
     payload = json.dumps({"url": url, "formats": ["markdown"]}).encode("utf-8")
     headers = {"Content-Type": "application/json"}
 
     req = urllib.request.Request(endpoint, data=payload, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=130) as resp:
+    with urllib.request.urlopen(req, timeout=310) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         if isinstance(data, list) and len(data) > 0:
             return data[0].get("markdown") or ""
